@@ -4,10 +4,6 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
-import petrolpark.mc.library.compat.create.core.data.recipe.firstTimeLucky.IFTLProcessingRecipe;
-import petrolpark.mc.library.core.data.recipe.IBiomeSpecificRecipe;
-import petrolpark.mc.library.core.data.recipe.INamedRecipe;
-import petrolpark.mc.library.core.world.item.crafting.recipeBook.IBookRequiredRecipe;
 import com.simibubi.create.api.data.recipe.ProcessingRecipeGen;
 import com.simibubi.create.content.processing.basin.BasinRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
@@ -23,6 +19,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.neoforged.neoforge.fluids.FluidStack;
+import petrolpark.mc.library.compat.create.core.data.recipe.firstTimeLucky.IFTLProcessingRecipe;
+import petrolpark.mc.library.core.data.recipe.IBiomeSpecificRecipe;
+import petrolpark.mc.library.core.data.recipe.INamedRecipe;
+import petrolpark.mc.library.core.world.item.crafting.recipeBook.IBookRequiredRecipe;
 
 public class AdvancedBasinRecipe extends BasinRecipe implements IBiomeSpecificRecipe, IFTLProcessingRecipe<AdvancedBasinRecipe>, IBookRequiredRecipe {
     

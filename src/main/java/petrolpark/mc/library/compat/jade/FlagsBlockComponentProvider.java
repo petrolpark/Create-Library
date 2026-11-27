@@ -1,13 +1,13 @@
 package petrolpark.mc.library.compat.jade;
 
+import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
+
+import net.minecraft.resources.ResourceLocation;
 import petrolpark.mc.library.Petrolpark;
 import petrolpark.mc.library.compat.Mods;
 import petrolpark.mc.library.compat.create.RequiresCreate;
 import petrolpark.mc.library.compat.create.core.world.block.entity.behaviour.FlagPoleBehaviour;
 import petrolpark.mc.library.core.flags.Flag;
-import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
-
-import net.minecraft.resources.ResourceLocation;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
@@ -32,8 +32,8 @@ public class FlagsBlockComponentProvider implements IBlockComponentProvider {
         if (blockAccessor.getBlockEntity() instanceof SmartBlockEntity sbe) {
             FlagPoleBehaviour behaviour = sbe.getBehaviour(FlagPoleBehaviour.TYPE);
             if (behaviour == null) return;
-            behaviour.getFlagPole().streamShownFlags().map(Flag::getNameColored).forEach(tooltip::add);
-            behaviour.getFlagPole().streamShownAbsentFlags().map(Flag::getAbsentNameColored).forEach(tooltip::add);
+            behaviour.getWrappedFlagPole().streamShownFlags().map(Flag::getNameColored).forEach(tooltip::add);
+            behaviour.getWrappedFlagPole().streamShownAbsentFlags().map(Flag::getAbsentNameColored).forEach(tooltip::add);
         };
     };
     

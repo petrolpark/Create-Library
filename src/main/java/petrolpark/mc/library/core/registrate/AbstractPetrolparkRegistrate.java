@@ -46,7 +46,6 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Recipe;
@@ -165,17 +164,22 @@ public abstract class AbstractPetrolparkRegistrate<R extends AbstractPetrolparkR
     // Builders
 
     @Override
+    public <T extends Block> PetrolparkBlockBuilder<T, R> block(String name, NonNullFunction<BlockBehaviour.Properties, T> factory) {
+        return block(self(), name, factory);
+    };
+
+    @Override
     public <T extends Block, P> PetrolparkBlockBuilder<T, P> block(@Nonnull P parent, @Nonnull String name, @Nonnull NonNullFunction<BlockBehaviour.Properties, T> factory) {
         return (PetrolparkBlockBuilder<T, P>)entry(name, callback -> PetrolparkBlockBuilder.create(this, parent, name, callback, factory));
     };
 
     @Override
-    public <T extends Item> PetrolparkItemBuilder<T, R> item(@Nonnull String name, @Nonnull NonNullFunction<Properties, T> factory) {
+    public <T extends Item> PetrolparkItemBuilder<T, R> item(@Nonnull String name, @Nonnull NonNullFunction<Item.Properties, T> factory) {
         return item(self(), name, factory);
     };
 
     @Override
-    public <T extends Item, P> PetrolparkItemBuilder<T, P> item(@Nonnull P parent, @Nonnull String name, @Nonnull NonNullFunction<Properties, T> factory) {
+    public <T extends Item, P> PetrolparkItemBuilder<T, P> item(@Nonnull P parent, @Nonnull String name, @Nonnull NonNullFunction<Item.Properties, T> factory) {
         return (PetrolparkItemBuilder<T, P>)entry(name, callback -> PetrolparkItemBuilder.create(this, parent, name, callback, factory));
     };
 

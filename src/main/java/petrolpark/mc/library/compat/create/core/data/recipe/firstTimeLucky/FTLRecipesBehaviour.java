@@ -2,15 +2,15 @@ package petrolpark.mc.library.compat.create.core.data.recipe.firstTimeLucky;
 
 import java.util.function.Predicate;
 
-import petrolpark.mc.library.compat.create.RequiresCreate;
-import petrolpark.mc.library.compat.create.core.world.block.entity.behaviour.AbstractRememberPlacerBehaviour;
-import petrolpark.mc.library.compat.create.registry.PetrolparkCreateAttachmentTypes;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
 import com.simibubi.create.foundation.recipe.RecipeFinder;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import petrolpark.mc.library.compat.create.RequiresCreate;
+import petrolpark.mc.library.compat.create.core.world.block.entity.behaviour.AbstractRememberPlacerBehaviour;
+import petrolpark.mc.library.compat.create.registry.PetrolparkCreateAttachmentTypes;
 
 @RequiresCreate
 public class FTLRecipesBehaviour extends AbstractRememberPlacerBehaviour {

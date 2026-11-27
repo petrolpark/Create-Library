@@ -2,11 +2,10 @@ package petrolpark.mc.library.core.flags;
 
 import java.util.stream.Stream;
 
-import petrolpark.mc.library.core.world.item.IItemStackDuck;
-
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
+import petrolpark.mc.library.core.world.item.IItemStackDuck;
 
 public class ItemFlagPole extends ComponentHolderFlagPole<Item, ItemStack> {
 
@@ -41,7 +40,7 @@ public class ItemFlagPole extends ComponentHolderFlagPole<Item, ItemStack> {
     };
 
     @Override
-    public Item getType() {
+    public Item getStackType() {
         return stack.getItem();
     };
 

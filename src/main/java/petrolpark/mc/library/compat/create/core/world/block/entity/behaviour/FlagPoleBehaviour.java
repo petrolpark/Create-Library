@@ -1,5 +1,7 @@
 package petrolpark.mc.library.compat.create.core.world.block.entity.behaviour;
 
+import javax.annotation.Nullable;
+
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
@@ -11,7 +13,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import petrolpark.mc.library.core.flags.GenericFlagPole;
+import petrolpark.mc.library.core.flags.IFlagPole;
+import petrolpark.mc.library.core.flags.IWrappedFlagPole;
 import petrolpark.mc.library.core.flags.ItemFlagPole;
 
 /**
@@ -22,19 +27,32 @@ import petrolpark.mc.library.core.flags.ItemFlagPole;
  * 
  * <p>This is however all done automatically (in addition to this Behaviour being added) for any instances of a {@link KineticBlock} with a {@link KineticBlockEntity} whose BlockEntityType is in the tag {@code petrolpark:flaggable_kinetic}.</p>
  */
-public class FlagPoleBehaviour extends BlockEntityBehaviour {
+public class FlagPoleBehaviour extends BlockEntityBehaviour implements IWrappedFlagPole<BlockEntity, BlockEntity> {
+
+    @Nullable
+    public static final IFlagPole<?, ?> get(BlockEntity be) {
+        if (be == null) return null;
+        if (be instanceof IFlagPole<?, ?> flagPole) return flagPole;
+        return BlockEntityBehaviour.get(be, TYPE);
+    };
 
     public static final BehaviourType<FlagPoleBehaviour> TYPE = new BehaviourType<>();
 
-    protected final GenericFlagPole flagPole;
+    protected final GenericFlagPole<BlockEntity> flagPole;
 
     public FlagPoleBehaviour(SmartBlockEntity be) {
         super(be);
-        flagPole = new GenericFlagPole(blockEntity::notifyUpdate);
+        flagPole = new GenericFlagPole<>(be, blockEntity::notifyUpdate);
     };
 
-    public GenericFlagPole getFlagPole() {
+    public GenericFlagPole<BlockEntity> getFlagPole() {
         return flagPole;
+    };
+
+    @Override
+    @Deprecated
+    public final IFlagPole<BlockEntity, BlockEntity> getWrappedFlagPole() {
+        return getFlagPole();
     };
 
     public void setFromItem(ItemStack stack) {

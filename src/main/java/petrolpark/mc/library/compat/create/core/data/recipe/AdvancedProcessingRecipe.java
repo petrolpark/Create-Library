@@ -98,25 +98,25 @@ public abstract class AdvancedProcessingRecipe<I extends RecipeInput> extends Pr
         return super.rollResults(random);
     };
 
-    public static class Builder<R extends AdvancedProcessingRecipe<?>> extends ProcessingRecipeBuilder<AdvancedProcessingRecipeParams, R, AdvancedProcessingRecipe.Builder<R>> {
+    public static abstract class AbstractBuilder<R extends AdvancedProcessingRecipe<?>, B extends AdvancedProcessingRecipe.AbstractBuilder<R, B>> extends ProcessingRecipeBuilder<AdvancedProcessingRecipeParams, R, B> {
 
-        public Builder(ProcessingRecipe.Factory<AdvancedProcessingRecipeParams, R> factory, ResourceLocation recipeId) {
+        public AbstractBuilder(ProcessingRecipe.Factory<AdvancedProcessingRecipeParams, R> factory, ResourceLocation recipeId) {
             super(factory, recipeId);
         };
 
-        public AdvancedProcessingRecipe.Builder<R> requireRecipeBook() {
+        public B requireRecipeBook() {
             params.bookRequired = true;
-            return this;
+            return self();
         };
 
-        public AdvancedProcessingRecipe.Builder<R> requireBiome(HolderSet<Biome> biomes) {
+        public B requireBiome(HolderSet<Biome> biomes) {
             params.allowedBiomes = Optional.of(biomes);
-            return this;
+            return self();
         };
 
-        public AdvancedProcessingRecipe.Builder<R> withFirstTimeLuckyKey(ResourceLocation key) {
+        public B withFirstTimeLuckyKey(ResourceLocation key) {
             params.firstTimeLuckyKey = Optional.of(key);
-            return this;
+            return self();
         };
 
         @Override
@@ -124,32 +124,40 @@ public abstract class AdvancedProcessingRecipe<I extends RecipeInput> extends Pr
             return new AdvancedProcessingRecipeParams();
         };
 
+    };
+
+    public static class Builder<R extends AdvancedProcessingRecipe<?>> extends AbstractBuilder<R, AdvancedProcessingRecipe.Builder<R>> {
+
+        public Builder(Factory<AdvancedProcessingRecipeParams, R> factory, ResourceLocation recipeId) {
+            super(factory, recipeId);
+        };
+
         @Override
-        public Builder<R> self() {
+        public AdvancedProcessingRecipe.Builder<R> self() {
             return this;
         };
 
     };
 
-    public static class BasinBuilder<R extends AdvancedBasinRecipe> extends ProcessingRecipeBuilder<ProcessingRecipeParams, R, AdvancedProcessingRecipe.BasinBuilder<R>> {
+    public static abstract class AbstractBasinBuilder<R extends AdvancedBasinRecipe, B extends AdvancedProcessingRecipe.AbstractBasinBuilder<R, B>> extends ProcessingRecipeBuilder<ProcessingRecipeParams, R, B> {
 
-        public BasinBuilder(ProcessingRecipe.Factory<ProcessingRecipeParams, R> factory, ResourceLocation recipeId) {
+        public AbstractBasinBuilder(ProcessingRecipe.Factory<ProcessingRecipeParams, R> factory, ResourceLocation recipeId) {
             super(factory, recipeId);
         };
 
-        public AdvancedProcessingRecipe.BasinBuilder<R> requireRecipeBook() {
+        public B requireRecipeBook() {
             advancedParams().bookRequired = true;
-            return this;
+            return self();
         };
 
-        public AdvancedProcessingRecipe.BasinBuilder<R> requireBiome(HolderSet<Biome> biomes) {
+        public B requireBiome(HolderSet<Biome> biomes) {
             advancedParams().allowedBiomes = Optional.of(biomes);
-            return this;
+            return self();
         };
 
-        public AdvancedProcessingRecipe.BasinBuilder<R> withFirstTimeLuckyKey(ResourceLocation key) {
+        public B withFirstTimeLuckyKey(ResourceLocation key) {
             advancedParams().firstTimeLuckyKey = Optional.of(key);
-            return this;
+            return self();
         };
 
         protected AdvancedProcessingRecipeParams advancedParams() {
@@ -159,6 +167,14 @@ public abstract class AdvancedProcessingRecipe<I extends RecipeInput> extends Pr
         @Override
         protected AdvancedProcessingRecipeParams createParams() {
             return new AdvancedProcessingRecipeParams();
+        };
+
+    };
+
+    public static class BasinBuilder<R extends AdvancedBasinRecipe> extends AdvancedProcessingRecipe.AbstractBasinBuilder<R, AdvancedProcessingRecipe.BasinBuilder<R>> {
+
+        public BasinBuilder(Factory<ProcessingRecipeParams, R> factory, ResourceLocation recipeId) {
+            super(factory, recipeId);
         };
 
         @Override

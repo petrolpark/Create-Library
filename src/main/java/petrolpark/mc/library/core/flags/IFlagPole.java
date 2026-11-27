@@ -86,9 +86,9 @@ public interface IFlagPole<OBJECT, OBJECT_STACK> {
             );
     };
 
-    public Flaggable<OBJECT, OBJECT_STACK> getFlaggable();
+    public Flaggable<? super OBJECT, ? super OBJECT_STACK> getFlaggable();
     
-    public OBJECT getType();
+    public OBJECT getStackType();
 
     public double getAmount();
 

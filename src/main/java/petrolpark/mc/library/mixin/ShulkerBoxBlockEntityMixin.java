@@ -8,10 +8,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import petrolpark.mc.library.core.flags.Flag;
-import petrolpark.mc.library.core.flags.GenericFlagPole;
-import petrolpark.mc.library.core.world.block.entity.IShulkerBoxBlockEntityDuck;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -20,12 +16,15 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import petrolpark.mc.library.core.flags.Flag;
+import petrolpark.mc.library.core.flags.GenericFlagPole;
+import petrolpark.mc.library.core.world.block.entity.IShulkerBoxBlockEntityDuck;
 
 @Mixin(ShulkerBoxBlockEntity.class)
 public abstract class ShulkerBoxBlockEntityMixin extends RandomizableContainerBlockEntity implements IShulkerBoxBlockEntityDuck {
 
     @Unique
-    private GenericFlagPole flagPole;
+    private GenericFlagPole<ShulkerBoxBlockEntity> flagPole;
 
     protected ShulkerBoxBlockEntityMixin(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
         super(pType, pPos, pBlockState);
@@ -33,8 +32,8 @@ public abstract class ShulkerBoxBlockEntityMixin extends RandomizableContainerBl
     };
 
     @Override
-    public GenericFlagPole getFlagPole() {
-        if (flagPole == null) flagPole = new GenericFlagPole();
+    public GenericFlagPole<ShulkerBoxBlockEntity> getFlagPole() {
+        if (flagPole == null) flagPole = new GenericFlagPole<>((ShulkerBoxBlockEntity)(RandomizableContainerBlockEntity)this);
         return flagPole;
     };
 
@@ -56,7 +55,7 @@ public abstract class ShulkerBoxBlockEntityMixin extends RandomizableContainerBl
         at = @At("HEAD")
     )
     public void petrolpark$loadFlags(CompoundTag tag, HolderLookup.Provider levelRegistry, CallbackInfo ci) {
-        flagPole = new GenericFlagPole().readNBT(tag.get("Flags"), levelRegistry);
+        getFlagPole().readNBT(tag.get("Flags"), levelRegistry);
     };
 
     @Inject(

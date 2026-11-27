@@ -6,9 +6,6 @@ import org.jetbrains.annotations.Nullable;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import petrolpark.mc.library.compat.create.PetrolparkCreate;
-import petrolpark.mc.library.compat.create.shared.registry.SharedCreateRecipeTypes;
-import petrolpark.mc.library.core.data.recipe.ingredient.BlockHolderSetIngredient;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.api.registry.SimpleRegistry;
 
@@ -37,6 +34,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import petrolpark.mc.library.compat.create.PetrolparkCreate;
+import petrolpark.mc.library.compat.create.shared.registry.SharedCreateRecipeTypes;
+import petrolpark.mc.library.core.data.recipe.ingredient.BlockHolderSetIngredient;
 
 public class ExtrusionRecipe implements Recipe<ExtrusionRecipe.Input> {
 
@@ -74,12 +74,12 @@ public class ExtrusionRecipe implements Recipe<ExtrusionRecipe.Input> {
     };
 
     @Override
-    public boolean matches(@Nonnull Input input, @Nonnull Level level) {
+    public boolean matches(@Nonnull ExtrusionRecipe.Input input, @Nonnull Level level) {
         return input.state().is(inputs());
     };
 
     @Override
-    public ItemStack assemble(@Nonnull Input input, @Nonnull HolderLookup.Provider registries) {
+    public ItemStack assemble(@Nonnull ExtrusionRecipe.Input input, @Nonnull HolderLookup.Provider registries) {
         return new ItemStack(extrude(input.state(), input.extrusionDirection()).getBlock());
     };
 

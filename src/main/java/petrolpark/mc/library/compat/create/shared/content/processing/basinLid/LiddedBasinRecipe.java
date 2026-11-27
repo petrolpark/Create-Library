@@ -1,16 +1,20 @@
 package petrolpark.mc.library.compat.create.shared.content.processing.basinLid;
 
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.simibubi.create.api.data.recipe.ProcessingRecipeGen;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
-import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeParams;
+import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -18,6 +22,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import petrolpark.mc.library.Petrolpark;
 import petrolpark.mc.library.compat.create.core.data.recipe.AdvancedBasinRecipe;
+import petrolpark.mc.library.compat.create.core.data.recipe.AdvancedProcessingRecipe;
 import petrolpark.mc.library.compat.create.core.data.recipe.AdvancedProcessingRecipeParams;
 import petrolpark.mc.library.compat.create.shared.registry.SharedCreateRecipeTypes;
 
@@ -63,7 +68,7 @@ public class LiddedBasinRecipe extends AdvancedBasinRecipe {
     protected static class Params extends AdvancedProcessingRecipeParams {
 
         public static final MapCodec<ProcessingRecipeParams> CODEC = RecordCodecBuilder.<LiddedBasinRecipe.Params>mapCodec(instance -> instance.group(
-            codec(LiddedBasinRecipe.Params::new).forGetter(Function.identity()),
+            advancedCodec(LiddedBasinRecipe.Params::new).forGetter(Function.identity()),
             Codec.BOOL.optionalFieldOf("bubbles", true).forGetter(LiddedBasinRecipe.Params::bubbles)
         ).apply(instance, (params, bubbles) -> {
             params.bubbles = bubbles;
@@ -108,7 +113,7 @@ public class LiddedBasinRecipe extends AdvancedBasinRecipe {
 
 	};
 
-    public static class Builder extends ProcessingRecipeBuilder<ProcessingRecipeParams, LiddedBasinRecipe, LiddedBasinRecipe.Builder> {
+    public static class Builder extends AdvancedProcessingRecipe.AbstractBasinBuilder<LiddedBasinRecipe, LiddedBasinRecipe.Builder> {
 
         public Builder(ResourceLocation recipeId) {
             super(LiddedBasinRecipe::new, recipeId);
@@ -127,6 +132,28 @@ public class LiddedBasinRecipe extends AdvancedBasinRecipe {
         public LiddedBasinRecipe.Builder withBubbles() {
             ((LiddedBasinRecipe.Params)params).bubbles = true;
             return self();
+        };
+
+    };
+
+    /**
+     * The base class for Lidded Basin recipe generation.
+     * Addons should extend this and use the {@link ProcessingRecipeGen#create} methods to make recipes.
+     */
+    public static abstract class Gen extends ProcessingRecipeGen<ProcessingRecipeParams, LiddedBasinRecipe, LiddedBasinRecipe.Builder> {
+
+        public Gen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries, String defaultNamespace) {
+            super(output, registries, defaultNamespace);
+        };
+
+        @Override
+        protected IRecipeTypeInfo getRecipeType() {
+            return SharedCreateRecipeTypes.LIDDED_BASIN;
+        };
+
+        @Override
+        protected LiddedBasinRecipe.Builder getBuilder(ResourceLocation id) {
+            return builder(id);
         };
 
     };

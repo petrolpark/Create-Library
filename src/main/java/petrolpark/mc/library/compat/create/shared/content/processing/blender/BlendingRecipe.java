@@ -3,11 +3,6 @@ package petrolpark.mc.library.compat.create.shared.content.processing.blender;
 import java.util.concurrent.CompletableFuture;
 
 import com.mojang.serialization.MapCodec;
-import petrolpark.mc.library.compat.create.core.data.recipe.AdvancedBasinRecipe;
-import petrolpark.mc.library.compat.create.core.data.recipe.AdvancedProcessingRecipe;
-import petrolpark.mc.library.compat.create.core.data.recipe.AdvancedProcessingRecipeParams;
-import petrolpark.mc.library.compat.create.core.data.recipe.AdvancedProcessingRecipe.BasinBuilder;
-import petrolpark.mc.library.compat.create.shared.registry.SharedCreateRecipeTypes;
 import com.simibubi.create.api.data.recipe.ProcessingRecipeGen;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeParams;
@@ -19,6 +14,11 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import petrolpark.mc.library.compat.create.core.data.recipe.AdvancedBasinRecipe;
+import petrolpark.mc.library.compat.create.core.data.recipe.AdvancedProcessingRecipe;
+import petrolpark.mc.library.compat.create.core.data.recipe.AdvancedProcessingRecipe.BasinBuilder;
+import petrolpark.mc.library.compat.create.core.data.recipe.AdvancedProcessingRecipeParams;
+import petrolpark.mc.library.compat.create.shared.registry.SharedCreateRecipeTypes;
 
 public class BlendingRecipe extends AdvancedBasinRecipe {
     

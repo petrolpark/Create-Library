@@ -9,6 +9,7 @@ import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.builders.BuilderCallback;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.providers.ProviderType;
+import com.tterrag.registrate.util.OneTimeEventReceiver;
 import com.tterrag.registrate.util.nullness.NonNullBiFunction;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
@@ -17,8 +18,10 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
+import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import petrolpark.mc.library.core.registrate.AbstractPetrolparkRegistrate;
 
 /**
@@ -37,6 +40,11 @@ public class PetrolparkBlockBuilder<T extends Block, P> extends BlockBuilder<T, 
     @Override
     public <I extends Item> ItemBuilder<I, BlockBuilder<T, P>> item(@Nonnull NonNullBiFunction<? super T, Properties, ? extends I> factory) {
         return getOwner().<I, BlockBuilder<T, P>> item(this, getName(), p -> factory.apply(getEntry(), p));
+    };
+
+    public PetrolparkBlockBuilder<T, P> existingBlockEntity(NonNullSupplier<BlockEntityType<?>> type) {
+        OneTimeEventReceiver.addModListener(getOwner(), BlockEntityTypeAddBlocksEvent.class, event -> event.modify(type.get(), getEntry()));
+        return this;
     };
 
     public static final <T extends Block, P> ItemBuilder<BlockItem, BlockBuilder<T, P>> defaultBlockItem(BlockBuilder<T, P> builder) {

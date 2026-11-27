@@ -30,7 +30,7 @@ public class FluidFlagPole extends ComponentHolderFlagPole<Fluid, FluidStack> {
     };
 
     @Override
-    public Fluid getType() {
+    public Fluid getStackType() {
         return stack.getFluid();
     };
 

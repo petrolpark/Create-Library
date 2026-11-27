@@ -6,10 +6,6 @@ import org.jetbrains.annotations.NotNull;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import petrolpark.mc.library.PetrolparkTags;
-import petrolpark.mc.library.compat.create.RequiresCreate;
-import petrolpark.mc.library.compat.create.core.world.block.entity.behaviour.FlagPoleBehaviour;
-import petrolpark.mc.library.core.flags.ItemFlagPole;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -21,6 +17,10 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
+import petrolpark.mc.library.PetrolparkTags;
+import petrolpark.mc.library.compat.create.RequiresCreate;
+import petrolpark.mc.library.compat.create.core.world.block.entity.behaviour.FlagPoleBehaviour;
+import petrolpark.mc.library.core.flags.ItemFlagPole;
 
 @RequiresCreate
 public class FlaggedKineticBlockLootModifier extends LootModifier {
@@ -48,7 +48,7 @@ public class FlaggedKineticBlockLootModifier extends LootModifier {
         if (!PetrolparkTags.Items.FLAGGABLE.matches(item)) return generatedLoot;
         final FlagPoleBehaviour behaviour = kbe.getBehaviour(FlagPoleBehaviour.TYPE);
         if (behaviour == null) return generatedLoot;
-        generatedLoot.stream().filter(stack -> stack.getItem() == item).map(ItemFlagPole::get).forEach(c -> c.flagAll(behaviour.getFlagPole().streamAllFlags()));
+        generatedLoot.stream().filter(stack -> stack.getItem() == item).map(ItemFlagPole::get).forEach(c -> c.flagAll(behaviour.getWrappedFlagPole().streamAllFlags()));
         return generatedLoot;
     };
     

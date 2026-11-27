@@ -12,6 +12,7 @@
         "compat.create.accessor.ContraptionAccessor",
         "compat.create.accessor.DepotBehaviourAccessor",
         "compat.create.accessor.GhostBlockParamsAccessor",
+        "compat.create.AirCurrentMixin",
         "compat.create.ArmBlockEntityMixin",
         "compat.create.BasinBlockEntityMixin",
         "compat.create.BasinOperatingBlockEntityMixin",

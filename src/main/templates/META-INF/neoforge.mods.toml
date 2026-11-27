@@ -45,7 +45,6 @@ file="META-INF/accesstransformer.cfg"
 [[dependencies.${mod_id}]]
     modId = "jei"
     type = "optional"
-    versionRange = "[19.53.0.426,19.70.0.470)"
-    reason = "This library modifies JEI using mixins, whose targets may change in newer updates"
+    versionRange = "[19.76.1.482,20.0.0.0)"
     ordering = "AFTER"
     side = "CLIENT"

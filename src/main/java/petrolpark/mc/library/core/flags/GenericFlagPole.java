@@ -8,20 +8,20 @@ import net.minecraft.resources.RegistryOps;
 /**
  * A {@link AbstractFlagPole} not tied to any specific object. When these are used, the developer will have to manage loading and saving them themselves.
  */
-public class GenericFlagPole extends AbstractFlagPole<Object, Object> {
+public class GenericFlagPole<OBJECT> extends AbstractFlagPole<OBJECT, OBJECT> {
 
     private final Runnable onSave;
 
-    public GenericFlagPole() {
-        this(() -> {});
+    public GenericFlagPole(OBJECT object) {
+        this(object, () -> {});
     };
 
-    public GenericFlagPole(Runnable onSave) {
-        super(new Object());
+    public GenericFlagPole(OBJECT object, Runnable onSave) {
+        super(object);
         this.onSave = onSave;
     };
 
-    public GenericFlagPole readNBT(Tag tag, HolderLookup.Provider registries) {
+    public GenericFlagPole<OBJECT> readNBT(Tag tag, HolderLookup.Provider registries) {
         orphanFlags.clear();
         ORPHAN_HOLDER_LIST_CODEC.parse(RegistryOps.create(NbtOps.INSTANCE, registries), tag).ifSuccess(ls -> ls.stream().map(orphanFlags::add));
         return this;
@@ -39,7 +39,7 @@ public class GenericFlagPole extends AbstractFlagPole<Object, Object> {
 
     @Override
     @Deprecated
-    public Object getType() {
+    public OBJECT getStackType() {
         return stack;
     };
 

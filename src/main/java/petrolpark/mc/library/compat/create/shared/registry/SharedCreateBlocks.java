@@ -38,6 +38,7 @@ import petrolpark.mc.library.compat.create.shared.content.processing.meshBasin.M
 import petrolpark.mc.library.compat.create.shared.content.redstone.programmer.RedstoneProgrammerBlock;
 import petrolpark.mc.library.compat.create.shared.content.redstone.programmer.RedstoneProgrammerBlockItem;
 import petrolpark.mc.library.config.PetrolparkStressConfig;
+import petrolpark.mc.library.registry.PetrolparkDataComponentTypes;
 import petrolpark.mc.library.shared.SharedFeatureFlag;
 
 public class SharedCreateBlocks {
@@ -134,6 +135,7 @@ public class SharedCreateBlocks {
                 lt.applyExplosionCondition(b, LootPool.lootPool()
                     .setRolls(ConstantValue.exactly(1f))
                     .add(LootItem.lootTableItem(b).apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                        .include(PetrolparkDataComponentTypes.ORPHAN_FLAGS)
                         .include(PetrolparkCreateDataComponentTypes.REDSTONE_PROGRAM)
                     ))
                 )

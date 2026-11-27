@@ -18,7 +18,7 @@ public final class UnflaggableFlagPole implements IFlagPole<Object, Object> {
     };
 
     @Override
-    public Object getType() {
+    public Object getStackType() {
         return OBJECT;
     };
 

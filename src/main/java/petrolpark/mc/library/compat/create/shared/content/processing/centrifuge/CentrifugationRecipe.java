@@ -109,7 +109,7 @@ public class CentrifugationRecipe extends AdvancedProcessingRecipe<RecipeInput> 
         };
 
         @Override
-        protected Builder<CentrifugationRecipe> getBuilder(ResourceLocation id) {
+        protected AdvancedProcessingRecipe.Builder<CentrifugationRecipe> getBuilder(ResourceLocation id) {
             return builder(id);
         };
     };

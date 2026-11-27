@@ -4,8 +4,6 @@ import java.util.Optional;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import petrolpark.mc.library.compat.create.core.world.block.entity.behaviour.AdvancementBehaviour;
-import petrolpark.mc.library.compat.create.shared.registry.SharedCreateCriterionTriggers;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.content.contraptions.OrientedContraptionEntity;
 import com.simibubi.create.content.contraptions.behaviour.MovementContext;
@@ -37,6 +35,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
+import petrolpark.mc.library.compat.create.core.world.block.entity.behaviour.AdvancementBehaviour;
+import petrolpark.mc.library.compat.create.shared.registry.SharedCreateCriterionTriggers;
 
 public class ExtrusionMovementBehaviour implements MovementBehaviour {
 
@@ -55,7 +55,7 @@ public class ExtrusionMovementBehaviour implements MovementBehaviour {
 
     @Override
     public void onSpeedChanged(MovementContext context, Vec3 oldMotion, Vec3 motion) {
-        CompoundTag data = context.data;
+        final CompoundTag data = context.data;
         if (data.getBoolean(EXTRUDING_TAG_KEY)) {
             Direction direction = getDirection(context);
             if (!motion.equals(Vec3.ZERO) && !VecHelper.isVecPointingTowards(motion, direction) && !VecHelper.isVecPointingTowards(motion, direction.getOpposite()))

@@ -9,11 +9,11 @@ import java.util.TreeSet;
 import java.util.stream.Stream;
 
 import com.mojang.serialization.Codec;
-import petrolpark.mc.library.util.codec.CodecHelper;
 
 import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import petrolpark.mc.library.util.codec.CodecHelper;
 
 public abstract class AbstractFlagPole<OBJECT, OBJECT_STACK> implements IFlagPole<OBJECT, OBJECT_STACK> {
 
@@ -42,7 +42,7 @@ public abstract class AbstractFlagPole<OBJECT, OBJECT_STACK> implements IFlagPol
 
     @Override
     public final boolean hasAnyFlag() {
-        return !getFlaggable().getIntrinsicFlags(getType()).isEmpty()|| hasAnyExtrinsicFlag();
+        return !getFlaggable().getIntrinsicFlags(getStackType()).isEmpty()|| hasAnyExtrinsicFlag();
     };
 
     @Override
@@ -130,17 +130,17 @@ public abstract class AbstractFlagPole<OBJECT, OBJECT_STACK> implements IFlagPol
 
     @Override
     public Stream<Holder<Flag>> streamIntrinsicFlags() {
-        return getFlaggable().getIntrinsicFlags(getType()).stream();
+        return getFlaggable().getIntrinsicFlags(getStackType()).stream();
     };
 
     @Override
     public Stream<Holder<Flag>> streamShownIfAbsentFlags() {
-        return getFlaggable().getShownIfAbsentFlags(getType()).stream();
+        return getFlaggable().getShownIfAbsentFlags(getStackType()).stream();
     };
 
     @Override
     public boolean isIntrinsic(Holder<Flag> flagHolder) {
-        return getFlaggable().getIntrinsicFlags(getType()).contains(flagHolder);
+        return getFlaggable().getIntrinsicFlags(getStackType()).contains(flagHolder);
     };
 };
 

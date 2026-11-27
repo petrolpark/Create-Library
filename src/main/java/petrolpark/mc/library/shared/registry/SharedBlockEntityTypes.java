@@ -2,12 +2,14 @@ package petrolpark.mc.library.shared.registry;
 
 import static petrolpark.mc.library.Petrolpark.REGISTRATE;
 
+import com.tterrag.registrate.util.entry.BlockEntityEntry;
+
+import petrolpark.mc.library.core.flags.FlaggableSmartBlockEntity;
 import petrolpark.mc.library.core.scratch.world.block.ProgrammingBlockEntity;
 import petrolpark.mc.library.core.world.block.soil.SoilBlockEntity;
 import petrolpark.mc.library.shared.SharedFeatureFlag;
 import petrolpark.mc.library.shared.world.item.crafting.drying.rack.DryingRackBlockEntity;
 import petrolpark.mc.library.shared.world.item.crafting.drying.rack.DryingRackBlockEntityRenderer;
-import com.tterrag.registrate.util.entry.BlockEntityEntry;
 
 public class SharedBlockEntityTypes {
 
@@ -15,6 +17,9 @@ public class SharedBlockEntityTypes {
         .registerItemCapability(DryingRackBlockEntity::getItemHandler)
         .validBlock(SharedBlocks.DRYING_RACK)
         .renderer(() -> DryingRackBlockEntityRenderer::new)
+        .register();
+
+    public static final BlockEntityEntry<FlaggableSmartBlockEntity> FLAGGABLE = REGISTRATE.blockEntity("flaggable", FlaggableSmartBlockEntity::new)
         .register();
 
     public static final BlockEntityEntry<SoilBlockEntity> SOIL = REGISTRATE.blockEntity("soil", SoilBlockEntity::new)
