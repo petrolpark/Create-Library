@@ -291,6 +291,8 @@ public class WoodHelper {
 
         boolean found = false;
 
+        if (path.startsWith("stripped_")) return null; // Not a log but rather a stripped log
+
         if (path.endsWith("_log")) {
             path = path.substring(0, path.length() - 4);
             found = true;
@@ -335,7 +337,7 @@ public class WoodHelper {
         final ResourceLocation id = RegisteredObjectsHelper.getKeyOrThrow(strippedLogBlock);
 		String path = id.getPath();
 
-        if (path.contains("stripped_")) {
+        if (path.startsWith("stripped_")) {
             path = path.substring(9);
 
             if (path.endsWith("_log"))

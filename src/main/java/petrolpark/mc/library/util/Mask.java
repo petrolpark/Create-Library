@@ -8,6 +8,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.world.level.block.Rotation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
@@ -100,7 +101,7 @@ public class Mask implements Cloneable {
     /**
      * Does not change this {@link Mask}, but shrinks the BitSet internally as much as possible.
      */
-    private void trim() {
+    public void trim() {
         if (bits.isEmpty()) {
             width = height = 0;
             xOffset = yOffset = 0;
@@ -296,6 +297,51 @@ public class Mask implements Cloneable {
         trim();
     };
 
+    public boolean isEmpty() {
+        return bits.isEmpty();
+    };
+
+    public int count() {
+        return bits.cardinality();
+    };
+
+    public boolean intersects(Mask mask) {
+        for (int i = bits.nextSetBit(0); i >= 0; i = bits.nextSetBit(i + 1)) {
+            if (mask.get(xOffset + i % width, yOffset + i / width)) return true;
+        };
+        return false;
+    };
+
+    /**
+     * Get a <em>new</em>, {@link Mask#trim() trimmed} {@link Mask} by rotating every pixel of this one about the origin, treating pixels as unit squares, with {@code y} increasing downwards.
+     * {@link Rotation#CLOCKWISE_90} therefore maps the pixel {@code (x, y)} to {@code (-y - 1, x)}.
+     * @param rotation
+     */
+    public Mask rotated(Rotation rotation) {
+        final Mask result = new Mask(0, 0, 0, 0);
+        for (int i = bits.nextSetBit(0); i >= 0; i = bits.nextSetBit(i + 1)) {
+            final int x = xOffset + i % width;
+            final int y = yOffset + i / width;
+            switch (rotation) {
+                case CLOCKWISE_90 -> result.set(-y - 1, x);
+                case CLOCKWISE_180 -> result.set(-x - 1, -y - 1);
+                case COUNTERCLOCKWISE_90 -> result.set(y, -x - 1);
+                default -> result.set(x, y);
+            };
+        };
+        result.trim();
+        return result;
+    };
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        for (int i = bits.nextSetBit(0); i >= 0; i = bits.nextSetBit(i + 1)) {
+            hash += ((xOffset + i % width) * 73856093) ^ ((yOffset + i / width) * 19349663);
+        };
+        return hash;
+    };
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -459,7 +505,7 @@ public class Mask implements Cloneable {
     public static final Mask rect(int x, int y, int width, int height) {
         if (width < 0 || height < 0) throw new IllegalArgumentException("Cannot have negative width or height");
         final Mask mask = new Mask(x, y, width, height);
-        mask.bits.set(0, mask.bits.length());
+        mask.bits.set(0, width * height);
         return mask;
     };
 

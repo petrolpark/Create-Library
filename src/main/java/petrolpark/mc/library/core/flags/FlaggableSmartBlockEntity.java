@@ -20,7 +20,7 @@ import petrolpark.mc.library.registry.PetrolparkDataComponentTypes;
 @RequiresCreate
 public class FlaggableSmartBlockEntity extends SmartBlockEntity {
 
-    protected final FlagPoleBehaviour flagPole = new FlagPoleBehaviour(this);
+    protected FlagPoleBehaviour flagPole;
 
     public FlaggableSmartBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -28,7 +28,7 @@ public class FlaggableSmartBlockEntity extends SmartBlockEntity {
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
-        behaviours.add(flagPole);
+        behaviours.add(flagPole = new FlagPoleBehaviour(this));
     };
 
     @Override

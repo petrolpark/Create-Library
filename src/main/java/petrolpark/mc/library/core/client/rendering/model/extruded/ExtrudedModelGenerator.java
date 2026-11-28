@@ -4,22 +4,27 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
+import javax.annotation.Nullable;
+
 import org.joml.Vector3f;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.mojang.datafixers.util.Either;
 import petrolpark.mc.library.util.Mask;
-import petrolpark.mc.library.util.MathsHelper;
 
 import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockElement;
 import net.minecraft.client.renderer.block.model.BlockElementFace;
 import net.minecraft.client.renderer.block.model.BlockFaceUV;
 import net.minecraft.client.renderer.block.model.BlockModel;
+import net.minecraft.client.renderer.block.model.FaceBakery;
 import net.minecraft.client.renderer.block.model.ItemModelGenerator;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.Material;
+import net.minecraft.client.resources.model.ModelBaker;
+import net.minecraft.client.resources.model.ModelState;
 import net.minecraft.core.Direction;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -36,6 +41,8 @@ public class ExtrudedModelGenerator {
 
     protected static final List<String> REQUIRED_TEXTURE_KEYS = List.of(TOP_TEXTURE_KEY, SIDE_TEXTURE_KEY, BOTTOM_TEXTURE_KEY);
 
+    protected static final FaceBakery FACE_BAKERY = new FaceBakery();
+
     /**
      * Generate an {@link ExtrudedModel}. The extrusion takes place in the z direction.
      * @param mask The {@link Mask} to use
@@ -51,15 +58,14 @@ public class ExtrudedModelGenerator {
      */
     public BlockModel generateExtrudedModel(Mask mask, float minZ, float maxZ, BlockFaceUV topUV, Function<Material, TextureAtlasSprite> spriteGetter, BlockModel baseModel) {
         final Map<String, Either<Material, String>> textures = Maps.newHashMap();
-        final List<BlockElement> elements = Lists.newArrayList();
 
         for (String textureKey : REQUIRED_TEXTURE_KEYS) {
+            String sourceKey = textureKey;
             if (!baseModel.hasTexture(textureKey)) {
-                if (textureKey == BOTTOM_TEXTURE_KEY) textureKey = TOP_TEXTURE_KEY;
+                if (textureKey == BOTTOM_TEXTURE_KEY) sourceKey = TOP_TEXTURE_KEY;
                 else throw new IllegalArgumentException("Missing texture: "+textureKey);
             };
-            final Material material = baseModel.getMaterial(textureKey);
-            textures.put(textureKey, Either.left(material));
+            textures.put(textureKey, Either.left(baseModel.getMaterial(sourceKey)));
         };
 
         for (Map.Entry<String, Either<Material, String>> additionalTextureEntry : baseModel.textureMap.entrySet()) {
@@ -67,16 +73,10 @@ public class ExtrudedModelGenerator {
             textures.put(additionalTextureEntry.getKey(), additionalTextureEntry.getValue());
         };
 
-        elements.addAll(getExtrudedSideElements(mask, minZ, maxZ));
-        elements.addAll(getMaskedFrontElements(mask, minZ, maxZ, topUV, 0, TOP_TEXTURE_KEY, 16f, 16f));
+        int additionalTopLayers = 0;
+        while (baseModel.hasTexture("top_" + (additionalTopLayers + 1))) additionalTopLayers++;
 
-        int i = 1;
-        while (baseModel.hasTexture("top_" + i)) {
-            elements.addAll(getMaskedFrontElements(mask, minZ, maxZ, topUV, i, "top_" + i, 16f, 16f));
-            i++;
-        };
-
-        final BlockModel model = new BlockModel(null, elements, textures, false, baseModel.getGuiLight(), baseModel.getTransforms(), baseModel.getOverrides());
+        final BlockModel model = new BlockModel(null, generateElements(mask, minZ, maxZ, topUV, additionalTopLayers), textures, false, baseModel.getGuiLight(), baseModel.getTransforms(), baseModel.getOverrides());
         model.name = baseModel.name;
         model.customData.copyFrom(baseModel.customData);
         model.customData.setGui3d(false);
@@ -84,23 +84,54 @@ public class ExtrudedModelGenerator {
         return model;
     };
 
-    private List<BlockElement> getMaskedFrontElements(Mask mask, float minZ, float maxZ, BlockFaceUV topUV, int tintIndex, String textureKey, float textureWidth, float textureHeight) {
+    /**
+     * Generate the {@link BlockElement elements} of an extruded model, using the texture keys {@code top}, {@code side}, {@code bottom} and {@code top_1} to {@code top_<additionalTopLayers>}.
+     * @see ExtrudedModelGenerator#generateExtrudedModel(Mask, float, float, BlockFaceUV, Function, BlockModel)
+     */
+    public List<BlockElement> generateElements(Mask mask, float minZ, float maxZ, BlockFaceUV topUV, int additionalTopLayers) {
+        final List<BlockElement> elements = Lists.newArrayList();
+        elements.addAll(getExtrudedSideElements(mask, minZ, maxZ));
+        elements.addAll(getMaskedFrontElements(mask, minZ, maxZ, topUV, 0, TOP_TEXTURE_KEY, BOTTOM_TEXTURE_KEY));
+        for (int i = 1; i <= additionalTopLayers; i++) {
+            elements.addAll(getMaskedFrontElements(mask, minZ, maxZ, topUV, i, "top_" + i, null));
+        };
+        return elements;
+    };
+
+    /**
+     * Bake an extruded model directly into {@link BakedQuad quads}, without needing a {@link ModelBaker}, so this can be done at any time on the client.
+     * @param spriteGetter Maps the texture keys {@code top}, {@code side}, {@code bottom} and {@code top_1} to {@code top_<additionalTopLayers>} to sprites
+     * @param modelState Applied about the center of the block. {@link net.minecraft.client.resources.model.BlockModelRotation#X90_Y0} turns the extrusion to be in the y direction, with the {@code top} texture facing up
+     * @see ExtrudedModelGenerator#generateElements(Mask, float, float, BlockFaceUV, int)
+     */
+    public List<BakedQuad> generateQuads(Mask mask, float minZ, float maxZ, BlockFaceUV topUV, int additionalTopLayers, Function<String, TextureAtlasSprite> spriteGetter, ModelState modelState) {
+        final List<BakedQuad> quads = Lists.newArrayList();
+        for (BlockElement element : generateElements(mask, minZ, maxZ, topUV, additionalTopLayers)) {
+            for (Map.Entry<Direction, BlockElementFace> face : element.faces.entrySet()) {
+                quads.add(FACE_BAKERY.bakeQuad(element.from, element.to, face.getValue(), spriteGetter.apply(face.getValue().texture()), face.getKey(), modelState, element.rotation, element.shade));
+            };
+        };
+        return quads;
+    };
+
+    private List<BlockElement> getMaskedFrontElements(Mask mask, float minZ, float maxZ, BlockFaceUV topUV, int tintIndex, String textureKey, @Nullable String backTextureKey) {
         final List<BlockElement> elements = Lists.newArrayList();
         final float uOffset = topUV.uvs[0];
         final float vOffset = topUV.uvs[1];
         final float uScale = (topUV.uvs[2] - uOffset) / 16f;
         final float vScale = (topUV.uvs[3] - vOffset) / 16f;
         for (Rect2i rect : mask.rectangularize()) {
-            final BlockElementFace frontFace = new BlockElementFace(null, tintIndex, textureKey, new BlockFaceUV(new float[]{
-                uOffset + uScale * rect.getX(),
-                vOffset + vScale * rect.getY(),
-                uOffset + uScale * (rect.getX() + rect.getWidth()),
-                vOffset + vScale * (rect.getY() + rect.getHeight())
-            }, 0));
+            final float u1 = uOffset + uScale * rect.getX();
+            final float v1 = vOffset + vScale * rect.getY();
+            final float u2 = uOffset + uScale * (rect.getX() + rect.getWidth());
+            final float v2 = vOffset + vScale * (rect.getY() + rect.getHeight());
+            final Map<Direction, BlockElementFace> faces = Maps.newEnumMap(Direction.class);
+            faces.put(Direction.SOUTH, new BlockElementFace(null, tintIndex, textureKey, new BlockFaceUV(new float[]{u1, v1, u2, v2}, 0)));
+            if (backTextureKey != null) faces.put(Direction.NORTH, new BlockElementFace(null, tintIndex, backTextureKey, new BlockFaceUV(new float[]{u2, v1, u1, v2}, 0)));
             elements.add(new BlockElement(
                 new Vector3f(rect.getX(), 16f - rect.getY() - rect.getHeight(), minZ),
                 new Vector3f(rect.getX() + rect.getWidth(), 16f - rect.getY(), maxZ),
-                Map.of(Direction.SOUTH, frontFace),
+                faces,
                 null, true
             ));
         };
@@ -148,22 +179,22 @@ public class ExtrudedModelGenerator {
                     y2 = spanchor + 1f;
                     break;
                 case LEFT:
-                    u1 = maxZ;
+                    u1 = minZ;
                     x1 = spanchor;
                     x2 = spanchor;
-                    u2 = minZ;
-                    v2 = spanMin;
+                    u2 = maxZ;
+                    v1 = spanMin;
                     y1 = spanMin;
-                    y2 = v1 = spanMax + 1f;
+                    y2 = v2 = spanMax + 1f;
                     break;
                 case RIGHT:
-                    u1 = minZ;
-                    u2 = maxZ;
+                    u1 = maxZ;
+                    u2 = minZ;
                     x1 = spanchor + 1f;
                     x2 = spanchor + 1f;
-                    v2 = spanMin;
+                    v1 = spanMin;
                     y1 = spanMin;
-                    y2 = v1 = spanMax + 1f;
+                    y2 = v2 = spanMax + 1f;
             }
 
             // x1 *= widthScale;
@@ -176,10 +207,19 @@ public class ExtrudedModelGenerator {
             // u2 *= widthScale;
             // v1 *= heightScale;
             // v2 *= heightScale;
-            u1 = MathsHelper.floorMod(u1, 16f);
-            u2 = MathsHelper.floorMod(u2, 16f);
-            v1 = MathsHelper.floorMod(v1, 16f);
-            v2 = MathsHelper.floorMod(v2, 16f);
+            final float spanOffset = 16f * Math.floorDiv(span.getMin(), 16);
+            final float extrusionOffset = 16f * (float)Math.floor(minZ / 16f);
+            if (spanFacing.isHorizontal()) {
+                u1 -= spanOffset;
+                u2 -= spanOffset;
+                v1 -= extrusionOffset;
+                v2 -= extrusionOffset;
+            } else {
+                u1 -= extrusionOffset;
+                u2 -= extrusionOffset;
+                v1 -= spanOffset;
+                v2 -= spanOffset;
+            };
 
             final Map<Direction, BlockElementFace> elementFaces = Maps.newHashMap();
             elementFaces.put(spanFacing.direction, new BlockElementFace(null, 0, SIDE_TEXTURE_KEY, new BlockFaceUV(new float[]{u1, v1, u2, v2}, 0)));
@@ -191,10 +231,10 @@ public class ExtrudedModelGenerator {
                     elements.add(new BlockElement(new Vector3f(x1, y2, minZ), new Vector3f(x2, y2, maxZ), elementFaces, null, true));
                     break;
                 case LEFT:
-                    elements.add(new BlockElement(new Vector3f(x1, y1, minZ), new Vector3f(x1, y2, maxZ), elementFaces, null, true));
+                    elements.add(new BlockElement(new Vector3f(x1, y2, minZ), new Vector3f(x1, y1, maxZ), elementFaces, null, true));
                     break;
                 case RIGHT:
-                    elements.add(new BlockElement(new Vector3f(x2, y1, minZ), new Vector3f(x2, y2, maxZ), elementFaces, null, true));
+                    elements.add(new BlockElement(new Vector3f(x2, y2, minZ), new Vector3f(x2, y1, maxZ), elementFaces, null, true));
             }
         }
 
@@ -305,14 +345,14 @@ public class ExtrudedModelGenerator {
                 return !mask.get(pixelX, pixelY + 1) && pixelMasked;
             };
         },
-        LEFT(Direction.EAST) {
+        LEFT(Direction.WEST) {
 
             @Override
             public boolean shouldHaveFace(Mask mask, int pixelX, int pixelY, boolean pixelMasked) {
                 return !mask.get(pixelX - 1, pixelY) && pixelMasked;
             };
         },
-        RIGHT(Direction.WEST) {
+        RIGHT(Direction.EAST) {
 
             @Override
             public boolean shouldHaveFace(Mask mask, int pixelX, int pixelY, boolean pixelMasked) {
