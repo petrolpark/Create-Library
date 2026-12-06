@@ -17,15 +17,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:copy_components",
-              "include": [
-                "petrolpark:redstone_program"
-              ],
-              "source": "block_entity"
-            }
-          ],
           "name": "petrolpark:shared/redstone_programmer"
         }
       ],

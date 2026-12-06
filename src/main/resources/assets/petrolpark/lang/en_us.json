@@ -78,6 +78,8 @@
     "commands.petrolpark.flag.success.multiple": "Applied Flag %s to %s entities' items",
     "commands.petrolpark.flag.success.single": "Applied Flag %s to %s's item",
     "commands.petrolpark.reward.success": "Granted reward: %s",
+    "commands.petrolpark.water_color.failed": "%s is not a valid hex color",
+    "commands.petrolpark.water_color.success": "Set Water Color Testing Block color to #%s",
     "commands.petrolpark.reward.entity.success": "Granted rewards to %s entity(s): %s",
     "commands.petrolpark.reward.failed": "Did not grant the reward",
 

@@ -5,11 +5,13 @@ import java.util.Optional;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.critereon.ContextAwarePredicate;
 import net.minecraft.advancements.critereon.EntityPredicate;
 import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import petrolpark.mc.library.registry.PetrolparkCriteriaTriggers;
 import petrolpark.mc.library.util.AdvancementHelper;
 
 public class WatchPonderCriterionTrigger extends SimpleCriterionTrigger<WatchPonderCriterionTrigger.Instance> {
@@ -37,6 +39,10 @@ public class WatchPonderCriterionTrigger extends SimpleCriterionTrigger<WatchPon
 
         boolean matches(ResourceLocation scene) {
             return AdvancementHelper.test(scene(), scene);
+        };
+
+        public static final Criterion<WatchPonderCriterionTrigger.Instance> watchScene(Optional<ContextAwarePredicate> player, Optional<ResourceLocation> scene) {
+            return PetrolparkCriteriaTriggers.WATCH_PONDER.get().createCriterion(new WatchPonderCriterionTrigger.Instance(player, scene));
         };
 
     };

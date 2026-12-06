@@ -4,14 +4,6 @@ import static petrolpark.mc.library.Petrolpark.REGISTRATE;
 import static petrolpark.mc.library.PetrolparkTags.commonBlockTag;
 import static petrolpark.mc.library.PetrolparkTags.commonItemTag;
 
-import petrolpark.mc.library.core.registrate.builder.PetrolparkBlockBuilder;
-import petrolpark.mc.library.core.scratch.world.block.ProgrammingBlock;
-import petrolpark.mc.library.core.world.block.SharedBlock;
-import petrolpark.mc.library.core.world.block.SharedRotatedPillarBlock;
-import petrolpark.mc.library.core.world.item.wooden.WoodenBlockItem;
-import petrolpark.mc.library.registry.PetrolparkDataComponentTypes;
-import petrolpark.mc.library.shared.SharedFeatureFlag;
-import petrolpark.mc.library.shared.world.item.crafting.drying.rack.DryingRackBlock;
 import com.tterrag.registrate.util.entry.BlockEntry;
 
 import net.minecraft.tags.BlockTags;
@@ -25,6 +17,15 @@ import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.neoforge.common.Tags;
+import petrolpark.mc.library.PetrolparkTags;
+import petrolpark.mc.library.core.registrate.builder.PetrolparkBlockBuilder;
+import petrolpark.mc.library.core.scratch.world.block.ProgrammingBlock;
+import petrolpark.mc.library.core.world.block.SharedBlock;
+import petrolpark.mc.library.core.world.block.SharedRotatedPillarBlock;
+import petrolpark.mc.library.core.world.item.wooden.WoodenBlockItem;
+import petrolpark.mc.library.registry.PetrolparkDataComponentTypes;
+import petrolpark.mc.library.shared.SharedFeatureFlag;
+import petrolpark.mc.library.shared.world.item.crafting.drying.rack.DryingRackBlock;
 
 public class SharedBlocks {
   
@@ -55,6 +56,7 @@ public class SharedBlocks {
             ))
         ).tag(BlockTags.MINEABLE_WITH_AXE)
         .item(WoodenBlockItem::new)
+        .tag(PetrolparkTags.Items.PONDER_ICON_RETAINS_COMPONENTS.tag)
         .build()
         .register();
 

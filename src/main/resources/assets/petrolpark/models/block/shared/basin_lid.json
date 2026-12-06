@@ -8,7 +8,8 @@
 		"pipes_connected": "create:block/pipes_connected",
 		"lid": "petrolpark:block/shared/basin_lid",
 		"basin": "create:block/basin",
-		"particle": "block/copper_block"
+		"particle": "block/copper_block",
+		"water": "block/water_still"
 	},
 	"elements": [
 		{
@@ -130,6 +131,30 @@
 				"south": {"uv": [8, 4.5, 9.5, 6.5], "texture": "#lid"},
 				"west": {"uv": [8, 4.5, 9.5, 6.5], "texture": "#lid"},
 				"up": {"uv": [8, 6, 9.5, 7.5], "texture": "#lid"}
+			}
+		},
+		{
+			"name": "West Water",
+			"from": [5, 5, 6],
+			"to": [9, 11, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5, 5, 6]},
+			"faces": {
+				"north": {"uv": [0, 0, 4, 6], "texture": "#water", "tintindex": 0},
+				"east": {"uv": [0, 0, 4, 6], "texture": "#water", "tintindex": 0},
+				"south": {"uv": [0, 0, 4, 6], "texture": "#water", "tintindex": 0},
+				"west": {"uv": [0, 0, 4, 6], "texture": "#water", "tintindex": 0}
+			}
+		},
+		{
+			"name": "East Water",
+			"from": [11, 5, 6],
+			"to": [15, 11, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [11, 5, 6]},
+			"faces": {
+				"north": {"uv": [0, 0, 4, 6], "texture": "#water", "tintindex": 0},
+				"east": {"uv": [0, 0, 4, 6], "texture": "#water", "tintindex": 0},
+				"south": {"uv": [0, 0, 4, 6], "texture": "#water", "tintindex": 0},
+				"west": {"uv": [0, 0, 4, 6], "texture": "#water", "tintindex": 0}
 			}
 		}
 	]

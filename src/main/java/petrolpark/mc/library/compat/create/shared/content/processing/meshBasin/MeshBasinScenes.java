@@ -194,6 +194,8 @@ public class MeshBasinScenes {
 			.attachKeyFrame()
 			.text("This text is defined in a language file");
 		scene.idle(80);
+
+        scene.markAsFinished();
     };
 
     public static final void filtering(SceneBuilder sceneIn, SceneBuildingUtil util) {

@@ -3,7 +3,6 @@ package petrolpark.mc.library.compat.create.core.registrate;
 import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.content.fluids.VirtualFluid;
 import com.simibubi.create.content.logistics.item.filter.attribute.ItemAttributeType;
-import com.simibubi.create.foundation.data.CreateBlockEntityBuilder;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.data.VirtualFluidBuilder;
 import com.tterrag.registrate.builders.BlockEntityBuilder.BlockEntityFactory;
@@ -19,6 +18,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import petrolpark.mc.library.core.registrate.AbstractPetrolparkRegistrate;
+import petrolpark.mc.library.core.registrate.builder.PetrolparkCreateBlockEntityBuilder;
 import petrolpark.mc.library.core.registrate.builder.shared.SharedCreateBlockEntityBuilder;
 import petrolpark.mc.library.core.registrate.builder.shared.SharedCreateEntityBuilder;
 import petrolpark.mc.library.core.world.fluid.ColoredFluidType;
@@ -35,8 +35,8 @@ public class AbstractPetrolparkCreateRegistrate<R extends AbstractPetrolparkCrea
         return simple(name, CreateRegistries.ITEM_ATTRIBUTE_TYPE, () -> type);
     };
 
-    public <T extends BlockEntity> CreateBlockEntityBuilder<T, R> createBlockEntity(String name, BlockEntityFactory<T> factory) {
-		return (CreateBlockEntityBuilder<T, R>)entry(name, (callback) -> CreateBlockEntityBuilder.create(self(), self(), name, callback, factory));
+    public <T extends BlockEntity> PetrolparkCreateBlockEntityBuilder<T, R> createBlockEntity(String name, BlockEntityFactory<T> factory) {
+		return (PetrolparkCreateBlockEntityBuilder<T, R>)entry(name, (callback) -> PetrolparkCreateBlockEntityBuilder.create(self(), self(), name, callback, factory));
 	};
 
     public <T extends BlockEntity> SharedCreateBlockEntityBuilder<T, R> sharedCreateBlockEntity(SharedFeatureFlag featureFlag, String name, BlockEntityFactory<T> factory) {

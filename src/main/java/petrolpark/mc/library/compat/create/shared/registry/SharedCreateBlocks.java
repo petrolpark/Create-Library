@@ -15,6 +15,7 @@ import com.simibubi.create.foundation.data.ModelGen;
 import com.simibubi.create.foundation.data.SharedProperties;
 import com.tterrag.registrate.util.entry.BlockEntry;
 
+import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -48,7 +49,9 @@ public class SharedCreateBlocks {
         .properties(BlockBehaviour.Properties::noOcclusion)
         .blockstate(BlockStateGen.horizontalBlockProvider(false))
         .transform(pickaxeOnly())
+        .color(() -> () -> (state, level, pos, tintIndex) -> level != null && pos != null ? BiomeColors.getAverageWaterColor(level, pos) : 0x3F76E4)
         .item()
+        .color(() -> () -> (stack, tintIndex) -> 0x3F76E4)
         .build()
         .register();
 

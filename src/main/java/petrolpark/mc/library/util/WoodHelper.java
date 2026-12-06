@@ -291,7 +291,7 @@ public class WoodHelper {
 
         boolean found = false;
 
-        if (path.startsWith("stripped_")) return null; // Not a log but rather a stripped log
+        if (path.startsWith("stripped_")) return null; // Not a log but rather a stripped log. Otherwise it thinkss it is a log of wood type "stripped_acacia", rather than a stipped log of type "acacia"
 
         if (path.endsWith("_log")) {
             path = path.substring(0, path.length() - 4);

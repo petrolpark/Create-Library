@@ -7,6 +7,7 @@
     "mixins": [
         "accessor.AbstractBuilderAccessor",
         "accessor.BlockAccessor",
+        "accessor.ChunkMapAccessor",
         "compat.create.accessor.BasinBlockEntityAccessor",
         "compat.create.accessor.BasinOperatingBlockEntityAccessor",
         "compat.create.accessor.ContraptionAccessor",
@@ -94,7 +95,7 @@
         "VillagerMixin"
     ],
     "client": [
-        "client.CreativeModeInventoryScreenMixin",
+        "accessor.client.PonderUIAccessor",
         "compat.create.accessor.client.ArmInteractionPointHandlerAccessor",
         "compat.create.accessor.client.BlueprintOverlayRendererAccessor",
         "compat.create.accessor.client.ChainConveyorOBBAccessor",
@@ -124,10 +125,10 @@
         "client.MinecraftMixin",
         "client.MouseHandlerMixin",
         "client.MultiPlayerGameModeMixin",
-        "client.RecipeBookComponentMixin",
-        "client.CreativeModeInventoryScreenMixin",
-        "client.GameRendererMixin",
-        "client.PostPassMixin"
+        "client.PonderSceneMixin",
+        "client.PonderTooltipHandlerMixin",
+        "client.PostPassMixin",
+        "client.RecipeBookComponentMixin"
     ],
     "injectors": {
         "defaultRequire": 1

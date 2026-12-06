@@ -178,6 +178,7 @@ public class PetrolparkTags {
 
         CUTTING_CAUSES_CRYING,
         FLAGGABLE,
+        PONDER_ICON_RETAINS_COMPONENTS,
         SLIPPING_POTION_INGREDIENTS,
         ;
 

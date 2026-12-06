@@ -6,14 +6,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 
-import petrolpark.mc.library.PetrolparkTags;
-import petrolpark.mc.library.compat.create.core.world.block.entity.basin.BelowBasinOperatingBlockEntity;
-import petrolpark.mc.library.compat.create.shared.registry.SharedCreateBlockEntityTypes;
-import petrolpark.mc.library.compat.create.shared.registry.SharedCreateDamageSources;
-import petrolpark.mc.library.compat.create.shared.registry.SharedCreateFluids;
-import petrolpark.mc.library.compat.create.shared.registry.SharedCreateRecipeTypes;
-import petrolpark.mc.library.core.world.entity.EntityFallOnEvent;
-import petrolpark.mc.library.shared.SharedFeatureFlag;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.fluids.FluidFX;
 import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity;
@@ -34,7 +26,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
@@ -47,6 +38,14 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import petrolpark.mc.library.PetrolparkTags;
+import petrolpark.mc.library.compat.create.core.world.block.entity.basin.BelowBasinOperatingBlockEntity;
+import petrolpark.mc.library.compat.create.shared.registry.SharedCreateBlockEntityTypes;
+import petrolpark.mc.library.compat.create.shared.registry.SharedCreateDamageSources;
+import petrolpark.mc.library.compat.create.shared.registry.SharedCreateFluids;
+import petrolpark.mc.library.compat.create.shared.registry.SharedCreateRecipeTypes;
+import petrolpark.mc.library.core.world.entity.EntityFallOnEvent;
+import petrolpark.mc.library.shared.SharedFeatureFlag;
 
 public class BlenderBlockEntity extends BelowBasinOperatingBlockEntity {
 
@@ -78,17 +77,13 @@ public class BlenderBlockEntity extends BelowBasinOperatingBlockEntity {
 
         if (!level.isClientSide() && !hurtingEntities.isEmpty() && getSpeed() != 0f && (aboveState.isAir() || getBasin().isPresent())) {
             final Iterator<WeakReference<LivingEntity>> iterator = hurtingEntities.iterator();
-            final DamageSource damageSource = SharedCreateDamageSources.blender(level);
-            float damage = Mth.clamp(Mth.abs(getSpeed()) / 64f, 0.125f, 5f);
             while (iterator.hasNext()) {
                 final LivingEntity entity = iterator.next().get();
                 if (entity == null || !canHurt(entity)) {
                     iterator.remove();
                     continue;
                 };
-                if (entity.hurt(damageSource, damage) && SharedFeatureFlag.BLOOD.enabled() && !PetrolparkTags.EntityTypes.DOESNT_BLEED.matches(entity)) getBasin()
-                    .flatMap(be -> Optional.ofNullable(level.getCapability(Capabilities.FluidHandler.BLOCK, be.getBlockPos(), be.getBlockState(), be, null)))
-                    .ifPresent(handler -> handler.fill(new FluidStack(SharedCreateFluids.BLOOD.get().getSource(), (int)(damage * 5)), FluidAction.EXECUTE));
+                hurtEntity(entity);
             };
         };
 
@@ -101,6 +96,14 @@ public class BlenderBlockEntity extends BelowBasinOperatingBlockEntity {
             };
 			return;
 		};
+    };
+
+    @SuppressWarnings("null")
+    protected void hurtEntity(LivingEntity entity) {
+        float damage = Mth.clamp(Mth.abs(getSpeed()) / 64f, 0.125f, 5f);
+        if (entity.hurt(SharedCreateDamageSources.blender(level), damage) && SharedFeatureFlag.BLOOD.enabled() && !PetrolparkTags.EntityTypes.DOESNT_BLEED.matches(entity)) getBasin()
+            .flatMap(be -> Optional.ofNullable(level.getCapability(Capabilities.FluidHandler.BLOCK, be.getBlockPos(), be.getBlockState(), be, null)))
+            .ifPresent(handler -> handler.fill(new FluidStack(SharedCreateFluids.BLOOD.get().getSource(), (int)(damage * 5)), FluidAction.EXECUTE));
     };
 
     public static final void onEntityFallOn(EntityFallOnEvent event) {

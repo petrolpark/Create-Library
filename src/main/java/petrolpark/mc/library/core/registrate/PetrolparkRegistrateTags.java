@@ -49,9 +49,11 @@ public class PetrolparkRegistrateTags {
     private static final void genItemTags(RegistrateTagsProvider<Item> provIn) {
         final CreateTagsProvider<Item> prov = new CreateTagsProvider<>(provIn, Item::builtInRegistryHolder);
 
-        prov.tag(PetrolparkTags.Items.CUTTING_CAUSES_CRYING.tag)
-            .addTag(commonItemTag("crops/onion"))
-            .addTag(commonItemTag("foods/onion"));
+        final CreateTagAppender<Item> cryingTagAppender = prov.tag(PetrolparkTags.Items.CUTTING_CAUSES_CRYING.tag);
+        for (String s : new String[]{"crops", "foods"}) {
+            prov.tag(commonItemTag(s + "/onion")); // Remind it this tag exists
+            cryingTagAppender.addTag(commonItemTag(s + "/onion"));
+        };
 
         final CreateTagAppender<Item> flaggableTagAppender = prov.tag(PetrolparkTags.Items.FLAGGABLE.tag);
         tagAllNonBlocksAndEntities(flaggableTagAppender, ResourceLocation.DEFAULT_NAMESPACE,
