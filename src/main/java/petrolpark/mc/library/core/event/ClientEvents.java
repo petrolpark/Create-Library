@@ -6,7 +6,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
-import petrolpark.mc.library.core.client.debug.WaterColorCommand;
+import petrolpark.mc.library.core.client.debug.TestWaterColorCommand;
 import petrolpark.mc.library.core.flags.ItemFlagPole;
 import petrolpark.mc.library.core.world.item.decay.ItemDecay;
 import petrolpark.mc.library.util.Lang;
@@ -16,7 +16,7 @@ public class ClientEvents {
 
     @SubscribeEvent
     public static void registerClientCommands(RegisterClientCommandsEvent event) {
-        WaterColorCommand.register(event.getDispatcher(), event.getBuildContext());
+        TestWaterColorCommand.register(event.getDispatcher(), event.getBuildContext());
     };
 
     @SubscribeEvent

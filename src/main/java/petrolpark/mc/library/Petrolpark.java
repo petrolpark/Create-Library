@@ -31,6 +31,7 @@ import petrolpark.mc.library.core.world.entity.player.team.scoreboard.Scoreboard
 import petrolpark.mc.library.registry.PetrolparkAdvancedIngredientTypes;
 import petrolpark.mc.library.registry.PetrolparkAttachmentTypes;
 import petrolpark.mc.library.registry.PetrolparkAttributes;
+import petrolpark.mc.library.registry.PetrolparkBlockEntityTypes;
 import petrolpark.mc.library.registry.PetrolparkBlocks;
 import petrolpark.mc.library.registry.PetrolparkBogglePatternGeneratorTypes;
 import petrolpark.mc.library.registry.PetrolparkCommandArgumentTypes;
@@ -112,6 +113,7 @@ public class Petrolpark {
         PetrolparkGlobalLootModifierSerializers.register();
         PetrolparkIngredientRandomizerTypes.register();
         PetrolparkNeoForgeIngredientTypes.register();
+        PetrolparkBlockEntityTypes.register();
         PetrolparkBlocks.register();
         PetrolparkItems.register();
         PetrolparkLootConditionTypes.register();

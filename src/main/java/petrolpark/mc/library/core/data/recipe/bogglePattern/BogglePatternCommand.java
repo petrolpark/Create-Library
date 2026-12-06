@@ -1,8 +1,6 @@
 package petrolpark.mc.library.core.data.recipe.bogglePattern;
 
 import com.mojang.brigadier.CommandDispatcher;
-import petrolpark.mc.library.Petrolpark;
-import petrolpark.mc.library.registry.PetrolparkRegistries;
 
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -13,11 +11,13 @@ import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.resources.ResourceLocation;
+import petrolpark.mc.library.Petrolpark;
+import petrolpark.mc.library.registry.PetrolparkRegistries;
 
 public class BogglePatternCommand {
   
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context) {
-        dispatcher.register(Commands.literal(Petrolpark.MOD_ID).then(Commands.literal("bogglepattern")
+        dispatcher.register(Commands.literal(Petrolpark.MOD_ID).then(Commands.literal("boggle_pattern")
             .requires(source -> {
                 return source.hasPermission(2);
             }).then(Commands.literal("list")

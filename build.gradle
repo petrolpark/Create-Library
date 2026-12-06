@@ -224,6 +224,9 @@ java {
     withJavadocJar()
 }
 
+// Leave the javadoc jar out of published artifacts (it's slow to generate); 'build' still produces it
+components.java.withVariantsFromConfiguration(configurations.javadocElements) { skip() }
+
 // Example configuration to allow publishing using the maven-publish plugin
 publishing {
     publications {
