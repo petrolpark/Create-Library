@@ -124,6 +124,7 @@ import petrolpark.mc.library.core.registrate.builder.PetrolparkBlockBuilder;
 import petrolpark.mc.library.core.registrate.builder.PetrolparkBlockEntityBuilder;
 import petrolpark.mc.library.core.registrate.builder.PetrolparkEntityBuilder;
 import petrolpark.mc.library.core.registrate.builder.PetrolparkItemBuilder;
+import petrolpark.mc.library.core.registrate.builder.PotionBuilder;
 import petrolpark.mc.library.core.registrate.builder.shared.SharedBlockBuilder;
 import petrolpark.mc.library.core.registrate.builder.shared.SharedBlockEntityBuilder;
 import petrolpark.mc.library.core.registrate.builder.shared.SharedItemBuilder;
@@ -170,7 +171,7 @@ public abstract class AbstractPetrolparkRegistrate<R extends AbstractPetrolparkR
 
     @Override
     public <T extends Block, P> PetrolparkBlockBuilder<T, P> block(@Nonnull P parent, @Nonnull String name, @Nonnull NonNullFunction<BlockBehaviour.Properties, T> factory) {
-        return (PetrolparkBlockBuilder<T, P>)entry(name, callback -> PetrolparkBlockBuilder.create(this, parent, name, callback, factory));
+        return (PetrolparkBlockBuilder<T, P>)entry(name, callback -> PetrolparkBlockBuilder.create(self(), parent, name, callback, factory));
     };
 
     @Override
@@ -180,7 +181,7 @@ public abstract class AbstractPetrolparkRegistrate<R extends AbstractPetrolparkR
 
     @Override
     public <T extends Item, P> PetrolparkItemBuilder<T, P> item(@Nonnull P parent, @Nonnull String name, @Nonnull NonNullFunction<Item.Properties, T> factory) {
-        return (PetrolparkItemBuilder<T, P>)entry(name, callback -> PetrolparkItemBuilder.create(this, parent, name, callback, factory));
+        return (PetrolparkItemBuilder<T, P>)entry(name, callback -> PetrolparkItemBuilder.create(self(), parent, name, callback, factory));
     };
 
     @Override
@@ -190,7 +191,7 @@ public abstract class AbstractPetrolparkRegistrate<R extends AbstractPetrolparkR
 
     @Override
     public <T extends BlockEntity, P> PetrolparkBlockEntityBuilder<T, P> blockEntity(@Nonnull P parent, @Nonnull String name, @Nonnull BlockEntityFactory<T> factory) {
-        return (PetrolparkBlockEntityBuilder<T, P>)entry(name, callback -> PetrolparkBlockEntityBuilder.create(this, parent, name, callback, factory));
+        return (PetrolparkBlockEntityBuilder<T, P>)entry(name, callback -> PetrolparkBlockEntityBuilder.create(self(), parent, name, callback, factory));
     };
 
     public <T extends BlockEntity> PetrolparkBlockEntityBuilder<T, R> uninstantiableBlockEntity(String name) {
@@ -202,7 +203,7 @@ public abstract class AbstractPetrolparkRegistrate<R extends AbstractPetrolparkR
     // No default lang
     @Override
     public <T extends Entity, P> PetrolparkEntityBuilder<T, P> entity(P parent, String name, EntityFactory<T> factory, MobCategory classification) {
-        return (PetrolparkEntityBuilder<T, P>)entry(name, callback -> new PetrolparkEntityBuilder<>(this, parent, name, callback, factory, classification));
+        return (PetrolparkEntityBuilder<T, P>)entry(name, callback -> new PetrolparkEntityBuilder<>(self(), parent, name, callback, factory, classification));
     };
 
     public <T extends MobEffect> MobEffectBuilder<T, R> mobEffect(String name, MobEffectBuilder.Factory<T> factory) {
@@ -210,7 +211,19 @@ public abstract class AbstractPetrolparkRegistrate<R extends AbstractPetrolparkR
     };
 
     public <T extends MobEffect, P> MobEffectBuilder<T, P> mobEffect(P parent, String name, MobEffectBuilder.Factory<T> factory) {
-        return entry(name, callback -> new MobEffectBuilder<>(this, parent, name, callback, factory));
+        return entry(name, callback -> new MobEffectBuilder<>(self(), parent, name, callback, factory));
+    };
+
+    public PotionBuilder<R> potion(String name) {
+        return potion(name, name);
+    };
+
+    public PotionBuilder<R> potion(String name, String potionName) {
+        return potion(self(), name, potionName);
+    };
+
+    public <P> PotionBuilder<P> potion(P parent, String name, String potionName) {
+        return entry(name, callback -> PotionBuilder.create(self(), parent, potionName, name, callback));
     };
 
     public BadgeRegistrateBuilder<Badge, R> badge(String name) {
@@ -607,7 +620,7 @@ public abstract class AbstractPetrolparkRegistrate<R extends AbstractPetrolparkR
     };
 
     public <T extends Item, P> SharedItemBuilder<T, P> sharedItem(P parent, SharedFeatureFlag featureFlag, String name, NonNullFunction<Item.Properties, T> factory) {
-        return (SharedItemBuilder<T, P>)sharedEntry(featureFlag, callback -> new SharedItemBuilder<>(this, parent, featureFlag, getSharedPath(name), callback, factory));
+        return (SharedItemBuilder<T, P>)sharedEntry(featureFlag, callback -> new SharedItemBuilder<>(self(), parent, featureFlag, getSharedPath(name), callback, factory));
     };
 
     public <T extends Item> SharedItemBuilder<T, R> sharedItem(SharedFeatureFlag featureFlag, String name, NonNullFunction<Item.Properties, T> factory) {

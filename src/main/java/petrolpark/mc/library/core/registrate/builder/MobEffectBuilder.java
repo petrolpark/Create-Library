@@ -77,7 +77,7 @@ public class MobEffectBuilder<T extends MobEffect, P> extends AbstractBuilder<Mo
     };
 
     public PotionBuilder<? extends MobEffectBuilder<T, P>> potion(String potionName, NonNullUnaryOperator<MobEffectBuilder.MobEffectInstanceBuilder> builderTransformer) {
-        return getOwner().entry(getName(), callback -> PotionBuilder.create(petrolparkOwner, this, potionName, getName(), callback))
+        return petrolparkOwner.potion(this, getName(), potionName)
             .effect(builderTransformer.apply(new MobEffectBuilder.MobEffectInstanceBuilder(() -> get().getDelegate())));
     };
 

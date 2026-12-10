@@ -7,6 +7,7 @@ import java.util.function.IntConsumer;
 import java.util.stream.Stream;
 
 import com.tterrag.registrate.AbstractRegistrate;
+import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.providers.ProviderType;
 import com.tterrag.registrate.providers.RegistrateRecipeProvider;
 import com.tterrag.registrate.util.OneTimeEventReceiver;
@@ -81,7 +82,7 @@ public record WoodSetEntry(
     List<ItemProviderEntry<?, ?>> additionalEntries
 ) implements ITabEntry {
     
-    public static class Builder<REGISTRATE extends AbstractRegistrate<?>> {
+    public static class Builder<REGISTRATE extends AbstractRegistrate<REGISTRATE>> {
 
         protected final REGISTRATE registrate;
         protected final WoodType woodType;
@@ -91,6 +92,7 @@ public record WoodSetEntry(
 
         protected String englishName;
         protected NonNullFunction<BlockBehaviour.Properties, LeavesBlock> leavesFactory = LeavesBlock::new;
+        protected NonNullFunction<BlockBuilder<LeavesBlock, REGISTRATE>, BlockBuilder<LeavesBlock, REGISTRATE>> leavesTransformer = b -> b;
         protected MapColor planksMapColor = MapColor.WOOD;
         protected MapColor logMapColor = MapColor.PODZOL;
         protected boolean wooden = true;
@@ -122,6 +124,11 @@ public record WoodSetEntry(
 
         public WoodSetEntry.Builder<REGISTRATE> leavesFactory(NonNullFunction<BlockBehaviour.Properties, LeavesBlock> leavesFactory) {
             this.leavesFactory = leavesFactory;
+            return this;
+        };
+
+        public WoodSetEntry.Builder<REGISTRATE> transformLeaves(NonNullFunction<BlockBuilder<LeavesBlock, REGISTRATE>, BlockBuilder<LeavesBlock, REGISTRATE>> leavesTransformer) {
+            this.leavesTransformer = leavesTransformer;
             return this;
         };
 
@@ -316,6 +323,7 @@ public record WoodSetEntry(
                 .tag(ItemTags.LEAVES)
                 .compostable(0.3f)
                 .build()
+                .transform(leavesTransformer)
                 .register();
 
             final BlockEntry<SlabBlock> slab = registrate.block(woodName + "_slab", SlabBlock::new)
