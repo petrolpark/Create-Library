@@ -13,7 +13,7 @@
     ],
     "key": {
         "P": {
-            "tag": "create:propeller"
+            "item": "create:propeller"
         },
         "A": {
             "item": "create:andesite_alloy_block"

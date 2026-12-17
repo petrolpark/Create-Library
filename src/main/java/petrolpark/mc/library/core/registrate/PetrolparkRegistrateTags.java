@@ -49,6 +49,9 @@ public class PetrolparkRegistrateTags {
     private static final void genItemTags(RegistrateTagsProvider<Item> provIn) {
         final CreateTagsProvider<Item> prov = new CreateTagsProvider<>(provIn, Item::builtInRegistryHolder);
 
+        prov.tag(commonItemTag("string"))
+            .add(Items.STRING);
+
         final CreateTagAppender<Item> cryingTagAppender = prov.tag(PetrolparkTags.Items.CUTTING_CAUSES_CRYING.tag);
         for (String s : new String[]{"crops", "foods"}) {
             prov.tag(commonItemTag(s + "/onion")); // Remind it this tag exists

@@ -6,7 +6,7 @@ import com.tterrag.registrate.util.entry.BlockEntityEntry;
 
 import petrolpark.mc.library.core.flags.FlaggableSmartBlockEntity;
 import petrolpark.mc.library.core.scratch.world.block.ProgrammingBlockEntity;
-import petrolpark.mc.library.core.world.block.soil.SoilBlockEntity;
+import petrolpark.mc.library.core.world.block.fertilizedFarm.FertilizedFarmBlockEntity;
 import petrolpark.mc.library.shared.SharedFeatureFlag;
 import petrolpark.mc.library.shared.world.item.crafting.drying.rack.DryingRackBlockEntity;
 import petrolpark.mc.library.shared.world.item.crafting.drying.rack.DryingRackBlockEntityRenderer;
@@ -22,7 +22,7 @@ public class SharedBlockEntityTypes {
     public static final BlockEntityEntry<FlaggableSmartBlockEntity> FLAGGABLE = REGISTRATE.blockEntity("flaggable", FlaggableSmartBlockEntity::new)
         .register();
 
-    public static final BlockEntityEntry<SoilBlockEntity> SOIL = REGISTRATE.blockEntity("soil", SoilBlockEntity::new)
+    public static final BlockEntityEntry<FertilizedFarmBlockEntity> SOIL = REGISTRATE.blockEntity("soil", FertilizedFarmBlockEntity::new)
         .register();
   
     public static final BlockEntityEntry<ProgrammingBlockEntity> PROGRAMMING_BLOCK = REGISTRATE.sharedBlockEntity(SharedFeatureFlag.PROGRAMMING_BLOCK, "programming_block", ProgrammingBlockEntity::new)

@@ -7,13 +7,12 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Queue;
 
-import petrolpark.mc.library.core.world.block.ttPipe.valve.IValve;
-import petrolpark.mc.library.util.BlockFace;
-
+import net.createmod.catnip.math.BlockFace;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import petrolpark.mc.library.core.world.block.ttPipe.valve.IValve;
 
 public interface ITTPipeConnectionHandler<VALVE extends IValve<VALVE>, HANDLER extends ITTPipeConnectionHandler<VALVE, HANDLER>> {
     

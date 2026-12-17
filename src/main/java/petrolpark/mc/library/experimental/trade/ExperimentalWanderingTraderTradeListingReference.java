@@ -2,20 +2,20 @@ package petrolpark.mc.library.experimental.trade;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import petrolpark.mc.library.registry.PetrolparkTradeListingReferenceTypes;
-import petrolpark.mc.library.util.codec.CodecHelper;
 
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.entity.npc.VillagerTrades.ItemListing;
+import petrolpark.mc.library.registry.PetrolparkTradeListingReferenceTypes;
 
 public record ExperimentalWanderingTraderTradeListingReference(int group, int index) implements ITradeListingReference {
 
     public static final MapCodec<ExperimentalWanderingTraderTradeListingReference> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-        CodecHelper.POS_INT.fieldOf("group").forGetter(ExperimentalWanderingTraderTradeListingReference::group),
-        CodecHelper.POS_INT.fieldOf("index").forGetter(ExperimentalWanderingTraderTradeListingReference::index)
+        ExtraCodecs.NON_NEGATIVE_INT.fieldOf("group").forGetter(ExperimentalWanderingTraderTradeListingReference::group),
+        ExtraCodecs.NON_NEGATIVE_INT.fieldOf("index").forGetter(ExperimentalWanderingTraderTradeListingReference::index)
     ).apply(instance, ExperimentalWanderingTraderTradeListingReference::new));
 
     public static final StreamCodec<ByteBuf, ExperimentalWanderingTraderTradeListingReference> STREAM_CODEC = StreamCodec.composite(

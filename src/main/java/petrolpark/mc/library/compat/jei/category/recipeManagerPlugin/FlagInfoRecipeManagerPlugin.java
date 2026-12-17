@@ -6,6 +6,10 @@ import java.util.Optional;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
+import mezz.jei.api.ingredients.IIngredientType;
+import mezz.jei.api.ingredients.ITypedIngredient;
+import mezz.jei.api.recipe.advanced.ISimpleRecipeManagerPlugin;
+import mezz.jei.common.util.RegistryUtil;
 import petrolpark.mc.library.compat.jei.category.FlagInfoCategory.FlagInfoRecipe;
 import petrolpark.mc.library.compat.jei.ingredient.FlagIngredientType.FlagHolderHolder;
 import petrolpark.mc.library.core.flags.Flaggable;
@@ -13,18 +17,13 @@ import petrolpark.mc.library.core.flags.IFlagPole;
 import petrolpark.mc.library.registry.PetrolparkRegistries;
 import petrolpark.mc.library.util.Pair;
 
-import mezz.jei.api.ingredients.IIngredientType;
-import mezz.jei.api.ingredients.ITypedIngredient;
-import mezz.jei.api.recipe.advanced.ISimpleRecipeManagerPlugin;
-import mezz.jei.common.util.RegistryUtil;
-
 @ParametersAreNonnullByDefault
-public class FlagInfoRecipeManager<STACK> implements ISimpleRecipeManagerPlugin<FlagInfoRecipe> {
+public class FlagInfoRecipeManagerPlugin<STACK> implements ISimpleRecipeManagerPlugin<FlagInfoRecipe> {
 
     protected final Flaggable<?, STACK> flaggable;
     protected final IIngredientType<STACK> ingredientType;
 
-    public FlagInfoRecipeManager(Flaggable<?, STACK> flaggable, IIngredientType<STACK> ingredientType) {
+    public FlagInfoRecipeManagerPlugin(Flaggable<?, STACK> flaggable, IIngredientType<STACK> ingredientType) {
         this.flaggable = flaggable;
         this.ingredientType = ingredientType;
     };

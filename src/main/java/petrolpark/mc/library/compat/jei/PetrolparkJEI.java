@@ -21,16 +21,22 @@ import mezz.jei.common.transfer.RecipeTransferService;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
 import petrolpark.mc.library.Petrolpark;
 import petrolpark.mc.library.compat.jei.category.FlagInfoCategory;
 import petrolpark.mc.library.compat.jei.category.IntrinsicFlagsCategory;
+import petrolpark.mc.library.compat.jei.category.MobEffectConferenceCategory;
+import petrolpark.mc.library.compat.jei.category.MobEffectInformationCategory;
 import petrolpark.mc.library.compat.jei.category.extension.WoodCraftingCategoryExtension;
-import petrolpark.mc.library.compat.jei.category.recipeManagerPlugin.FlagInfoRecipeManager;
+import petrolpark.mc.library.compat.jei.category.recipeManagerPlugin.FlagInfoRecipeManagerPlugin;
+import petrolpark.mc.library.compat.jei.category.recipeManagerPlugin.MobEffectConferenceRecipeManagerPlugin;
+import petrolpark.mc.library.compat.jei.category.recipeManagerPlugin.MobEffectDescriptionRecipeManagerPlugin;
 import petrolpark.mc.library.compat.jei.ingredient.BiomeIngredientType;
 import petrolpark.mc.library.compat.jei.ingredient.BlockStateIngredientType;
 import petrolpark.mc.library.compat.jei.ingredient.FlagIngredientType;
+import petrolpark.mc.library.compat.jei.ingredient.MobEffectIngredientType;
 import petrolpark.mc.library.compat.jei.subtypeInterpreter.RecipeBookItemSubtypeInterpreter;
 import petrolpark.mc.library.compat.jei.subtypeInterpreter.RestaurantMenuItemSubtypeInterpreter;
 import petrolpark.mc.library.compat.jei.subtypeInterpreter.WoodenItemSubtypeInterpreter;
@@ -52,6 +58,9 @@ public class PetrolparkJEI implements IModPlugin {
 
     public static IJeiRuntime JEI_RUNTIME = null;
 
+    protected MobEffectDescriptionRecipeManagerPlugin mobEffectDescriptionPlugin;
+    protected MobEffectConferenceRecipeManagerPlugin mobEffectConferencePlugin;
+
     public static final void ctor(IEventBus modEventBus, IEventBus mainEventBus) {
         mainEventBus.register(RECIPE_BOOK_ITEM_JEI_CATEGORY_CACHE);
     };
@@ -63,6 +72,8 @@ public class PetrolparkJEI implements IModPlugin {
         registration.addRecipeCategories(new FlagInfoCategory(guiHelper));
         registration.addRecipeCategories(new IntrinsicFlagsCategory<>(guiHelper, Registries.ITEM.location(), VanillaTypes.ITEM_STACK, IntrinsicFlagsCategory.ITEM_RECIPE_TYPE));
         registration.addRecipeCategories(new IntrinsicFlagsCategory<>(guiHelper, Registries.FLUID.location(), NeoForgeTypes.FLUID_STACK, IntrinsicFlagsCategory.FLUID_RECIPE_TYPE));
+
+        registration.addRecipeCategories(new MobEffectInformationCategory(registration.getJeiHelpers()), new MobEffectConferenceCategory(registration.getJeiHelpers()));
 
         BiomeIngredientType.HELPER.registerTagInfoCategory(registration);
         FlagIngredientType.HELPER.registerTagInfoCategory(registration);
@@ -76,6 +87,9 @@ public class PetrolparkJEI implements IModPlugin {
 
         BiomeIngredientType.HELPER.addTagRecipes(registration);
         FlagIngredientType.HELPER.addTagRecipes(registration);
+
+        registration.addRecipes(MobEffectInformationCategory.RECIPE_TYPE, mobEffectDescriptionPlugin.getAllRecipes());
+        registration.addRecipes(MobEffectConferenceCategory.RECIPE_TYPE, mobEffectConferencePlugin.getAllRecipes());
     };
 
     @Override
@@ -92,6 +106,7 @@ public class PetrolparkJEI implements IModPlugin {
         );
         registration.register(BlockStateIngredientType.TYPE, Collections.emptySet(), BlockStateIngredientType.HELPER, BlockStateIngredientType.RENDERER, BlockState.CODEC);
         registration.register(FlagIngredientType.TYPE, FlagIngredientType.HELPER.streamAll().toList(), FlagIngredientType.HELPER, FlagIngredientType.ICON_RENDERER, FlagIngredientType.HELPER.codec());
+        registration.register(MobEffectIngredientType.TYPE, BuiltInRegistries.MOB_EFFECT.holders().map(effect -> new MobEffectInstance(effect, 600)).toList(), MobEffectIngredientType.HELPER, MobEffectIngredientType.RENDERER, MobEffectInstance.CODEC);
     };
 
     @Override
@@ -103,8 +118,11 @@ public class PetrolparkJEI implements IModPlugin {
 
     @Override
     public void registerAdvanced(IAdvancedRegistration registration) {
-        registration.addTypedRecipeManagerPlugin(FlagInfoCategory.RECIPE_TYPE, new FlagInfoRecipeManager<>(Flaggables.ITEM, VanillaTypes.ITEM_STACK));
-        registration.addTypedRecipeManagerPlugin(FlagInfoCategory.RECIPE_TYPE, new FlagInfoRecipeManager<>(Flaggables.FLUID, NeoForgeTypes.FLUID_STACK));
+        registration.addTypedRecipeManagerPlugin(FlagInfoCategory.RECIPE_TYPE, new FlagInfoRecipeManagerPlugin<>(Flaggables.ITEM, VanillaTypes.ITEM_STACK));
+        registration.addTypedRecipeManagerPlugin(FlagInfoCategory.RECIPE_TYPE, new FlagInfoRecipeManagerPlugin<>(Flaggables.FLUID, NeoForgeTypes.FLUID_STACK));
+
+        registration.addTypedRecipeManagerPlugin(MobEffectInformationCategory.RECIPE_TYPE, mobEffectDescriptionPlugin = new MobEffectDescriptionRecipeManagerPlugin(registration.getJeiHelpers()));
+        registration.addTypedRecipeManagerPlugin(MobEffectConferenceCategory.RECIPE_TYPE, mobEffectConferencePlugin = new MobEffectConferenceRecipeManagerPlugin(registration.getJeiHelpers(), VanillaTypes.ITEM_STACK, registration.getJeiHelpers().getPlatformFluidHelper().getFluidIngredientType()));
     };
 
     @Override

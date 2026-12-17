@@ -9,9 +9,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import petrolpark.mc.library.core.flags.GenericFlagPole;
-import petrolpark.mc.library.core.flags.ItemFlagPole;
-import petrolpark.mc.library.core.world.block.entity.IShulkerBoxBlockEntityDuck;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,6 +22,9 @@ import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import petrolpark.mc.library.core.flags.GenericFlagPole;
+import petrolpark.mc.library.core.flags.ItemFlagPole;
+import petrolpark.mc.library.core.world.block.entity.IShulkerBoxBlockEntityDuck;
 
 @Mixin(ShulkerBoxBlock.class)
 public abstract class ShulkerBoxBlockMixin extends BaseEntityBlock {
@@ -46,7 +46,7 @@ public abstract class ShulkerBoxBlockMixin extends BaseEntityBlock {
     )
     public List<ItemStack> petrolpark$flaggedroppedItem(List<ItemStack> original, BlockState state, LootParams.Builder params) {
         if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof ShulkerBoxBlockEntity shulkerBox) {
-            final GenericFlagPole flags = ((IShulkerBoxBlockEntityDuck)shulkerBox).getFlagPole();
+            final GenericFlagPole<ShulkerBoxBlockEntity> flags = ((IShulkerBoxBlockEntityDuck)shulkerBox).getFlagPole();
             original.stream().filter(s -> s.getItem() instanceof BlockItem b && b.getBlock() == this).map(ItemFlagPole::get).forEach(contam -> contam.flagAll(flags.streamOrphanExtrinsicFlags()));
         };
         return original;

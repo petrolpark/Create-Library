@@ -10,6 +10,7 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
@@ -24,7 +25,7 @@ public class DrinkableBucketItem extends BucketItem {
         return new FluidBucketWrapper(stack);
     };
 
-    public DrinkableBucketItem(Fluid content, Properties properties) {
+    public DrinkableBucketItem(Fluid content, Item.Properties properties) {
         super(content, properties);
     };
 

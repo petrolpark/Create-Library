@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.UnaryOperator;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 import com.tterrag.registrate.builders.BuilderCallback;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.providers.ProviderType;
@@ -26,6 +28,7 @@ import petrolpark.mc.library.core.registrate.AbstractPetrolparkRegistrate;
 /**
  * {@link ItemBuilder} without any default datagen
  */
+@ParametersAreNonnullByDefault
 public class PetrolparkItemBuilder<T extends Item, P> extends ItemBuilder<T, P> {
 
     public static <T extends Item, P> PetrolparkItemBuilder<T, P> create(AbstractPetrolparkRegistrate<?> owner, P parent, String name, BuilderCallback callback, NonNullFunction<Item.Properties, T> factory) {

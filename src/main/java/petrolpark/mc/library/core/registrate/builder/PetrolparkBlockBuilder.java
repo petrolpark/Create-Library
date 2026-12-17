@@ -2,7 +2,7 @@ package petrolpark.mc.library.core.registrate.builder;
 
 import java.util.Optional;
 
-import javax.annotation.Nonnull;
+import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.google.gson.JsonElement;
 import com.tterrag.registrate.builders.BlockBuilder;
@@ -16,7 +16,6 @@ import com.tterrag.registrate.util.nullness.NonNullSupplier;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -27,6 +26,7 @@ import petrolpark.mc.library.core.registrate.AbstractPetrolparkRegistrate;
 /**
  * {@link BlockBuilder} without any default datagen
  */
+@ParametersAreNonnullByDefault
 public class PetrolparkBlockBuilder<T extends Block, P> extends BlockBuilder<T, P> {
 
     public static <T extends Block, P> PetrolparkBlockBuilder<T, P> create(AbstractPetrolparkRegistrate<?> owner, P parent, String name, BuilderCallback callback, NonNullFunction<BlockBehaviour.Properties, T> factory) {
@@ -38,7 +38,7 @@ public class PetrolparkBlockBuilder<T extends Block, P> extends BlockBuilder<T, 
     };
 
     @Override
-    public <I extends Item> ItemBuilder<I, BlockBuilder<T, P>> item(@Nonnull NonNullBiFunction<? super T, Properties, ? extends I> factory) {
+    public <I extends Item> ItemBuilder<I, BlockBuilder<T, P>> item(NonNullBiFunction<? super T, Item.Properties, ? extends I> factory) {
         return getOwner().<I, BlockBuilder<T, P>> item(this, getName(), p -> factory.apply(getEntry(), p));
     };
 

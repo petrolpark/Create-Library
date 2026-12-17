@@ -1,6 +1,7 @@
 package petrolpark.mc.library.compat.create.core.world.item.transported;
 
 import javax.annotation.Nullable;
+import javax.annotation.ParametersAreNonnullByDefault;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -9,6 +10,7 @@ import petrolpark.mc.library.compat.create.RequiresCreate;
 import petrolpark.mc.library.registry.PetrolparkDataComponentTypes;
 
 @RequiresCreate
+@ParametersAreNonnullByDefault
 public interface IDirectionalBeltItem<STACK extends DirectionalTransportedItemStack> extends ISpecialBeltItem<STACK> {
 
     /**

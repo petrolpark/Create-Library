@@ -18,6 +18,7 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.common.util.RegistryUtil;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import petrolpark.mc.library.Petrolpark;
@@ -123,7 +124,7 @@ public class FlagInfoCategory extends AbstractRecipeCategory<FlagInfoRecipe> {
     };
 
     public static final Component translate(String suffix, Object ... args) {
-        return Lang.translate("gui.jei.flags." + suffix, args);
+        return Lang.translate("gui.jei.flags." + suffix, args).withStyle(ChatFormatting.GRAY);
     };
 
     public record FlagInfoRecipe(Optional<Pair<ITypedIngredient<?>, IFlagPole<?, ?>>> stackAndFlagPole, FlagHolderHolder flag) {
