@@ -7,15 +7,19 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import com.mojang.serialization.MapCodec;
-import petrolpark.mc.library.shared.ISharedFeature;
-import petrolpark.mc.library.shared.SharedFeatureFlag;
 import com.simibubi.create.AllShapes;
 import com.simibubi.create.content.contraptions.actors.seat.SeatBlock;
 
+import net.createmod.catnip.math.AngleHelper;
+import net.createmod.catnip.math.VecHelper;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction.Axis;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -28,9 +32,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.util.FakePlayer;
+import petrolpark.mc.library.shared.ISharedFeature;
+import petrolpark.mc.library.shared.SharedFeatureFlag;
 
 public class HarnessBlock extends HorizontalDirectionalBlock implements ISharedFeature {
 
@@ -74,8 +81,40 @@ public class HarnessBlock extends HorizontalDirectionalBlock implements ISharedF
 
 		if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
 		final Optional<Entity> leashed = SeatBlock.getLeashed(level, player).toJavaUtil().filter(HarnessBlock::canBeHarnessed); // Why the hell is this a Guava Optional
-        if (leashed.isPresent()) harness(level, pos, leashed.get());
+        if (leashed.isPresent()) {
+			final Optional<Component> obstruction = getNamedObstruction(level, pos, state, leashed.get());
+			if (obstruction.isPresent()) {
+				player.displayClientMessage(Component.translatable(getDescriptionId() + ".in_the_way", obstruction.get()).withStyle(ChatFormatting.RED), true);
+			} else {
+				harness(level, pos, leashed.get());
+			};
+		};
 		return ItemInteractionResult.SUCCESS;
+	};
+
+	public static final Optional<Component> getNamedObstruction(Level level, BlockPos pos, BlockState state, Entity entity) {
+        Vec3 riderPos = Vec3.atBottomCenterOf(pos);
+		final Optional<Vec3> offset = HorseMillProperties.get(entity).map(HorseMillProperties::positionOffset);
+		if (offset.isPresent() && state.hasProperty(FACING)) riderPos = riderPos.add(VecHelper.rotate(offset.get(), AngleHelper.horizontalAngle(state.getValue(FACING)), Axis.Y));
+		final AABB box = entity.getDimensions(entity.getPose()).makeBoundingBox(riderPos).deflate(0.25d); // Some tolerance
+
+		// Blocks
+		final CollisionContext context = CollisionContext.of(entity);
+		for (BlockPos checkPos : BlockPos.betweenClosed(BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ))) {
+			if (checkPos.equals(pos)) continue;
+			final BlockState checkState = level.getBlockState(checkPos);
+			if (checkState.isAir()) continue;
+			final VoxelShape shape = checkState.getCollisionShape(level, checkPos, context);
+			if (shape.isEmpty()) continue;
+			for (AABB shapeBox : shape.toAabbs()) {
+				if (shapeBox.move(checkPos).intersects(box)) return Optional.of(checkState.getBlock().getName());
+			};
+		};
+
+		// Mobs (including those mounted on other Harnesses)
+		return level.getEntities(entity, box, e -> e instanceof Mob && e.isAlive()).stream()
+			.findFirst()
+			.map(Entity::getDisplayName);
 	};
 
     public static final boolean canBeHarnessed(Entity entity) {

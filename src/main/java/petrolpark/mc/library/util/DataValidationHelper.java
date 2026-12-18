@@ -1,5 +1,6 @@
 package petrolpark.mc.library.util;
 
+import java.util.function.BiConsumer;
 import java.util.function.Function;
 
 import com.mojang.serialization.DataResult;
@@ -8,12 +9,21 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.storage.loot.LootContextUser;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
 
 public class DataValidationHelper {
     
     public static final <T extends LootContextUser> void validateHolder(Holder<T> holder, ValidationContext context, String childString) {
+        validateHolder(holder, context, childString, LootContextUser::validate);
+    };
+
+    public static final void validateLootTableHolder(Holder<LootTable> holder, ValidationContext context, String childString) {
+        validateHolder(holder, context, childString, LootTable::validate);
+    };
+
+    public static final <T> void validateHolder(Holder<T> holder, ValidationContext context, String childString, BiConsumer<T, ValidationContext> valueValidator) {
         holder.unwrap()
             .ifLeft(key -> {
                 final String registry = key.registry().toString();
@@ -24,12 +34,12 @@ public class DataValidationHelper {
                     context.reportProblem(registry + " called '" + id + "' is recursively called");
                 } else {
                     context.resolver().get(key.registryKey(), key).ifPresentOrElse(
-                        reference -> reference.value().validate(context.enterElement("->{" + id + "}", key.registryKey())),
+                        reference -> valueValidator.accept(reference.value(), context.enterElement("->{" + id + "}", key.registryKey())),
                         () -> context.reportProblem("Unknown " + registry + " called '" + id + "'")
                     );
                 };
             })
-            .ifRight(value -> value.validate(context.forChild("." + childString)));
+            .ifRight(value -> valueValidator.accept(value, context.forChild("." + childString)));
     };
 
     public static final <T extends LootContextUser> void validateHolderSet(HolderSet<T> holderSet, ValidationContext context, String childString) {

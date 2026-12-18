@@ -4,6 +4,8 @@ import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.mojang.serialization.Codec;
 
+import net.minecraft.core.Holder;
+import net.minecraft.resources.RegistryFileCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootContextUser;
@@ -21,6 +23,8 @@ public interface IngredientRandomizer extends LootContextUser {
         .dispatch("ingredient_randomizer_type", IngredientRandomizer::getType, IngredientRandomizerType::codec);
 
     public static final Codec<IngredientRandomizer> DIRECT_CODEC = Codec.lazyInitialized(() -> Codec.withAlternative(TYPED_CODEC, FromArrayIngredientRandomizer.INLINE_CODEC));
+
+    public static final Codec<Holder<IngredientRandomizer>> CODEC = RegistryFileCodec.create(PetrolparkRegistries.Keys.INGREDIENT_RANDOMIZER, DIRECT_CODEC);
     
     public IAdvancedIngredient<ItemStack> generate(LootContext context);
 

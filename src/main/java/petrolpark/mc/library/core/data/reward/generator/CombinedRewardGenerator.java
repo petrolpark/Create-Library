@@ -42,5 +42,10 @@ public record CombinedRewardGenerator(List<IRewardGenerator> children) implement
         IRewardGenerator.super.validate(context);
         for (int i = 0; i < children().size(); i++) children().get(i).validate(context.forChild(".child[" + i + "]"));
     };
+
+    @Override
+    public void validateRewards(ValidationContext context) {
+        for (int i = 0; i < children().size(); i++) children().get(i).validateRewards(context.forChild(".child[" + i + "]"));
+    };
     
 };

@@ -8,12 +8,12 @@ import java.util.stream.Stream;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
-import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -23,12 +23,13 @@ import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import petrolpark.mc.library.Petrolpark;
-import petrolpark.mc.library.core.data.loot.ILootTableAccessor;
 import petrolpark.mc.library.core.data.reward.info.INamedRewardInfo;
 import petrolpark.mc.library.core.data.reward.info.IRewardInfo;
 import petrolpark.mc.library.registry.PetrolparkRewardTypes;
+import petrolpark.mc.library.util.DataValidationHelper;
 import petrolpark.mc.library.util.ItemHelper;
 import petrolpark.mc.library.util.Lang;
 import petrolpark.mc.library.util.Lang.IndentedTooltipBuilder;
@@ -47,40 +48,38 @@ import petrolpark.mc.library.util.RenderHelper;
  * @author petrolpark
  */
 @ParametersAreNonnullByDefault
-public class GiveLootReward extends AbstractGiveItemsReward implements ILootTableAccessor {
+public class GiveLootReward extends AbstractGiveItemsReward {
 
-    public static final MapCodec<GiveLootReward> CODEC = RecordCodecBuilder.mapCodec(instance -> 
-        ILootTableAccessor.lootTableField(instance)
-        .and(lateItemFunctionsField(instance).t1())
-        .apply(instance, GiveLootReward::new)
-    );
+    public static final MapCodec<GiveLootReward> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+        LootTable.CODEC.fieldOf("loot_table").forGetter(GiveLootReward::lootTable),
+        lateItemFunctionsField(instance).t1()
+    ).apply(instance, GiveLootReward::new));
 
-    protected final Either<ResourceKey<LootTable>, LootTable> lootTable;
+    protected final Holder<LootTable> lootTable;
 
     protected List<ItemStack> possibleStacks;
 
-    public GiveLootReward(Either<ResourceKey<LootTable>, LootTable> lootTable, List<LootItemFunction> functions) {
+    public GiveLootReward(Holder<LootTable> lootTable, List<LootItemFunction> functions) {
         super(functions);
         this.lootTable = lootTable;
     };
 
-    @Override
-    public Either<ResourceKey<LootTable>, LootTable> lootTable() {
+    public Holder<LootTable> lootTable() {
         return lootTable;
     };
 
     @Override
     public Stream<ItemStack> streamStacks(LootContext context) {
         final List<ItemStack> stacks = new ArrayList<>();
-        getLootTable(context).getRandomItems(context, stacks::add);
+        lootTable().value().getRandomItems(context, stacks::add);
         return stacks.stream();
     };
 
     @Override
     public IRewardInfo info() {
-        if (possibleStacks == null) possibleStacks = lootTable().map($ -> Collections.emptyList(), table -> ItemHelper.streamPossibleItems(table).toList());
+        if (possibleStacks == null) possibleStacks = lootTable().unwrap().map($ -> Collections.emptyList(), table -> ItemHelper.streamPossibleItems(table).toList());
         //TODO trim stream to resonable size
-        return new GiveLootReward.Info(possibleStacks, lootTable().left().map(ResourceKey::location));
+        return new GiveLootReward.Info(possibleStacks, lootTable().unwrap().left().map(ResourceKey::location));
     };
 
     public record Info(List<ItemStack> possibleStacks, Optional<ResourceLocation> lootTableLocation) implements INamedRewardInfo {
@@ -126,6 +125,12 @@ public class GiveLootReward extends AbstractGiveItemsReward implements ILootTabl
     @Override
     public RewardAndInfoType getType() {
         return PetrolparkRewardTypes.GIVE_LOOT.get();
+    };
+
+    @Override
+    public void validate(ValidationContext context) {
+        super.validate(context);
+        DataValidationHelper.validateLootTableHolder(lootTable, context, "lootTable");
     };
     
 };

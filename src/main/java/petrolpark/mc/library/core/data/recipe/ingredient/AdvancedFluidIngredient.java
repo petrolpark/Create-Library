@@ -63,7 +63,7 @@ public class AdvancedFluidIngredient extends FluidIngredient {
     @Override
     public boolean equals(Object obj) {
         if (obj == this) return true;
-        return obj instanceof AdvancedFluidIngredient ingredient && ingredient.advancedIngredient.equals(ingredient);
+        return obj instanceof AdvancedFluidIngredient ingredient && ingredient.advancedIngredient.equals(advancedIngredient);
     };
     
 };

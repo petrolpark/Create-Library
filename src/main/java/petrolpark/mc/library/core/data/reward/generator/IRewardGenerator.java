@@ -10,8 +10,11 @@ import net.minecraft.core.Holder;
 import net.minecraft.resources.RegistryFileCodec;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootContextUser;
+import net.minecraft.world.level.storage.loot.ValidationContext;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import petrolpark.mc.library.core.data.reward.IReward;
 import petrolpark.mc.library.registry.PetrolparkRegistries;
+import petrolpark.mc.library.util.DataValidationHelper;
 
 @ParametersAreNonnullByDefault
 public interface IRewardGenerator extends LootContextUser {
@@ -30,4 +33,14 @@ public interface IRewardGenerator extends LootContextUser {
     public Stream<Holder<IReward>> generate(LootContext context);
 
     public RewardGeneratorType getType();
+
+    /**
+     * Validate the {@link LootContextParams} used by the {@link IRewardGenerator#generate generated Rewards} <b>at the point the Rewards are granted</b>
+     * @param context The context with the params with which the generated rewards will be called
+     */
+    public void validateRewards(ValidationContext context);
+
+    public static void validateHolderRewards(Holder<IRewardGenerator> holder, ValidationContext context, String childString) {
+        DataValidationHelper.validateHolder(holder, context, childString, IRewardGenerator::validateRewards);
+    };
 };

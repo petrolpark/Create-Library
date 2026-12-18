@@ -53,7 +53,8 @@ public class PetrolparkMixinPlugin implements IMixinConfigPlugin {
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         // Compat mixins
         String[] mixinPath = mixinClassName.split("\\.");
-        if (mixinPath.length >= getMixinPackagePathLength() && mixinPath[getMixinPackagePathLength()].equals("compat")) return FMLLoader.getLoadingModList().getModFileById(mixinPath[getMixinPackagePathLength() + 1]) != null;
+        int i = getMixinPackagePathLength();
+        if (mixinPath.length > i + 1 && mixinPath[i].equals("compat") && FMLLoader.getLoadingModList().getModFileById(mixinPath[i + 1]) == null) return false;
 
         // Custom predicates
         Supplier<Boolean> predicate = shouldLoad.get(mixinClassName);

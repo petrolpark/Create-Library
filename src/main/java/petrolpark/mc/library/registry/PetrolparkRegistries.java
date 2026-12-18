@@ -32,6 +32,7 @@ import petrolpark.mc.library.core.data.numberProvider.team.LootTeamNumberProvide
 import petrolpark.mc.library.core.data.recipe.bogglePattern.BogglePattern;
 import petrolpark.mc.library.core.data.recipe.bogglePattern.generator.BogglePatternGeneratorType;
 import petrolpark.mc.library.core.data.recipe.ingredient.advanced.IAdvancedIngredientType;
+import petrolpark.mc.library.core.data.recipe.ingredient.randomizer.IngredientRandomizer;
 import petrolpark.mc.library.core.data.recipe.ingredient.randomizer.IngredientRandomizerType;
 import petrolpark.mc.library.core.data.reward.IReward;
 import petrolpark.mc.library.core.data.reward.entity.IEntityReward;
@@ -209,8 +210,9 @@ public class PetrolparkRegistries {
         public static final ResourceKey<Registry<ITeamPredicate.Type>> TEAM_PREDICATE_TYPE = key("team_predicate_type");
         public static final ResourceKey<Registry<ITeamPredicate>> TEAM_PREDICATE = key("team_predicate");
 
-        // Generated ingredients
+        // Ingredients
         public static final ResourceKey<Registry<IngredientRandomizerType>> INGREDIENT_RANDOMIZER_TYPE = key("ingredient_randomizer_type");
+        public static final ResourceKey<Registry<IngredientRandomizer>> INGREDIENT_RANDOMIZER = key("ingredient_randomizer");
         public static final ResourceKey<Registry<IAdvancedIngredientType<ItemStack>>> ADVANCED_ITEM_INGREDIENT_TYPE = key("advanced_ingredient_type");
         public static final ResourceKey<Registry<IAdvancedIngredientType<FluidStack>>> ADVANCED_FLUID_INGREDIENT_TYPE = key("advanced_fluid_ingredient_type");
         
@@ -227,8 +229,11 @@ public class PetrolparkRegistries {
 
         // Restaurants
         public static final ResourceKey<Registry<Restaurant>> RESTAURANT = key("restaurant/definition");
-        public static final ResourceKey<Registry<RestaurantOrderGenerator>> RESTAURANT_ORDER_GENERATOR = key("restaurant/order_generator");
         public static final ResourceKey<Registry<ICustomer.ProviderType>> CUSTOMER_PROVIDER_TYPE = key("restaurant/customer_provider_type");
+        public static final ResourceKey<Registry<RestaurantOrderGenerator>> RESTAURANT_ORDER_GENERATOR = key("restaurant/order_generator");
+        public static final ResourceKey<Registry<Restaurant.OrderGeneratorEntry>> RESTAURANT_ORDER_GENERATOR_ENTRY = key("restaurant/order_generator_entry");
+        public static final ResourceKey<Registry<RestaurantOrderGenerator.ModifierEntry>> RESTAURANT_ORDER_GENERATOR_MODIFIER_ENTRY = key("restaurant/order_generator_modifier_entry");
+        public static final ResourceKey<Registry<RestaurantOrderGenerator.RewardsEntry>> RESTAURANT_ORDER_GENERATOR_REWARDS_ENTRY = key("restaurant/order_generator_rewards_entry");
 
         // Misc
         public static final ResourceKey<Registry<AnimalMoodModifier>> ANIMAL_MOOD_MODIFIER = key("animal_mood_modifier");

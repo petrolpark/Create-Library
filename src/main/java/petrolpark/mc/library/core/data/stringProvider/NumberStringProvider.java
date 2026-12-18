@@ -1,5 +1,7 @@
 package petrolpark.mc.library.core.data.stringProvider;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -8,10 +10,12 @@ import net.createmod.catnip.lang.Lang;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProviders;
 import petrolpark.mc.library.registry.PetrolparkStringProviderTypes;
 
+@ParametersAreNonnullByDefault
 public record NumberStringProvider(NumberProvider numberProvider, NumberStringProvider.Format format) implements StringProvider {
 
     public static final MapCodec<NumberStringProvider> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -68,6 +72,12 @@ public record NumberStringProvider(NumberProvider numberProvider, NumberStringPr
         public String getSerializedName() {
             return name;
         };
+    };
+
+    @Override
+    public void validate(ValidationContext context) {
+        StringProvider.super.validate(context);
+        numberProvider().validate(context.forChild(".number"));
     };
     
 };

@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import petrolpark.mc.library.compat.create.RequiresCreate;
-import petrolpark.mc.library.shared.registry.SharedBlockEntityTypes;
+import petrolpark.mc.library.compat.create.shared.registry.SharedCreateBlockEntityTypes;
 
 @RequiresCreate
 public class SimpleFlaggableBlock extends Block implements IBE<FlaggableSmartBlockEntity> {
@@ -31,7 +31,7 @@ public class SimpleFlaggableBlock extends Block implements IBE<FlaggableSmartBlo
 
     @Override
     public BlockEntityType<? extends FlaggableSmartBlockEntity> getBlockEntityType() {
-        return SharedBlockEntityTypes.FLAGGABLE.get();
+        return SharedCreateBlockEntityTypes.FLAGGABLE.get();
     };
     
 };

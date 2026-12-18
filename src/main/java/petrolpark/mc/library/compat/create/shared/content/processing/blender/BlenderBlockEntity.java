@@ -65,7 +65,6 @@ public class BlenderBlockEntity extends BelowBasinOperatingBlockEntity {
     };
 
     @Override
-    @SuppressWarnings("null")
     public void tick() {
         super.tick();
         final Level level = getLevel();

@@ -8,16 +8,16 @@ import com.mojang.datafixers.Products.P1;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import petrolpark.mc.library.util.codec.CodecHelper;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 public interface ILootPoolModifier extends ILootTableModifier {
 
     static <T extends ILootPoolModifier> P1<RecordCodecBuilder.Mu<T>, Either<String, Integer>> poolField(RecordCodecBuilder.Instance<T> instance) {
-        return instance.group(Codec.either(Codec.STRING, CodecHelper.POS_INT).fieldOf("pool").forGetter(ILootPoolModifier::poolIdentifier));
+        return instance.group(Codec.either(Codec.STRING, ExtraCodecs.NON_NEGATIVE_INT).fieldOf("pool").forGetter(ILootPoolModifier::poolIdentifier));
     };
 
     public Either<String, Integer> poolIdentifier();

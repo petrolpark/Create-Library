@@ -10,6 +10,7 @@ import petrolpark.mc.library.compat.create.core.world.block.multiPart.CreateMult
 @Deprecated(forRemoval = true, since = "1.5.2")
 public abstract class CreateMultiPartBlock<PART extends ICreatePart> extends petrolpark.mc.library.compat.create.core.world.block.multiPart.CreateMultiPartBlock<PART> {
 
+    @Deprecated
     protected CreateMultiPartBlock(BlockBehaviour.Properties properties) {
         super(properties);
     };

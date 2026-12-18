@@ -3,10 +3,6 @@ package petrolpark.mc.library.compat.create.shared.content.processing.centrifuge
 import java.util.List;
 import java.util.stream.Stream;
 
-import petrolpark.mc.library.compat.create.core.world.block.entity.behaviour.AdvancementBehaviour;
-import petrolpark.mc.library.core.world.item.crafting.recipeBook.IRecipeBookAcceptorBlockEntity;
-import petrolpark.mc.library.util.Lang;
-import petrolpark.mc.library.util.RecipeHelper;
 import com.simibubi.create.content.fluids.FluidFX;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -42,6 +38,11 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import petrolpark.mc.library.compat.create.core.world.block.entity.behaviour.AdvancementBehaviour;
+import petrolpark.mc.library.config.PetrolparkConfigs;
+import petrolpark.mc.library.core.world.item.crafting.recipeBook.IRecipeBookAcceptorBlockEntity;
+import petrolpark.mc.library.util.Lang;
+import petrolpark.mc.library.util.RecipeHelper;
 
 public class CentrifugeBlockEntity extends KineticBlockEntity implements IRecipeBookAcceptorBlockEntity {
 
@@ -93,7 +94,7 @@ public class CentrifugeBlockEntity extends KineticBlockEntity implements IRecipe
     };
 
     public int getEachTankCapacity() {
-        return 2000; //TODO config
+        return PetrolparkConfigs.server().centrifugeTankCapacity.get();
     };
 
     protected void onFluidStackChanged() {

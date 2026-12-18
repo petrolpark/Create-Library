@@ -78,7 +78,7 @@ public interface ICustomer {
     };
 
     public default void cancelOrder(ServerLevel level, Player player) {
-        if (getRestaurant().value().orderCancellationRewards().isEmpty()) return;
+        if (getRestaurant().value().orderCancellationRewards().size() == 0) return;
 
         final LootParams.Builder builder = new LootParams.Builder(level).withParameter(PetrolparkLootContextParams.ITEM_HANDLER, new InvWrapper(player.getInventory()));
         supplyLootParams(level, builder);

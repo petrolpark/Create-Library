@@ -14,7 +14,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.loot.LootContextUser;
 import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
@@ -31,9 +30,9 @@ public record RestaurantOrderModifier(
     NumberProvider successMultiplier, NumberProvider failureMultiplier,
     IRestaurantOrder.Entry.Visibility visibility, boolean persistsToMenu
     //TODO comment
-) implements IRestaurantOrder.Entry, LootContextUser {
+) implements IRestaurantOrder.Entry {
 
-    public static final Codec<RestaurantOrderModifier> CODEC = Codec.lazyInitialized(() -> RecordCodecBuilder.create(instance -> 
+    public static final Codec<RestaurantOrderModifier> DIRECT_CODEC = Codec.lazyInitialized(() -> RecordCodecBuilder.create(instance -> 
         instance.group(
             ItemAdvancedIngredient.CODEC.optionalFieldOf("requirement", PetrolparkAdvancedIngredientTypes.ITEM_PASS.get()).forGetter(RestaurantOrderModifier::ingredient),
             NumberProviders.CODEC.fieldOf("success").forGetter(RestaurantOrderModifier::successMultiplier),
@@ -41,7 +40,7 @@ public record RestaurantOrderModifier(
         ).and(IRestaurantOrder.Entry.commonFields(instance))
         .apply(instance, RestaurantOrderModifier::new)
     ));
-
+    
     public List<Component> description(Level level) {
         final List<Component> description = new ArrayList<>();
         ingredient.addToDescription(new IndentedTooltipBuilder.Impl(description));
@@ -58,7 +57,7 @@ public record RestaurantOrderModifier(
 
     @Override
     public void validate(ValidationContext context) {
-        LootContextUser.super.validate(context);
+        IRestaurantOrder.Entry.super.validate(context);
         successMultiplier().validate(context.forChild(".successMultiplier"));
         failureMultiplier().validate(context.forChild(".failureMultiplier"));
     };

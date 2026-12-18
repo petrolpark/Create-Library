@@ -69,7 +69,6 @@ public abstract class AbstractGiveItemsReward implements IReward {
     @Override
     public void validate(ValidationContext context) {
         IReward.super.validate(context);
-        //TODO validate with rewards param set
         for (int i = 0; i < itemFunctions().size(); i++) itemFunctions().get(i).validate(context.forChild("function[" + i + "]"));
     };
     

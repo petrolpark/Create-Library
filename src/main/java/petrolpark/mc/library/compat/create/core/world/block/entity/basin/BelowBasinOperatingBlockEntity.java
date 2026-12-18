@@ -19,7 +19,6 @@ public abstract class BelowBasinOperatingBlockEntity extends AdvancedBasinOperat
     };
 
     @Override
-    @SuppressWarnings("null") // We already checked level is not null
     protected Optional<BasinBlockEntity> getBasin() {
         if (level == null) return Optional.empty();
         if (level.getBlockEntity(getBlockPos().above()) instanceof BasinBlockEntity basinBE) return Optional.of(basinBE);

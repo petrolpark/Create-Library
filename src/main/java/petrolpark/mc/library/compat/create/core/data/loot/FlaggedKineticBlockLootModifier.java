@@ -48,7 +48,7 @@ public class FlaggedKineticBlockLootModifier extends LootModifier {
         if (!PetrolparkTags.Items.FLAGGABLE.matches(item)) return generatedLoot;
         final FlagPoleBehaviour behaviour = kbe.getBehaviour(FlagPoleBehaviour.TYPE);
         if (behaviour == null) return generatedLoot;
-        generatedLoot.stream().filter(stack -> stack.getItem() == item).map(ItemFlagPole::get).forEach(c -> c.flagAll(behaviour.getWrappedFlagPole().streamAllFlags()));
+        generatedLoot.stream().filter(stack -> stack.getItem() == item).map(ItemFlagPole::get).forEach(c -> c.flagAll(behaviour.getFlagPole().streamAllFlags()));
         return generatedLoot;
     };
     

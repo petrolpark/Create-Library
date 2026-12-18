@@ -1,5 +1,7 @@
 package petrolpark.mc.library.core.data.reward;
 
+import java.util.Set;
+
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.mojang.serialization.Codec;
@@ -12,6 +14,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParam;
 import petrolpark.mc.library.core.data.IEntityTarget;
 import petrolpark.mc.library.core.data.reward.entity.IEntityReward;
 import petrolpark.mc.library.core.data.reward.info.INamedRewardInfo;
@@ -79,6 +82,12 @@ public record ContextEntityReward(IEntityTarget target, Holder<IEntityReward> re
     @Override
     public RewardAndInfoType getType() {
         return PetrolparkRewardTypes.CONTEXT_ENTITY.get();
+    };
+
+    @Override
+    public Set<LootContextParam<?>> getReferencedContextParams() {
+        // TODO Auto-generated method stub
+        return IWrappedReward.super.getReferencedContextParams();
     };
     
 };

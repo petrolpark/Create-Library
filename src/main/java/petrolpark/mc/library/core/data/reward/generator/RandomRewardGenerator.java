@@ -63,6 +63,20 @@ public record RandomRewardGenerator(List<RandomRewardGenerator.Entry> entries, N
         return PetrolparkRewardGeneratorTypes.RANDOM.get();
     };
 
+    @Override
+    public void validate(ValidationContext context) {
+        IRewardGenerator.super.validate(context);
+        rolls().validate(context.forChild(".rolls"));
+        for (int i = 0; i < entries().size(); i++)
+            entries().get(i).validate(context);
+    };
+
+    @Override
+    public void validateRewards(ValidationContext context) {
+        for (int i = 0; i < entries().size(); i++)
+            entries().get(i).validateRewards(context);
+    };
+
     public record Entry(NumberProvider weight, Holder<IRewardGenerator> reward) implements LootContextUser {
 
         public static final Codec<RandomRewardGenerator.Entry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -75,6 +89,10 @@ public record RandomRewardGenerator(List<RandomRewardGenerator.Entry> entries, N
             LootContextUser.super.validate(context);
             weight().validate(context.forChild(".weight"));
             DataValidationHelper.validateHolder(reward(), context, "rewardGenerator");
+        };
+        
+        public void validateRewards(ValidationContext context) {
+            IRewardGenerator.validateHolderRewards(reward(), context, "rewardGenerator");
         };
     };
 };

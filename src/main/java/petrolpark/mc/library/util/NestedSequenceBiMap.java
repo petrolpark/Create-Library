@@ -6,7 +6,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import petrolpark.mc.library.util.ISequenceBiMap.IEntry;
 
 public abstract class NestedSequenceBiMap<K, V> implements ISequenceBiMap<K, V, List<K>, NestedSequenceBiMap.Entry<K, V>, NestedSequenceBiMap<K, V>> {
 

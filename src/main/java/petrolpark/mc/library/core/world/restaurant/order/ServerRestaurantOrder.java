@@ -29,7 +29,7 @@ public record ServerRestaurantOrder(
         instance.group(
             Codec.INT.fieldOf("id").forGetter(ServerRestaurantOrder::id),
             ItemAdvancedIngredient.CODEC.fieldOf("order").forGetter(ServerRestaurantOrder::ingredient),
-            Codec.list(RestaurantOrderModifier.CODEC).fieldOf("modifiers").forGetter(ServerRestaurantOrder::modifiers),
+            Codec.list(RestaurantOrderModifier.DIRECT_CODEC).fieldOf("modifiers").forGetter(ServerRestaurantOrder::modifiers),
             RewardEntry.LIST_CODEC.fieldOf("rewards").forGetter(ServerRestaurantOrder::rewardEntries)
         ).apply(instance, ServerRestaurantOrder::new)
     );

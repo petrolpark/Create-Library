@@ -12,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 
 public interface ILootTableAccessor {
 
@@ -26,5 +27,9 @@ public interface ILootTableAccessor {
             key -> context.getResolver().get(Registries.LOOT_TABLE, key).map(Holder::value).orElse(LootTable.EMPTY),
             Function.identity()
         );
+    };
+
+    public default void validate(ValidationContext context) {
+
     };
 };

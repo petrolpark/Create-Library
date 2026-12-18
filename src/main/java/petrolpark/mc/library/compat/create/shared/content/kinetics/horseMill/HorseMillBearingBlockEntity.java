@@ -1,11 +1,14 @@
 package petrolpark.mc.library.compat.create.shared.content.kinetics.horseMill;
 
+import java.util.List;
+
 import com.simibubi.create.AllSoundEvents;
 import com.simibubi.create.content.contraptions.AssemblyException;
 import com.simibubi.create.content.contraptions.ControlledContraptionEntity;
 import com.simibubi.create.content.contraptions.bearing.MechanicalBearingBlockEntity;
 import com.simibubi.create.content.contraptions.bearing.WindmillBearingBlockEntity;
 import com.simibubi.create.foundation.advancement.AllAdvancements;
+import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform;
 
 import net.createmod.catnip.math.VecHelper;
@@ -15,12 +18,22 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import petrolpark.mc.library.compat.create.core.world.block.entity.behaviour.AdvancementBehaviour;
+import petrolpark.mc.library.compat.create.shared.registry.SharedCreateCriterionTriggers;
 
 public class HorseMillBearingBlockEntity extends WindmillBearingBlockEntity {
+
+	protected AdvancementBehaviour advancements;
 
     public HorseMillBearingBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     };
+
+	@Override
+	public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
+		super.addBehaviours(behaviours);
+		behaviours.add(advancements = new AdvancementBehaviour(this));
+	};
 
 	@Override
 	public float calculateAddedStressCapacity() {
@@ -69,14 +82,14 @@ public class HorseMillBearingBlockEntity extends WindmillBearingBlockEntity {
 			return;
 		};
 
-        //TODO advancement
-
 		contraption.removeBlocksFromWorld(level, BlockPos.ZERO);
 		movedContraption = HorseMillContraptionEntity.create(level, this, contraption);
 		final BlockPos anchor = getBlockPos().relative(direction);
 		movedContraption.setPos(anchor.getX(), anchor.getY(), anchor.getZ());
 		movedContraption.setRotationAxis(direction.getAxis());
 		level.addFreshEntity(movedContraption);
+
+        advancements.award(SharedCreateCriterionTriggers.ASSEMBLE_HORSE_MILL_CONTRAPTION.get().trigger(movedContraption));
 
 		AllSoundEvents.CONTRAPTION_ASSEMBLE.playOnServer(level, worldPosition);
 

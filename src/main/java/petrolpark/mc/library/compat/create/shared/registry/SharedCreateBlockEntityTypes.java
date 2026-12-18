@@ -26,6 +26,7 @@ import petrolpark.mc.library.compat.create.shared.content.processing.meshBasin.M
 import petrolpark.mc.library.compat.create.shared.content.processing.meshBasin.MeshBasinSpoutingBehaviour;
 import petrolpark.mc.library.compat.create.shared.content.redstone.programmer.RedstoneProgrammerBlockEntity;
 import petrolpark.mc.library.compat.create.shared.content.redstone.programmer.RedstoneProgrammerBlockEntityRenderer;
+import petrolpark.mc.library.core.flags.FlaggableSmartBlockEntity;
 import petrolpark.mc.library.shared.SharedFeatureFlag;
 
 @RequiresCreate
@@ -51,6 +52,9 @@ public class SharedCreateBlockEntityTypes {
 
     public static final BlockEntityEntry<ExtrusionDieBlockEntity> EXTRUSION_DIE = REGISTRATE.sharedCreateBlockEntity(SharedFeatureFlag.EXTRUSION, "extrusion_die", ExtrusionDieBlockEntity::new)
         .validBlock(SharedCreateBlocks.EXTRUSION_DIE)
+        .register();
+
+    public static final BlockEntityEntry<FlaggableSmartBlockEntity> FLAGGABLE = REGISTRATE.blockEntity("flaggable", FlaggableSmartBlockEntity::new)
         .register();
 
     public static final BlockEntityEntry<HorseMillBearingBlockEntity> HORSE_MILL_BEARING = REGISTRATE.sharedCreateBlockEntity(SharedFeatureFlag.HORSE_MILL, "horse_mill_bearing", HorseMillBearingBlockEntity::new)

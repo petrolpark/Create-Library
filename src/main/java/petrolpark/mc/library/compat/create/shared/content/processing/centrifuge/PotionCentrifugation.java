@@ -77,7 +77,6 @@ public class PotionCentrifugation {
                 RecyclingManager.getInverse(mix.ingredient())
             ))
         );
-        //TODO recipes
         initialized = true;
     };
 
@@ -211,7 +210,7 @@ public class PotionCentrifugation {
 
         @Override
         public RecipeType<?> getType() {
-            return SharedCreateRecipeTypes.CENTRIFUGATION.getType(); //TODO check if not dodgy
+            return SharedCreateRecipeTypes.CENTRIFUGATION.getType();
         };
 
     };

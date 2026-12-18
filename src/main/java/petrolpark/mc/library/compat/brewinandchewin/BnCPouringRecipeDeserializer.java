@@ -19,6 +19,9 @@ import petrolpark.mc.library.config.PetrolparkConfigs;
 import petrolpark.mc.library.core.data.recipe.compat.CompatRecipeDeserializer;
 import petrolpark.mc.library.util.codec.RecordDecoderBuilder;
 
+/**
+ * TODO emptying recipe - or just remove as CCK does this too
+ */
 @RequiresCreate
 public class BnCPouringRecipeDeserializer implements CompatRecipeDeserializer<FillingRecipe> {
 

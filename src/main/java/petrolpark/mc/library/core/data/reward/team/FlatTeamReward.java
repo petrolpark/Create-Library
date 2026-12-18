@@ -14,24 +14,24 @@ import petrolpark.mc.library.registry.PetrolparkRewardTypes;
 import petrolpark.mc.library.util.codec.CodecHelper;
 
 @ParametersAreNonnullByDefault
-public record FlatTeamReward(Holder<IReward> rewardHolder) implements ITeamReward {
+public record FlatTeamReward(Holder<IReward> rewardHolder) implements IWrappedTeamReward<IReward> {
 
     public static final MapCodec<FlatTeamReward> CODEC = CodecHelper.singleFieldMap(IReward.CODEC, "reward", FlatTeamReward::rewardHolder, FlatTeamReward::new);
     public static final Codec<FlatTeamReward> INLINE_CODEC = IReward.CODEC.xmap(FlatTeamReward::new, FlatTeamReward::rewardHolder);
 
     @Override
-    public IRewardInfo info() {
-        return rewardHolder().value().info();
+    public boolean reward(ITeam team, LootContext context, float multiplier, boolean simulate) {
+        return rewardHolder().value().reward(context, multiplier, simulate);
+    };
+
+    @Override
+    public IRewardInfo wrapInfo(IRewardInfo info) {
+        return info;
     };
 
     @Override
     public TeamRewardType getType() {
         return PetrolparkRewardTypes.TEAM_FLAT.get();
-    };
-
-    @Override
-    public boolean reward(ITeam team, LootContext context, float multiplier, boolean simulate) {
-        return rewardHolder().value().reward(context, multiplier, simulate);
     };
     
 };

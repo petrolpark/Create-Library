@@ -1,5 +1,8 @@
 package petrolpark.mc.library.core.data.reward.entity;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.mojang.serialization.MapCodec;
@@ -16,6 +19,8 @@ import net.minecraft.world.entity.ai.gossip.GossipType;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParam;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProviders;
 import petrolpark.mc.library.Petrolpark;
@@ -112,6 +117,17 @@ public record VillagerGossipEntityReward(GossipType type, NumberProvider value, 
     @Override
     public EntityRewardAndInfoType getType() {
         return PetrolparkRewardTypes.ENTITY_GOSSIP.get();
+    };
+
+    @Override
+    public Set<LootContextParam<?>> getReferencedContextParams() {
+        return new HashSet<>(target().getReferencedParam());
+    };
+
+    @Override
+    public void validate(ValidationContext context) {
+        IEntityReward.super.validate(context);
+        value().validate(context.forChild(".value"));
     };
     
 };

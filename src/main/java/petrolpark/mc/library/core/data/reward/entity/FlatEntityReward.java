@@ -14,14 +14,14 @@ import petrolpark.mc.library.registry.PetrolparkRewardTypes;
 import petrolpark.mc.library.util.codec.CodecHelper;
 
 @ParametersAreNonnullByDefault
-public record FlatEntityReward(Holder<IReward> rewardHolder) implements IEntityReward {
+public record FlatEntityReward(Holder<IReward> rewardHolder) implements IWrappedEntityReward<IReward> {
 
     public static final MapCodec<FlatEntityReward> CODEC = CodecHelper.singleFieldMap(IReward.CODEC, "reward", FlatEntityReward::rewardHolder, FlatEntityReward::new);
     public static final Codec<FlatEntityReward> INLINE_CODEC = IReward.CODEC.xmap(FlatEntityReward::new, FlatEntityReward::rewardHolder);
 
     @Override
-    public IRewardInfo info() {
-        return rewardHolder().value().info();
+    public IRewardInfo wrapInfo(IRewardInfo info) {
+        return info;
     };
 
     @Override

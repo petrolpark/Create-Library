@@ -22,6 +22,7 @@ import petrolpark.mc.library.core.client.effectShaders.IShaderEffect;
 import petrolpark.mc.library.core.client.effectShaders.ShaderEffectReloadHandler;
 import petrolpark.mc.library.core.data.loot.modifier.LootTableModification;
 import petrolpark.mc.library.core.data.recipe.bogglePattern.BogglePattern;
+import petrolpark.mc.library.core.data.recipe.ingredient.randomizer.IngredientRandomizer;
 import petrolpark.mc.library.core.data.reward.IReward;
 import petrolpark.mc.library.core.data.reward.entity.IEntityReward;
 import petrolpark.mc.library.core.data.reward.generator.IRewardGenerator;
@@ -43,6 +44,9 @@ public class ModEvents {
         // Loot/Data
         event.dataPackRegistry(PetrolparkRegistries.Keys.LOOT_TABLE_MODIFICATION, LootTableModification.DIRECT_CODEC);
         event.dataPackRegistry(PetrolparkRegistries.Keys.TEAM_PREDICATE, ITeamPredicate.DIRECT_CODEC);
+
+        // Ingredients
+        event.dataPackRegistry(PetrolparkRegistries.Keys.INGREDIENT_RANDOMIZER, IngredientRandomizer.DIRECT_CODEC, IngredientRandomizer.DIRECT_CODEC);
         
         // Rewards
         event.dataPackRegistry(PetrolparkRegistries.Keys.REWARD_GENERATOR, IRewardGenerator.DIRECT_CODEC, IRewardGenerator.DIRECT_CODEC);
@@ -51,7 +55,10 @@ public class ModEvents {
         
         // Restaurants
         event.dataPackRegistry(PetrolparkRegistries.Keys.RESTAURANT, Restaurant.DIRECT_CODEC, Restaurant.DIRECT_CODEC);
-        event.dataPackRegistry(PetrolparkRegistries.Keys.RESTAURANT_ORDER_GENERATOR, RestaurantOrderGenerator.DIRECT_CODEC, RestaurantOrderGenerator.UNVALIDATED_DIRECT_CODEC);
+        event.dataPackRegistry(PetrolparkRegistries.Keys.RESTAURANT_ORDER_GENERATOR, RestaurantOrderGenerator.DIRECT_CODEC, RestaurantOrderGenerator.DIRECT_CODEC);
+        event.dataPackRegistry(PetrolparkRegistries.Keys.RESTAURANT_ORDER_GENERATOR_ENTRY, Restaurant.OrderGeneratorEntry.DIRECT_CODEC, Restaurant.OrderGeneratorEntry.DIRECT_CODEC);
+        event.dataPackRegistry(PetrolparkRegistries.Keys.RESTAURANT_ORDER_GENERATOR_MODIFIER_ENTRY, RestaurantOrderGenerator.ModifierEntry.DIRECT_CODEC, RestaurantOrderGenerator.ModifierEntry.DIRECT_CODEC);
+        event.dataPackRegistry(PetrolparkRegistries.Keys.RESTAURANT_ORDER_GENERATOR_REWARDS_ENTRY, RestaurantOrderGenerator.RewardsEntry.DIRECT_CODEC, RestaurantOrderGenerator.RewardsEntry.DIRECT_CODEC);
         
         // Misc
         event.dataPackRegistry(PetrolparkRegistries.Keys.ANIMAL_MOOD_MODIFIER, AnimalMoodModifier.DIRECT_CODEC, AnimalMoodModifier.UNVALIDATED_DIRECT_CODEC);

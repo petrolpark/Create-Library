@@ -5,7 +5,6 @@ import java.util.stream.Stream;
 import javax.annotation.Nonnull;
 
 import com.mojang.serialization.MapCodec;
-import petrolpark.mc.library.util.codec.CodecHelper;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -18,6 +17,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.crafting.ICustomIngredient;
 import net.neoforged.neoforge.common.crafting.IngredientType;
+import petrolpark.mc.library.registry.PetrolparkNeoForgeIngredientTypes;
+import petrolpark.mc.library.util.codec.CodecHelper;
 
 public record BlockHolderSetIngredient(HolderSet<Block> blocks) implements ICustomIngredient {
 
@@ -41,8 +42,7 @@ public record BlockHolderSetIngredient(HolderSet<Block> blocks) implements ICust
 
     @Override
     public IngredientType<?> getType() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getType'");
+        return PetrolparkNeoForgeIngredientTypes.BLOCK_SET.get();
     };
     
 };

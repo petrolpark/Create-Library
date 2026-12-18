@@ -32,8 +32,8 @@ public class FlagsBlockComponentProvider implements IBlockComponentProvider {
         if (blockAccessor.getBlockEntity() instanceof SmartBlockEntity sbe) {
             FlagPoleBehaviour behaviour = sbe.getBehaviour(FlagPoleBehaviour.TYPE);
             if (behaviour == null) return;
-            behaviour.getWrappedFlagPole().streamShownFlags().map(Flag::getNameColored).forEach(tooltip::add);
-            behaviour.getWrappedFlagPole().streamShownAbsentFlags().map(Flag::getAbsentNameColored).forEach(tooltip::add);
+            behaviour.getFlagPole().streamShownFlags().map(Flag::getNameColored).forEach(tooltip::add);
+            behaviour.getFlagPole().streamShownAbsentFlags().map(Flag::getAbsentNameColored).forEach(tooltip::add);
         };
     };
     

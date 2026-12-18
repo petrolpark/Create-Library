@@ -19,6 +19,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProviders;
@@ -90,6 +91,13 @@ public record MobEffectEntityReward(Holder<MobEffect> effect, NumberProvider dur
     @Override
     public EntityRewardAndInfoType getType() {
         return PetrolparkRewardTypes.ENTITY_MOB_EFFECT.get();
+    };
+
+    @Override
+    public void validate(ValidationContext context) {
+        IEntityReward.super.validate(context);
+        duration().validate(context.forChild(".duration"));
+        amplifier().validate(context.forChild(".amplifier"));
     };
     
 };

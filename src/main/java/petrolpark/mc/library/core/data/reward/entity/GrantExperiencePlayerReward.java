@@ -13,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProviders;
 import petrolpark.mc.library.Petrolpark;
@@ -82,6 +83,12 @@ public record GrantExperiencePlayerReward(NumberProvider amount) implements IPla
     @Override
     public EntityRewardAndInfoType getType() {
         return PetrolparkRewardTypes.ENTITY_GRANT_EXPERIENCE.get();
+    };
+
+    @Override
+    public void validate(ValidationContext context) {
+        IPlayerReward.super.validate(context);
+        amount().validate(context.forChild(".amount"));
     };
     
 };

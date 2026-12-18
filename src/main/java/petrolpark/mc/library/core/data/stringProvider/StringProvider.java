@@ -1,5 +1,7 @@
 package petrolpark.mc.library.core.data.stringProvider;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 import org.jetbrains.annotations.ApiStatus;
 
 import com.mojang.serialization.Codec;
@@ -10,6 +12,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootContextUser;
 import petrolpark.mc.library.registry.PetrolparkRegistries;
 
+@ParametersAreNonnullByDefault
 public interface StringProvider extends LootContextUser {
     
     /**

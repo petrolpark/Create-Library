@@ -24,13 +24,12 @@ import petrolpark.mc.library.core.data.reward.info.IRewardInfo;
 import petrolpark.mc.library.core.data.reward.info.WrappedRewardInfo;
 import petrolpark.mc.library.core.world.entity.player.team.ITeam;
 import petrolpark.mc.library.registry.PetrolparkRewardTypes;
-import petrolpark.mc.library.util.DataValidationHelper;
 
 /**
  * Rewards a proportion of members of a {@link ITeam} with an {@link IEntityReward}.
  */
 @ParametersAreNonnullByDefault
-public record MembersTeamReward(Holder<IEntityReward> rewardHolder, Either<NumberProvider, NumberProvider> who, boolean random) implements ITeamReward {
+public record MembersTeamReward(Holder<IEntityReward> rewardHolder, Either<NumberProvider, NumberProvider> who, boolean random) implements IWrappedTeamReward<IEntityReward> {
 
     public static final MapCodec<MembersTeamReward> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
         IEntityReward.CODEC.fieldOf("reward").forGetter(MembersTeamReward::rewardHolder),
@@ -62,8 +61,8 @@ public record MembersTeamReward(Holder<IEntityReward> rewardHolder, Either<Numbe
     };
 
     @Override
-    public MembersTeamReward.Info info() {
-        return new MembersTeamReward.Info(rewardHolder().value().info());
+    public IRewardInfo wrapInfo(IRewardInfo info) {
+        return new MembersTeamReward.Info(info);
     };
 
     public static class Info extends WrappedRewardInfo {
@@ -83,11 +82,12 @@ public record MembersTeamReward(Holder<IEntityReward> rewardHolder, Either<Numbe
     public TeamRewardAndInfoType getType() {
         return PetrolparkRewardTypes.TEAM_MEMBERS.get();
     };
-
+    
     @Override
     public void validate(ValidationContext context) {
-        ITeamReward.super.validate(context);
-        DataValidationHelper.validateHolder(rewardHolder(), context, "memberReward");
+        IWrappedTeamReward.super.validate(context);
+        who().ifLeft(count -> count.validate(context.forChild(".count")));
+        who().ifRight(proportion -> proportion.validate(context.forChild(".proportion")));
     };
     
 };

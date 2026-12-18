@@ -168,7 +168,7 @@ public class HorseMillContraptionEntity extends ControlledContraptionEntity {
 
 		final Optional<Vec3> offset = HorseMillProperties.get(passenger).map(HorseMillProperties::positionOffset);
 		if (offset.isPresent()) return toGlobalVector(Vec3.atBottomCenterOf(harnessPos), partialTicks)
-			.add(VecHelper.rotate(offset.get(), getAngle(partialTicks) + AngleHelper.horizontalAngle(harnessState.getValue(HarnessBlock.FACING)), Axis.Y)); //TODO
+			.add(VecHelper.rotate(offset.get(), getAngle(partialTicks) + AngleHelper.horizontalAngle(harnessState.getValue(HarnessBlock.FACING)), Axis.Y));
 	
 		return null;
 	};

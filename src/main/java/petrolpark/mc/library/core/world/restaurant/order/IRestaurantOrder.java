@@ -10,6 +10,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.loot.LootContextUser;
 import petrolpark.mc.library.core.data.recipe.ingredient.advanced.IAdvancedIngredient;
 import petrolpark.mc.library.core.data.reward.info.IRewardInfo;
 import petrolpark.mc.library.util.Lang;
@@ -29,7 +30,7 @@ public interface IRestaurantOrder {
 
     public List<IRewardInfo> rewardsInfo();
 
-    public interface Entry {
+    public interface Entry extends LootContextUser {
 
         public Visibility visibility();
 

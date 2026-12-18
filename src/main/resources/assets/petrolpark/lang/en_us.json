@@ -40,6 +40,7 @@
     "block.petrolpark.shared.drying_rack": "Drying Rack",
     "block.petrolpark.shared.extrusion_die": "Extrusion Die",
     "block.petrolpark.shared.harness": "Harness",
+    "block.petrolpark.shared.harness.in_the_way": "%1$s is in the way",
     "block.petrolpark.shared.horse_mill_bearing": "Horse Mill Bearing",
     "block.petrolpark.shared.mandrel": "Mandrel",
     "block.petrolpark.shared.mashed_potato_block": "Block of Mashed Potato",
@@ -448,6 +449,7 @@
     "petrolpark.gui.jei.flags.children.explanation": "If an ingredient is %1$s, it is also has all of these Flags",
     "petrolpark.gui.jei.flags.parents": "Parents:",
     "petrolpark.gui.jei.flags.parents.explanation": "If an ingredient has any of these Flags, it is also %1$s",
+    "gui.jei.category.tagInformation.mob_effect": "Effect Tags",
     "gui.jei.category.tagInformation.worldgen/biome": "Biome Tags",
 
     "petrolpark.tube.connect_another": "Place another %1$s to connect them",
