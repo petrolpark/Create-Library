@@ -9,9 +9,6 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
-import petrolpark.mc.library.compat.create.RequiresCreate;
-import petrolpark.mc.library.compat.jei.category.ITickableCategory;
-import petrolpark.mc.library.compat.jei.category.PetrolparkRecipeCategory;
 import com.simibubi.create.compat.jei.CreateJEI;
 import com.simibubi.create.compat.jei.DoubleItemIcon;
 import com.simibubi.create.compat.jei.EmptyBackground;
@@ -32,6 +29,9 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.ItemLike;
+import petrolpark.mc.library.compat.create.RequiresCreate;
+import petrolpark.mc.library.compat.jei.category.ITickableCategory;
+import petrolpark.mc.library.compat.jei.category.PetrolparkCreateRecipeCategory;
 
 /**
  * Used to generate JEI Categories for Petrolpark mods.
@@ -253,7 +253,7 @@ public class PetrolparkCategoryBuilder<R extends Recipe<?>, C extends Petrolpark
      * @param factory Initializer of the Category class
      * @return This Category
      */
-    public CreateRecipeCategory<R> build(String name, PetrolparkRecipeCategory.Factory<R> factory) {
+    public CreateRecipeCategory<R> build(String name, PetrolparkCreateRecipeCategory.Factory<R> factory) {
         Supplier<List<RecipeHolder<R>>> recipesSupplier;
         if (createConfigPredicate.test(AllConfigs.server().recipes)) {
             recipesSupplier = () -> {

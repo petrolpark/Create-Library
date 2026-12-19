@@ -434,6 +434,8 @@
     "petrolpark.gui.jei.category.lidded_basin": "Lidded Basin",
     "petrolpark.gui.jei.category.manual_crafting": "Manual-Only Crafting",
     "petrolpark.gui.jei.category.mob_effect_conference": "Effects",
+    "petrolpark.gui.jei.category.mob_effect_conference.method.consume": "Consume",
+    "petrolpark.gui.jei.category.mob_effect_conference.method.cut": "Cut",
     "petrolpark.gui.jei.category.mob_effect_information": "Effect Information",
     "petrolpark.gui.jei.category.mysterious_conversion": "Mysterious Conversion",
     "petrolpark.gui.jei.category.potion_centrifugation": "Potion Centrifugation",

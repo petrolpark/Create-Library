@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 
-public abstract class SimpleConversionCategory<R extends Recipe<?>> extends PetrolparkRecipeCategory<R> {
+public abstract class SimpleConversionCategory<R extends Recipe<?>> extends PetrolparkCreateRecipeCategory<R> {
 
     public SimpleConversionCategory(Info<R> info, IJeiHelpers helpers) {
         super(info, helpers);

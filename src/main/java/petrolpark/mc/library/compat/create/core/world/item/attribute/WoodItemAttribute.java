@@ -15,7 +15,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import petrolpark.mc.library.compat.create.registry.PetrolparkItemAttributeTypes;
-import petrolpark.mc.library.core.world.item.wooden.WoodCraftingShapedRecipe;
+import petrolpark.mc.library.core.world.item.wooden.WoodShapedCraftingRecipe;
 import petrolpark.mc.library.util.WoodHelper;
 import petrolpark.mc.library.util.WoodHelper.Wood;
 import petrolpark.mc.library.util.codec.CodecHelper;
@@ -27,7 +27,7 @@ public record WoodItemAttribute(Wood wood) implements PetrolparkItemAttribute {
 
     @Override
     public boolean appliesTo(ItemStack stack, Level world) {
-        return Objects.equals(WoodCraftingShapedRecipe.getWood(stack), wood());
+        return Objects.equals(WoodShapedCraftingRecipe.getWood(stack), wood());
     };
 
     @Override
@@ -54,7 +54,7 @@ public record WoodItemAttribute(Wood wood) implements PetrolparkItemAttribute {
 
         @Override
         public List<ItemAttribute> getAllAttributes(ItemStack stack, Level level) {
-            return Optional.ofNullable(WoodCraftingShapedRecipe.getWood(stack)).<ItemAttribute>map(WoodItemAttribute::new).stream().toList();
+            return Optional.ofNullable(WoodShapedCraftingRecipe.getWood(stack)).<ItemAttribute>map(WoodItemAttribute::new).stream().toList();
         };
 
         @Override

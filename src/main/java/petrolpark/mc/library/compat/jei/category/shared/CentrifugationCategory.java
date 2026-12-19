@@ -30,12 +30,12 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import petrolpark.mc.library.compat.create.shared.content.processing.centrifuge.ICentrifugationRecipe;
 import petrolpark.mc.library.compat.create.shared.registry.SharedCreateBlocks;
 import petrolpark.mc.library.compat.create.shared.registry.SharedPartialModels;
-import petrolpark.mc.library.compat.jei.category.PetrolparkRecipeCategory;
+import petrolpark.mc.library.compat.jei.category.PetrolparkCreateRecipeCategory;
 import petrolpark.mc.library.core.client.rendering.PetrolparkGuiTexture;
 import petrolpark.mc.library.shared.ISharedFeature;
 import petrolpark.mc.library.shared.SharedFeatureFlag;
 
-public class CentrifugationCategory<R extends Recipe<?> & ICentrifugationRecipe> extends PetrolparkRecipeCategory<R> implements ISharedFeature {
+public class CentrifugationCategory<R extends Recipe<?> & ICentrifugationRecipe> extends PetrolparkCreateRecipeCategory<R> implements ISharedFeature {
 
     private static final AnimatedCentrifuge centrifuge = new AnimatedCentrifuge();
 
@@ -45,10 +45,8 @@ public class CentrifugationCategory<R extends Recipe<?> & ICentrifugationRecipe>
 
     @Override
     public void setRecipe(@Nonnull IRecipeLayoutBuilder builder, @Nonnull RecipeHolder<R> recipeHolder, @Nonnull IFocusGroup focuses) {
+        addOptionalBiomeAndRecipeBookSlots(builder, recipeHolder, 80, 3);
         final R recipe = recipeHolder.value();
-
-        addOptionalRequiredBiomeSlot(builder, recipe, 80, 3);
-        addOptionalRecipeBookSlot(builder, recipeHolder, 99, 3);
 
         final List<Pair<Ingredient, MutableInt>> condensedIngredients = ItemHelper.condenseIngredients(recipe.getIngredients());
 

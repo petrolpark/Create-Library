@@ -1,11 +1,10 @@
-package petrolpark.mc.library.compat.jei;
+package petrolpark.mc.library.compat.jei.drawable;
 
 import javax.annotation.Nonnull;
 
-import petrolpark.mc.library.core.client.rendering.IGuiTexture;
-
 import mezz.jei.api.gui.drawable.IDrawable;
 import net.minecraft.client.gui.GuiGraphics;
+import petrolpark.mc.library.core.client.rendering.IGuiTexture;
 
 public class JEITextureDrawable implements IDrawable {
 

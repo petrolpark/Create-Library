@@ -11,9 +11,10 @@ import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import petrolpark.mc.library.config.PetrolparkConfigs;
 import petrolpark.mc.library.core.flags.ItemFlagPole;
+import petrolpark.mc.library.core.flags.recipe.IHandleFlagsMyselfRecipe;
 
 @Mixin(AbstractCookingRecipe.class)
-public class AbstractCookingRecipeMixin {
+public class AbstractCookingRecipeMixin implements IHandleFlagsMyselfRecipe<SingleRecipeInput> {
   
     @WrapMethod(
         method = "Lnet/minecraft/world/item/crafting/AbstractCookingRecipe;assemble(Lnet/minecraft/world/item/crafting/SingleRecipeInput;Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/world/item/ItemStack;"

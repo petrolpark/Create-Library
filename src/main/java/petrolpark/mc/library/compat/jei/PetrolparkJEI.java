@@ -1,54 +1,83 @@
 package petrolpark.mc.library.compat.jei;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.neoforge.NeoForgeTypes;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IAdvancedRegistration;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IModIngredientRegistration;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
 import mezz.jei.api.registration.IVanillaCategoryExtensionRegistration;
+import mezz.jei.api.runtime.IIngredientManager;
 import mezz.jei.api.runtime.IJeiRuntime;
 import mezz.jei.common.transfer.RecipeTransferService;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
 import petrolpark.mc.library.Petrolpark;
+import petrolpark.mc.library.compat.Mods;
 import petrolpark.mc.library.compat.jei.category.FlagInfoCategory;
 import petrolpark.mc.library.compat.jei.category.IntrinsicFlagsCategory;
 import petrolpark.mc.library.compat.jei.category.MobEffectConferenceCategory;
 import petrolpark.mc.library.compat.jei.category.MobEffectInformationCategory;
-import petrolpark.mc.library.compat.jei.category.extension.WoodCraftingCategoryExtension;
+import petrolpark.mc.library.compat.jei.category.extension.BookRequiredCraftingCategoryExtension;
+import petrolpark.mc.library.compat.jei.category.extension.SharedIngredientNamespaceTooltipCategoryDecorator;
+import petrolpark.mc.library.compat.jei.category.extension.WoodShapedCraftingCategoryExtension;
 import petrolpark.mc.library.compat.jei.category.recipeManagerPlugin.FlagInfoRecipeManagerPlugin;
 import petrolpark.mc.library.compat.jei.category.recipeManagerPlugin.MobEffectConferenceRecipeManagerPlugin;
 import petrolpark.mc.library.compat.jei.category.recipeManagerPlugin.MobEffectDescriptionRecipeManagerPlugin;
+import petrolpark.mc.library.compat.jei.category.shared.ConversionCategory;
+import petrolpark.mc.library.compat.jei.drawable.MobEffectIconDrawable;
 import petrolpark.mc.library.compat.jei.ingredient.BiomeIngredientType;
+import petrolpark.mc.library.compat.jei.ingredient.BiomeIngredientType.BiomeHolderHolder;
 import petrolpark.mc.library.compat.jei.ingredient.BlockStateIngredientType;
 import petrolpark.mc.library.compat.jei.ingredient.FlagIngredientType;
 import petrolpark.mc.library.compat.jei.ingredient.MobEffectIngredientType;
+import petrolpark.mc.library.compat.jei.recipe.ExampleRecipe;
 import petrolpark.mc.library.compat.jei.subtypeInterpreter.RecipeBookItemSubtypeInterpreter;
-import petrolpark.mc.library.compat.jei.subtypeInterpreter.RestaurantMenuItemSubtypeInterpreter;
+import petrolpark.mc.library.compat.jei.subtypeInterpreter.RestaurantItemSubtypeInterpreter;
 import petrolpark.mc.library.compat.jei.subtypeInterpreter.WoodenItemSubtypeInterpreter;
+import petrolpark.mc.library.core.data.recipe.IBiomeSpecificRecipe;
 import petrolpark.mc.library.core.flags.Flaggables;
 import petrolpark.mc.library.core.world.entity.player.extendedInventory.ExtendedInventoryJeiGuiHandler;
+import petrolpark.mc.library.core.world.item.crafting.BookRequiredCraftingRecipe;
+import petrolpark.mc.library.core.world.item.crafting.recipeBook.IBookRequiredRecipe;
+import petrolpark.mc.library.core.world.item.crafting.recipeBook.RecipeBookItem;
 import petrolpark.mc.library.core.world.item.crafting.recipeBook.RecipeBookItemJEICategoryCache;
-import petrolpark.mc.library.core.world.item.wooden.WoodCraftingShapedRecipe;
+import petrolpark.mc.library.core.world.item.wooden.WoodShapedCraftingRecipe;
 import petrolpark.mc.library.core.world.restaurant.gui.RestaurantOrderScreen;
 import petrolpark.mc.library.core.world.restaurant.gui.RestaurantScreenJEIHandler;
 import petrolpark.mc.library.registry.PetrolparkItems;
 import petrolpark.mc.library.shared.SharedFeatureFlag;
 import petrolpark.mc.library.shared.registry.SharedBlocks;
+import petrolpark.mc.library.shared.registry.SharedMobEffects;
+import petrolpark.mc.library.util.Lang;
 
 @JeiPlugin
 @ParametersAreNonnullByDefault
@@ -65,36 +94,42 @@ public class PetrolparkJEI implements IModPlugin {
         mainEventBus.register(RECIPE_BOOK_ITEM_JEI_CATEGORY_CACHE);
     };
 
-    @Override
-    public void registerCategories(IRecipeCategoryRegistration registration) {
-        final IGuiHelper guiHelper = registration.getJeiHelpers().getGuiHelper();
+    public static final boolean addOptionalRecipeBookSlot(RecipeType<?> recipeType, IRecipeLayoutBuilder builder, RecipeHolder<?> recipeHolder, int x, int y, IDrawable background) {
+        final Minecraft mc = Minecraft.getInstance();
+        final ClientLevel level = mc.level;
+        if (!(recipeHolder.value() instanceof IBookRequiredRecipe bookRecipe) || level == null || !bookRecipe.isBookRequired(level)) return false;
+        builder.addInputSlot(x, y)
+            .setBackground(background, -1, -1)
+            .addItemStack(RecipeBookItem.of(recipeHolder, recipeType.getUid()))
+            .addRichTooltipCallback((view, tooltip) -> tooltip.add(Lang.translate("gui.jei.bookRequired").withStyle(ChatFormatting.GOLD)));
+        return true;
+    };
 
-        registration.addRecipeCategories(new FlagInfoCategory(guiHelper));
-        registration.addRecipeCategories(new IntrinsicFlagsCategory<>(guiHelper, Registries.ITEM.location(), VanillaTypes.ITEM_STACK, IntrinsicFlagsCategory.ITEM_RECIPE_TYPE));
-        registration.addRecipeCategories(new IntrinsicFlagsCategory<>(guiHelper, Registries.FLUID.location(), NeoForgeTypes.FLUID_STACK, IntrinsicFlagsCategory.FLUID_RECIPE_TYPE));
+    public static final boolean addOptionalRequiredBiomeSlot(IRecipeLayoutBuilder builder, Recipe<?> recipe, int x, int y, IDrawable background) {
+        if (!(recipe instanceof IBiomeSpecificRecipe biomeRecipe)) return false;
+        if (biomeRecipe.getAllowedBiomes().map(HolderSet::size).orElse(0) == 0) return false;
+        builder.addSlot(RecipeIngredientRole.RENDER_ONLY, x, y)
+            .setBackground(background, -1, -1)
+            .addIngredients(BiomeIngredientType.TYPE, BiomeSpecificTooltipHelper.streamAllBiomes(biomeRecipe).map(BiomeHolderHolder::new).toList())
+            .addRichTooltipCallback(BiomeSpecificTooltipHelper.getAllowedBiomeList(biomeRecipe)); 
+        return true;
+    };
 
-        registration.addRecipeCategories(new MobEffectInformationCategory(registration.getJeiHelpers()), new MobEffectConferenceCategory(registration.getJeiHelpers()));
-
-        BiomeIngredientType.HELPER.registerTagInfoCategory(registration);
-        FlagIngredientType.HELPER.registerTagInfoCategory(registration);
+    public static final boolean addOptionalBiomeAndRecipeBookSlots(RecipeType<?> recipeType, IRecipeLayoutBuilder builder, RecipeHolder<?> recipeHolder, int x, int y, IDrawable background) {
+        final boolean biomeSlotAdded = addOptionalRequiredBiomeSlot(builder, recipeHolder.value(), x, y, background);
+        return biomeSlotAdded | addOptionalRecipeBookSlot(recipeType, builder, recipeHolder, biomeSlotAdded ? x + 19 : x, y, background);
     };
 
     @Override
-    public void registerRecipes(IRecipeRegistration registration) {
-        FlagInfoCategory.addRecipes(registration);
-        registration.addRecipes(IntrinsicFlagsCategory.ITEM_RECIPE_TYPE, IntrinsicFlagsCategory.getAllRecipes(BuiltInRegistries.ITEM, Flaggables.ITEM));
-        registration.addRecipes(IntrinsicFlagsCategory.FLUID_RECIPE_TYPE, IntrinsicFlagsCategory.getAllRecipes(BuiltInRegistries.FLUID, Flaggables.FLUID));
-
-        BiomeIngredientType.HELPER.addTagRecipes(registration);
-        FlagIngredientType.HELPER.addTagRecipes(registration);
-
-        registration.addRecipes(MobEffectInformationCategory.RECIPE_TYPE, mobEffectDescriptionPlugin.getAllRecipes());
-        registration.addRecipes(MobEffectConferenceCategory.RECIPE_TYPE, mobEffectConferencePlugin.getAllRecipes());
+    public ResourceLocation getPluginUid() {
+        return Petrolpark.asResource("jei");
     };
 
     @Override
-    public void registerVanillaCategoryExtensions(IVanillaCategoryExtensionRegistration registration) {
-        registration.getCraftingCategory().addExtension(WoodCraftingShapedRecipe.class, new WoodCraftingCategoryExtension());
+    public void registerItemSubtypes(ISubtypeRegistration registration) {
+        registration.registerSubtypeInterpreter(PetrolparkItems.RECIPE_BOOK.get(), RecipeBookItemSubtypeInterpreter.INSTANCE);
+        registration.registerSubtypeInterpreter(PetrolparkItems.ORDER_BOOK.get(), RestaurantItemSubtypeInterpreter.INSTANCE);
+        if (SharedFeatureFlag.DRYING_RACK.enabled()) registration.registerSubtypeInterpreter(SharedBlocks.DRYING_RACK.asItem(), WoodenItemSubtypeInterpreter.INSTANCE);
     };
 
     @Override
@@ -110,24 +145,64 @@ public class PetrolparkJEI implements IModPlugin {
     };
 
     @Override
-    public void registerItemSubtypes(ISubtypeRegistration registration) {
-        registration.registerSubtypeInterpreter(PetrolparkItems.RECIPE_BOOK.get(), RecipeBookItemSubtypeInterpreter.INSTANCE);
-        registration.registerSubtypeInterpreter(PetrolparkItems.ORDER_BOOK.get(), RestaurantMenuItemSubtypeInterpreter.INSTANCE);
-        if (SharedFeatureFlag.DRYING_RACK.enabled()) registration.registerSubtypeInterpreter(SharedBlocks.DRYING_RACK.asItem(), WoodenItemSubtypeInterpreter.INSTANCE);
+    public void registerCategories(IRecipeCategoryRegistration registration) {
+        final IGuiHelper guiHelper = registration.getJeiHelpers().getGuiHelper();
+
+        registration.addRecipeCategories(new FlagInfoCategory(guiHelper));
+        registration.addRecipeCategories(new IntrinsicFlagsCategory<>(guiHelper, Registries.ITEM.location(), VanillaTypes.ITEM_STACK, IntrinsicFlagsCategory.ITEM_RECIPE_TYPE));
+        registration.addRecipeCategories(new IntrinsicFlagsCategory<>(guiHelper, Registries.FLUID.location(), NeoForgeTypes.FLUID_STACK, IntrinsicFlagsCategory.FLUID_RECIPE_TYPE));
+
+        registration.addRecipeCategories(new MobEffectInformationCategory(registration.getJeiHelpers()), new MobEffectConferenceCategory(registration.getJeiHelpers()));
+
+        BiomeIngredientType.HELPER.registerTagInfoCategory(registration);
+        FlagIngredientType.HELPER.registerTagInfoCategory(registration);
+
+        if (SharedFeatureFlag.GOLD_CONVERSION.enabled())
+            //TODO recipes
+            registration.addRecipeCategories(new ConversionCategory(ConversionCategory.GOLD_CONVERSION_RECIPE_TYPE, Lang.translate("gui.jei.category.goldConversion"), new MobEffectIconDrawable(SharedMobEffects.MIDAS_TOUCH), registration.getJeiHelpers()));
+        
+        if (!Mods.CREATE.isLoaded())
+            //TODO icon
+            registration.addRecipeCategories(new ConversionCategory(ConversionCategory.MYSTERIOUS_CONVERSION_RECIPE_TYPE, Lang.translate("gui.jei.category.mysteriousConversion"), null, registration.getJeiHelpers()));
+        Mods.CREATE.executeIfInstalled(() -> () -> PetrolparkCreateJEI.registerCategories(registration));
     };
 
     @Override
-    public void registerAdvanced(IAdvancedRegistration registration) {
-        registration.addTypedRecipeManagerPlugin(FlagInfoCategory.RECIPE_TYPE, new FlagInfoRecipeManagerPlugin<>(Flaggables.ITEM, VanillaTypes.ITEM_STACK));
-        registration.addTypedRecipeManagerPlugin(FlagInfoCategory.RECIPE_TYPE, new FlagInfoRecipeManagerPlugin<>(Flaggables.FLUID, NeoForgeTypes.FLUID_STACK));
+    public void registerVanillaCategoryExtensions(IVanillaCategoryExtensionRegistration registration) {
+        registration.getCraftingCategory().addExtension(BookRequiredCraftingRecipe.class, new BookRequiredCraftingCategoryExtension(registration.getJeiHelpers()));
+        registration.getCraftingCategory().addExtension(WoodShapedCraftingRecipe.class, new WoodShapedCraftingCategoryExtension());
+    };
 
-        registration.addTypedRecipeManagerPlugin(MobEffectInformationCategory.RECIPE_TYPE, mobEffectDescriptionPlugin = new MobEffectDescriptionRecipeManagerPlugin(registration.getJeiHelpers()));
-        registration.addTypedRecipeManagerPlugin(MobEffectConferenceCategory.RECIPE_TYPE, mobEffectConferencePlugin = new MobEffectConferenceRecipeManagerPlugin(registration.getJeiHelpers(), VanillaTypes.ITEM_STACK, registration.getJeiHelpers().getPlatformFluidHelper().getFluidIngredientType()));
+
+    @Override
+    public void registerRecipes(IRecipeRegistration registration) {
+        final IIngredientManager ingredients = registration.getIngredientManager();
+
+        FlagInfoCategory.addRecipes(registration);
+        registration.addRecipes(IntrinsicFlagsCategory.ITEM_RECIPE_TYPE, IntrinsicFlagsCategory.getAllRecipes(BuiltInRegistries.ITEM, Flaggables.ITEM));
+        registration.addRecipes(IntrinsicFlagsCategory.FLUID_RECIPE_TYPE, IntrinsicFlagsCategory.getAllRecipes(BuiltInRegistries.FLUID, Flaggables.FLUID));
+
+        BiomeIngredientType.HELPER.addTagRecipes(registration);
+        FlagIngredientType.HELPER.addTagRecipes(registration);
+
+        registration.addRecipes(MobEffectInformationCategory.RECIPE_TYPE, mobEffectDescriptionPlugin.getAllRecipes());
+        registration.addRecipes(MobEffectConferenceCategory.RECIPE_TYPE, mobEffectConferencePlugin.getAllRecipes());
+
+        registration.addRecipes(RecipeTypes.CRAFTING, BookRequiredCraftingCategoryExtension.getAllRecipes());
+
+        final List<ExampleRecipe> mysteriousConversionRecipes = new ArrayList<>(2);
+        if (SharedFeatureFlag.CRYING.enabled()) mysteriousConversionRecipes.add(new ExampleRecipe(
+            ingredients.createTypedIngredient(SharedMobEffects.CRYING.asInstance(), false).get(),
+            ingredients.createTypedIngredient(Items.GHAST_TEAR.getDefaultInstance(), false).get()
+        ));
+
+        if (!Mods.CREATE.isLoaded()) registration.addRecipes(ConversionCategory.MYSTERIOUS_CONVERSION_RECIPE_TYPE, mysteriousConversionRecipes);
+        Mods.CREATE.executeIfInstalled(() -> () -> PetrolparkCreateJEI.registerRecipes(registration, mysteriousConversionRecipes));
     };
 
     @Override
-    public ResourceLocation getPluginUid() {
-        return Petrolpark.asResource("jei");
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        Mods.CREATE.executeIfInstalled(() -> () -> PetrolparkCreateJEI.registerRecipeCatalysts(registration));
     };
 
     @Override
@@ -135,7 +210,20 @@ public class PetrolparkJEI implements IModPlugin {
         registration.addGlobalGuiHandler(new ExtendedInventoryJeiGuiHandler());
 
         registration.addGuiScreenHandler(RestaurantOrderScreen.class, new RestaurantScreenJEIHandler<>(registration.getJeiHelpers().getIngredientManager()));
+
+        Mods.CREATE.executeIfInstalled(() -> () -> PetrolparkCreateJEI.registerGuiHandlers(registration));
 	};
+
+    @Override
+    public void registerAdvanced(IAdvancedRegistration registration) {
+        registration.getJeiHelpers().getAllRecipeTypes().forEach(type -> registration.addRecipeCategoryDecorator(type, new SharedIngredientNamespaceTooltipCategoryDecorator<>(registration.getJeiHelpers())));
+
+        registration.addTypedRecipeManagerPlugin(FlagInfoCategory.RECIPE_TYPE, new FlagInfoRecipeManagerPlugin<>(Flaggables.ITEM, VanillaTypes.ITEM_STACK));
+        registration.addTypedRecipeManagerPlugin(FlagInfoCategory.RECIPE_TYPE, new FlagInfoRecipeManagerPlugin<>(Flaggables.FLUID, NeoForgeTypes.FLUID_STACK));
+
+        registration.addTypedRecipeManagerPlugin(MobEffectInformationCategory.RECIPE_TYPE, mobEffectDescriptionPlugin = new MobEffectDescriptionRecipeManagerPlugin(registration.getJeiHelpers()));
+        registration.addTypedRecipeManagerPlugin(MobEffectConferenceCategory.RECIPE_TYPE, mobEffectConferencePlugin = new MobEffectConferenceRecipeManagerPlugin(registration.getJeiHelpers(), VanillaTypes.ITEM_STACK, registration.getJeiHelpers().getPlatformFluidHelper().getFluidIngredientType()));
+    };
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {

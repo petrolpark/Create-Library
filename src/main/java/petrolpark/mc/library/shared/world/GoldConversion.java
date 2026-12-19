@@ -1,22 +1,45 @@
 package petrolpark.mc.library.shared.world;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
 import java.util.TreeSet;
-import java.util.function.Function;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import javax.annotation.Nullable;
 
-import com.mojang.datafixers.util.Either;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.ParticleUtils;
+import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.ArmorMaterials;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.Tiers;
+import net.minecraft.world.item.armortrim.ArmorTrim;
+import net.minecraft.world.item.armortrim.TrimMaterial;
+import net.minecraft.world.item.armortrim.TrimMaterials;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BannerPatternLayers;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import petrolpark.mc.library.Petrolpark;
 import petrolpark.mc.library.PetrolparkTags;
 import petrolpark.mc.library.compat.Mods;
-import petrolpark.mc.library.core.data.recipe.ExampleRecipe;
 import petrolpark.mc.library.shared.SharedFeatureFlag;
 import petrolpark.mc.library.shared.registry.SharedMobEffects;
 import petrolpark.mc.library.shared.registry.SharedParticleTypes;
@@ -32,45 +55,6 @@ import petrolpark.mc.library.util.Conversion.ItemFrameItemConversion;
 import petrolpark.mc.library.util.Conversion.RegisterConversionEvent;
 import petrolpark.mc.library.util.Conversion.TieredItemConversion;
 import petrolpark.mc.library.util.ItemHelper;
-
-import it.unimi.dsi.fastutil.objects.Object2ObjectOpenCustomHashMap;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.util.ParticleUtils;
-import net.minecraft.util.valueproviders.UniformInt;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ArmorMaterial;
-import net.minecraft.world.item.ArmorMaterials;
-import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackLinkedSet;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.Tiers;
-import net.minecraft.world.item.armortrim.ArmorTrim;
-import net.minecraft.world.item.armortrim.TrimMaterial;
-import net.minecraft.world.item.armortrim.TrimMaterials;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.BannerPatternLayers;
-import net.minecraft.world.phys.AABB;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.TagsUpdatedEvent;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 @EventBusSubscriber
 public class GoldConversion {
@@ -101,22 +85,23 @@ public class GoldConversion {
         return Conversion.convert(level, entity, player, GOLD_ENTITY_CONVERSIONS);
     };
 
-    public static final Stream<RecipeHolder<ExampleRecipe>> streamAllConversions(Collection<ItemStack> ingredients, Level level) {
-        final Map<ItemStack, ItemStack> map = ingredients.stream()
-            .collect(Collectors.toMap(Function.identity(), stack -> convertItemStackToGold(level, stack, null).value()));
-        final Object2ObjectOpenCustomHashMap<ItemStack, List<ItemStack>> recipes = new Object2ObjectOpenCustomHashMap<>(ItemStackLinkedSet.TYPE_AND_TAG);
-        for (Map.Entry<ItemStack, ItemStack> entry : map.entrySet()) {
-            if (ItemStack.isSameItemSameComponents(entry.getKey(), entry.getValue())) continue;
-            recipes.computeIfAbsent(entry.getValue(), $ -> new ArrayList<>()).add(entry.getKey());
-        };
-        return recipes.entrySet().stream().map(entry -> {
-            final ResourceLocation id = BuiltInRegistries.ITEM.getKey(entry.getKey().getItem()); 
-            return new RecipeHolder<>(
-                Petrolpark.asResource("gold_conversion/" + id.getNamespace() + "/" + id.getPath()),
-                new ExampleRecipe(Either.left(Ingredient.of(entry.getValue().stream())), Either.left(entry.getKey()))
-            );
-        });
-    };
+    //TODO move
+    // public static final Stream<RecipeHolder<ExampleRecipe>> streamAllConversions(Collection<ItemStack> ingredients, Level level) {
+    //     final Map<ItemStack, ItemStack> map = ingredients.stream()
+    //         .collect(Collectors.toMap(Function.identity(), stack -> convertItemStackToGold(level, stack, null).value()));
+    //     final Object2ObjectOpenCustomHashMap<ItemStack, List<ItemStack>> recipes = new Object2ObjectOpenCustomHashMap<>(ItemStackLinkedSet.TYPE_AND_TAG);
+    //     for (Map.Entry<ItemStack, ItemStack> entry : map.entrySet()) {
+    //         if (ItemStack.isSameItemSameComponents(entry.getKey(), entry.getValue())) continue;
+    //         recipes.computeIfAbsent(entry.getValue(), $ -> new ArrayList<>()).add(entry.getKey());
+    //     };
+    //     return recipes.entrySet().stream().map(entry -> {
+    //         final ResourceLocation id = BuiltInRegistries.ITEM.getKey(entry.getKey().getItem()); 
+    //         return new RecipeHolder<>(
+    //             Petrolpark.asResource("gold_conversion/" + id.getNamespace() + "/" + id.getPath()),
+    //             new ExampleRecipe(Either.left(Ingredient.of(entry.getValue().stream())), Either.left(entry.getKey()))
+    //         );
+    //     });
+    // };
 
     public static class RegisterGoldItemConversionEvent extends RegisterConversionEvent<Item> {
 

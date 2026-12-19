@@ -1,4 +1,4 @@
-package petrolpark.mc.library.compat.jei;
+package petrolpark.mc.library.compat.jei.drawable;
 
 import javax.annotation.Nonnull;
 

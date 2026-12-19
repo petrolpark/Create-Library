@@ -4,10 +4,6 @@ import javax.annotation.Nonnull;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import petrolpark.mc.library.compat.create.shared.registry.SharedCreateBlocks;
-import petrolpark.mc.library.compat.jei.category.PetrolparkRecipeCategory;
-import petrolpark.mc.library.shared.ISharedFeature;
-import petrolpark.mc.library.shared.SharedFeatureFlag;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.compat.jei.category.BasinCategory;
@@ -25,6 +21,10 @@ import net.createmod.catnip.animation.AnimationTickHolder;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import petrolpark.mc.library.compat.create.shared.registry.SharedCreateBlocks;
+import petrolpark.mc.library.compat.jei.PetrolparkJEI;
+import petrolpark.mc.library.shared.ISharedFeature;
+import petrolpark.mc.library.shared.SharedFeatureFlag;
 
 public class JuicingCategory extends BasinCategory implements ISharedFeature {
 
@@ -38,9 +38,7 @@ public class JuicingCategory extends BasinCategory implements ISharedFeature {
     @Override
     public void setRecipe(@Nonnull IRecipeLayoutBuilder builder, @Nonnull RecipeHolder<BasinRecipe> holder, @Nonnull IFocusGroup focuses) {
         super.setRecipe(builder, holder, focuses);
-
-        PetrolparkRecipeCategory.addOptionalRequiredBiomeSlot(builder, holder.value(), 3, 3);
-        PetrolparkRecipeCategory.addOptionalRecipeBookSlot(getRecipeType(), builder, holder, 22, 3);
+        PetrolparkJEI.addOptionalBiomeAndRecipeBookSlots(getRecipeType(), builder, holder, 3, 3, getRenderedSlot());
     };
 
     @Override

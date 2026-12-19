@@ -2,11 +2,10 @@ package petrolpark.mc.library.core.world.item.crafting;
 
 import java.util.function.Function;
 
-import javax.annotation.Nonnull;
+import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
-import petrolpark.mc.library.util.codec.CodecHelper;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 
 import net.minecraft.core.HolderLookup;
@@ -21,8 +20,11 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
+import petrolpark.mc.library.core.flags.recipe.IHandleFlagsMyselfRecipe;
+import petrolpark.mc.library.util.codec.CodecHelper;
 
-public abstract class WrappedCraftingRecipe implements CraftingRecipe {
+@ParametersAreNonnullByDefault
+public abstract class WrappedCraftingRecipe implements CraftingRecipe, IHandleFlagsMyselfRecipe<CraftingInput> {
 
     protected final CraftingRecipe wrappedRecipe;
 
@@ -35,12 +37,12 @@ public abstract class WrappedCraftingRecipe implements CraftingRecipe {
     };
 
     @Override
-    public boolean matches(@Nonnull CraftingInput input, @Nonnull Level level) {
+    public boolean matches(CraftingInput input, Level level) {
         return wrappedRecipe.matches(input, level);
     };
 
     @Override
-    public ItemStack assemble(@Nonnull CraftingInput input, @Nonnull HolderLookup.Provider registries) {
+    public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
         return wrappedRecipe.assemble(input, registries);
     };
 
@@ -50,12 +52,12 @@ public abstract class WrappedCraftingRecipe implements CraftingRecipe {
     };
 
     @Override
-    public ItemStack getResultItem(@Nonnull HolderLookup.Provider registries) {
+    public ItemStack getResultItem(HolderLookup.Provider registries) {
         return wrappedRecipe.getResultItem(registries);
     };
 
     @Override
-    public NonNullList<ItemStack> getRemainingItems(@Nonnull CraftingInput input) {
+    public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
         return wrappedRecipe.getRemainingItems(input);
     };
 
@@ -87,6 +89,12 @@ public abstract class WrappedCraftingRecipe implements CraftingRecipe {
     @Override
     public CraftingBookCategory category() {
         return wrappedRecipe.category();
+    };
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public boolean areFlagsHandled(CraftingInput input, HolderLookup.Provider registries) {
+        return wrappedRecipe instanceof IHandleFlagsMyselfRecipe handledRecipe && handledRecipe.areFlagsHandled(input, registries);
     };
 
     public static final <RECIPE extends WrappedCraftingRecipe> NonNullSupplier<RecipeSerializer<RECIPE>> serializer(Function<CraftingRecipe, RECIPE> factory) {

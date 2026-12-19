@@ -18,7 +18,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import petrolpark.mc.library.compat.create.shared.registry.SharedCreateBlocks;
 import petrolpark.mc.library.compat.create.shared.registry.SharedPartialModels;
-import petrolpark.mc.library.compat.jei.category.PetrolparkRecipeCategory;
+import petrolpark.mc.library.compat.jei.PetrolparkJEI;
 import petrolpark.mc.library.shared.ISharedFeature;
 import petrolpark.mc.library.shared.SharedFeatureFlag;
 
@@ -33,9 +33,7 @@ public class BlendingCategory extends BasinCategory implements ISharedFeature {
     @Override
     public void setRecipe(@Nonnull IRecipeLayoutBuilder builder, @Nonnull RecipeHolder<BasinRecipe> holder, @Nonnull IFocusGroup focuses) {
         super.setRecipe(builder, holder, focuses);
-
-        PetrolparkRecipeCategory.addOptionalRequiredBiomeSlot(builder, holder.value(), 3, 3);
-        PetrolparkRecipeCategory.addOptionalRecipeBookSlot(getRecipeType(), builder, holder, 22, 3);
+        PetrolparkJEI.addOptionalBiomeAndRecipeBookSlots(getRecipeType(), builder, holder, 3, 3, getRenderedSlot());
     };
 
     @Override

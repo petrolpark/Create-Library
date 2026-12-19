@@ -33,7 +33,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
-public class SmallBasinCategory<R extends ProcessingRecipe<?, ?>> extends PetrolparkRecipeCategory<R> {
+public class SmallBasinCategory<R extends ProcessingRecipe<?, ?>> extends PetrolparkCreateRecipeCategory<R> {
 
     private final AnimatedBlazeBurner heater = new AnimatedBlazeBurner();
 
@@ -43,9 +43,8 @@ public class SmallBasinCategory<R extends ProcessingRecipe<?, ?>> extends Petrol
 
     @Override
     public void setRecipe(@Nonnull IRecipeLayoutBuilder builder, @Nonnull RecipeHolder<R> holder, @Nonnull IFocusGroup focuses) {
-        final R recipe = holder.value();
-        addOptionalRequiredBiomeSlot(builder, recipe, 3, 3);
-        addOptionalRecipeBookSlot(builder, holder, 22, 3);
+        addOptionalBiomeAndRecipeBookSlots(builder, holder, 3, 3);
+		final R recipe = holder.value();
 
         final List<Pair<Ingredient, MutableInt>> condensedIngredients = ItemHelper.condenseIngredients(recipe.getIngredients());
 

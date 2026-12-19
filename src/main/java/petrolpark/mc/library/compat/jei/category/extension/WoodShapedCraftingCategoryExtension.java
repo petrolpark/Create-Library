@@ -6,10 +6,6 @@ import java.util.Objects;
 
 import javax.annotation.Nonnull;
 
-import petrolpark.mc.library.core.world.item.wooden.WoodCraftingShapedRecipe;
-import petrolpark.mc.library.util.WoodHelper;
-import petrolpark.mc.library.util.WoodHelper.Wood;
-
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.ingredient.ICraftingGridHelper;
 import mezz.jei.api.ingredients.ITypedIngredient;
@@ -17,13 +13,16 @@ import mezz.jei.api.recipe.IFocus;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import petrolpark.mc.library.core.world.item.wooden.WoodShapedCraftingRecipe;
+import petrolpark.mc.library.util.WoodHelper;
+import petrolpark.mc.library.util.WoodHelper.Wood;
 
-public class WoodCraftingCategoryExtension implements ICraftingCategoryExtension<WoodCraftingShapedRecipe> {
+public class WoodShapedCraftingCategoryExtension implements ICraftingCategoryExtension<WoodShapedCraftingRecipe> {
 
     @Override
-    public void setRecipe(@Nonnull RecipeHolder<WoodCraftingShapedRecipe> recipeHolder, @Nonnull IRecipeLayoutBuilder builder, @Nonnull ICraftingGridHelper craftingGridHelper, @Nonnull IFocusGroup focuses) {
+    public void setRecipe(@Nonnull RecipeHolder<WoodShapedCraftingRecipe> recipeHolder, @Nonnull IRecipeLayoutBuilder builder, @Nonnull ICraftingGridHelper craftingGridHelper, @Nonnull IFocusGroup focuses) {
         final List<Wood> woods = focuses.getItemStackFocuses().map(IFocus::getTypedValue).map(ITypedIngredient::getIngredient)
-            .map(WoodCraftingShapedRecipe::getWood)
+            .map(WoodShapedCraftingRecipe::getWood)
             .dropWhile(Objects::isNull)
             .distinct()
             .toList();
@@ -36,7 +35,7 @@ public class WoodCraftingCategoryExtension implements ICraftingCategoryExtension
         };
     };
 
-    public void setRecipeForWood(RecipeHolder<WoodCraftingShapedRecipe> recipeHolder, Wood wood, IRecipeLayoutBuilder builder, ICraftingGridHelper craftingGridHelper) {
+    public void setRecipeForWood(RecipeHolder<WoodShapedCraftingRecipe> recipeHolder, Wood wood, IRecipeLayoutBuilder builder, ICraftingGridHelper craftingGridHelper) {
         craftingGridHelper.createAndSetIngredients(builder, recipeHolder.value().streamSpecificIngredientsFor(wood).toList(), getWidth(recipeHolder), getHeight(recipeHolder));
         craftingGridHelper.createAndSetOutputs(builder, Collections.singletonList(recipeHolder.value().getResult(wood)));
     };
@@ -65,12 +64,12 @@ public class WoodCraftingCategoryExtension implements ICraftingCategoryExtension
     // };
 
     @Override
-    public int getWidth(@Nonnull RecipeHolder<WoodCraftingShapedRecipe> recipeHolder) {
+    public int getWidth(@Nonnull RecipeHolder<WoodShapedCraftingRecipe> recipeHolder) {
         return recipeHolder.value().getWidth();
     };
 
     @Override
-    public int getHeight(@Nonnull RecipeHolder<WoodCraftingShapedRecipe> recipeHolder) {
+    public int getHeight(@Nonnull RecipeHolder<WoodShapedCraftingRecipe> recipeHolder) {
         return recipeHolder.value().getHeight();
     };
 };

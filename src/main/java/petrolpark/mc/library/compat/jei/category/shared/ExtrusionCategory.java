@@ -3,13 +3,6 @@ package petrolpark.mc.library.compat.jei.category.shared;
 import javax.annotation.Nonnull;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import petrolpark.mc.library.compat.create.RequiresCreate;
-import petrolpark.mc.library.compat.create.shared.content.processing.extrusion.ExtrusionRecipe;
-import petrolpark.mc.library.compat.create.shared.registry.SharedCreateBlocks;
-import petrolpark.mc.library.compat.jei.JEIBlockRenderer;
-import petrolpark.mc.library.compat.jei.category.PetrolparkRecipeCategory;
-import petrolpark.mc.library.shared.ISharedFeature;
-import petrolpark.mc.library.shared.SharedFeatureFlag;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -20,9 +13,16 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import petrolpark.mc.library.compat.create.RequiresCreate;
+import petrolpark.mc.library.compat.create.shared.content.processing.extrusion.ExtrusionRecipe;
+import petrolpark.mc.library.compat.create.shared.registry.SharedCreateBlocks;
+import petrolpark.mc.library.compat.jei.category.PetrolparkCreateRecipeCategory;
+import petrolpark.mc.library.compat.jei.drawable.JEIBlockRenderer;
+import petrolpark.mc.library.shared.ISharedFeature;
+import petrolpark.mc.library.shared.SharedFeatureFlag;
 
 @RequiresCreate
-public class ExtrusionCategory extends PetrolparkRecipeCategory<ExtrusionRecipe> implements ISharedFeature {
+public class ExtrusionCategory extends PetrolparkCreateRecipeCategory<ExtrusionRecipe> implements ISharedFeature {
 
     private static final JEIBlockRenderer blockRenderer = new JEIBlockRenderer();
 

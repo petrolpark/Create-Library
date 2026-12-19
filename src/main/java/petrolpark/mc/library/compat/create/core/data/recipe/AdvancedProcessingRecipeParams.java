@@ -42,6 +42,10 @@ public class AdvancedProcessingRecipeParams extends ProcessingRecipeParams {
             return params;
 	    }));
     };
+    
+    public static final AdvancedProcessingRecipeParams empty() {
+        return new AdvancedProcessingRecipeParams();
+    };
 
     protected boolean bookRequired = false;
     protected Optional<HolderSet<Biome>> allowedBiomes = Optional.empty();

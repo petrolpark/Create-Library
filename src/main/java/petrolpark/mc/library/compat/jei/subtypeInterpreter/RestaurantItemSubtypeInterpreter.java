@@ -12,9 +12,9 @@ import petrolpark.mc.library.core.world.restaurant.Restaurant;
 import petrolpark.mc.library.registry.PetrolparkDataComponentTypes;
 
 @ParametersAreNonnullByDefault
-public class RestaurantMenuItemSubtypeInterpreter implements ISubtypeInterpreter<ItemStack> {
+public class RestaurantItemSubtypeInterpreter implements ISubtypeInterpreter<ItemStack> {
 
-    public static final RestaurantMenuItemSubtypeInterpreter INSTANCE = new RestaurantMenuItemSubtypeInterpreter();
+    public static final RestaurantItemSubtypeInterpreter INSTANCE = new RestaurantItemSubtypeInterpreter();
 
     @Override
     public @Nullable Holder<Restaurant> getSubtypeData(ItemStack ingredient, UidContext context) {

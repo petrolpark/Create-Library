@@ -2,9 +2,6 @@ package petrolpark.mc.library.compat.jei.category;
 
 import javax.annotation.Nonnull;
 
-import petrolpark.mc.library.core.client.rendering.PetrolparkGuiTexture;
-import petrolpark.mc.library.core.world.item.crafting.ManualOnlyCraftingRecipe;
-
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IJeiHelpers;
@@ -14,8 +11,10 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.ShapedRecipe;
+import petrolpark.mc.library.core.client.rendering.PetrolparkGuiTexture;
+import petrolpark.mc.library.core.world.item.crafting.ManualOnlyCraftingRecipe;
 
-public class ManualOnlyCategory extends PetrolparkRecipeCategory<CraftingRecipe> {
+public class ManualOnlyCategory extends PetrolparkCreateRecipeCategory<CraftingRecipe> {
 
     public ManualOnlyCategory(Info<CraftingRecipe> info, IJeiHelpers helpers) {
         super(info, helpers);

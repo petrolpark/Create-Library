@@ -5,12 +5,6 @@ import java.util.List;
 
 import javax.annotation.Nonnull;
 
-import petrolpark.mc.library.compat.jei.JEIBlockRenderer;
-import petrolpark.mc.library.compat.jei.category.PetrolparkRecipeCategory;
-import petrolpark.mc.library.compat.jei.ingredient.BlockStateIngredientType;
-import petrolpark.mc.library.core.client.rendering.PetrolparkGuiTexture;
-import petrolpark.mc.library.shared.world.item.crafting.CropFertilizingRecipe;
-import petrolpark.mc.library.util.BlockHelper;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
 
@@ -25,8 +19,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import petrolpark.mc.library.compat.jei.PetrolparkJEI;
+import petrolpark.mc.library.compat.jei.category.PetrolparkCreateRecipeCategory;
+import petrolpark.mc.library.compat.jei.drawable.JEIBlockRenderer;
+import petrolpark.mc.library.compat.jei.ingredient.BlockStateIngredientType;
+import petrolpark.mc.library.core.client.rendering.PetrolparkGuiTexture;
+import petrolpark.mc.library.shared.world.item.crafting.CropFertilizingRecipe;
+import petrolpark.mc.library.util.BlockHelper;
 
-public class CropFertilizingCategory extends PetrolparkRecipeCategory<CropFertilizingRecipe> {
+public class CropFertilizingCategory extends PetrolparkCreateRecipeCategory<CropFertilizingRecipe> {
 
     private static final int BLOCK_SCALE = 23;
     private static final int LEFT_BLOCK_X = 11;
@@ -60,7 +61,7 @@ public class CropFertilizingCategory extends PetrolparkRecipeCategory<CropFertil
             .setBackground(getRenderedSlot(), -1, -1)
             .addIngredients(recipe.fertilizer());
 
-        addOptionalRequiredBiomeSlot(builder, recipe, 52, 3);
+        PetrolparkJEI.addOptionalRequiredBiomeSlot(builder, recipe, 52, 3, getRenderedSlot());
 
         builder.addOutputSlot(RIGHT_BLOCK_X + 7, 3)
             .setBackground(getRenderedSlot(), -1, -1)

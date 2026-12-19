@@ -12,11 +12,12 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
 import petrolpark.mc.library.config.PetrolparkConfigs;
 import petrolpark.mc.library.core.flags.ItemFlagPole;
+import petrolpark.mc.library.core.flags.recipe.IHandleFlagsMyselfRecipe;
 import petrolpark.mc.library.util.ItemHelper;
 import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
 
 @Mixin(CookingPotRecipe.class)
-public class CookingPotRecipeMixin {
+public abstract class CookingPotRecipeMixin implements IHandleFlagsMyselfRecipe<RecipeWrapper> {
     
     @ModifyReturnValue(
         method = "assemble",

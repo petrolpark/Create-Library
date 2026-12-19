@@ -51,7 +51,7 @@ import petrolpark.mc.library.util.WoodHelper;
 import petrolpark.mc.library.util.WoodHelper.Wood;
 
 @ParametersAreNonnullByDefault
-public class WoodCraftingShapedRecipe extends ShapedRecipe implements IRecyclableRecipe {
+public class WoodShapedCraftingRecipe extends ShapedRecipe implements IRecyclableRecipe {
 
     //TODO move to WoodHelper
     public static final Ingredient PLANKS_INGREDIENT = Ingredient.of(ItemTags.PLANKS);
@@ -112,22 +112,22 @@ public class WoodCraftingShapedRecipe extends ShapedRecipe implements IRecyclabl
         return null;
     };
 
-    public static final MapCodec<ShapedRecipePattern> PATTERN_MAP_CODEC = ShapedRecipePattern.Data.MAP_CODEC.flatXmap(WoodCraftingShapedRecipe::unpackPatternData, WoodCraftingShapedRecipe::packPattern);
+    public static final MapCodec<ShapedRecipePattern> PATTERN_MAP_CODEC = ShapedRecipePattern.Data.MAP_CODEC.flatXmap(WoodShapedCraftingRecipe::unpackPatternData, WoodShapedCraftingRecipe::packPattern);
 
     @SuppressWarnings("null")
-    public static final MapCodec<WoodCraftingShapedRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-        Codec.STRING.optionalFieldOf("group", "").forGetter(WoodCraftingShapedRecipe::getGroup),
-        CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(WoodCraftingShapedRecipe::category),
-        PATTERN_MAP_CODEC.forGetter(WoodCraftingShapedRecipe::getPattern),
+    public static final MapCodec<WoodShapedCraftingRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+        Codec.STRING.optionalFieldOf("group", "").forGetter(WoodShapedCraftingRecipe::getGroup),
+        CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(WoodShapedCraftingRecipe::category),
+        PATTERN_MAP_CODEC.forGetter(WoodShapedCraftingRecipe::getPattern),
         ItemStack.STRICT_CODEC.fieldOf("result").forGetter(recipe -> recipe.getResultItem(null)),
-        Codec.BOOL.optionalFieldOf("show_notification", Boolean.valueOf(true)).forGetter(WoodCraftingShapedRecipe::showNotification)
-    ).apply(instance, WoodCraftingShapedRecipe::new));
+        Codec.BOOL.optionalFieldOf("show_notification", Boolean.valueOf(true)).forGetter(WoodShapedCraftingRecipe::showNotification)
+    ).apply(instance, WoodShapedCraftingRecipe::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, WoodCraftingShapedRecipe> STREAM_CODEC = StreamCodec.of(
-        WoodCraftingShapedRecipe.Serializer::toNetwork, WoodCraftingShapedRecipe.Serializer::fromNetwork
+    public static final StreamCodec<RegistryFriendlyByteBuf, WoodShapedCraftingRecipe> STREAM_CODEC = StreamCodec.of(
+        WoodShapedCraftingRecipe.Serializer::toNetwork, WoodShapedCraftingRecipe.Serializer::fromNetwork
     );
 
-    public WoodCraftingShapedRecipe(String group, CraftingBookCategory category, ShapedRecipePattern pattern, ItemStack result, boolean showNotification) {
+    public WoodShapedCraftingRecipe(String group, CraftingBookCategory category, ShapedRecipePattern pattern, ItemStack result, boolean showNotification) {
         super(group, category, pattern, result, showNotification);
     };
 
@@ -269,32 +269,32 @@ public class WoodCraftingShapedRecipe extends ShapedRecipe implements IRecyclabl
     };
 
     @Override
-    public WoodCraftingShapedRecipe.Serializer getSerializer() {
+    public WoodShapedCraftingRecipe.Serializer getSerializer() {
         return PetrolparkRecipeSerializers.WOOD_CRAFTING_SHAPED.get();
     };
 
-    public static class Serializer implements RecipeSerializer<WoodCraftingShapedRecipe> {
+    public static class Serializer implements RecipeSerializer<WoodShapedCraftingRecipe> {
 
         @Override
-        public MapCodec<WoodCraftingShapedRecipe> codec() {
+        public MapCodec<WoodShapedCraftingRecipe> codec() {
             return CODEC;
         };
 
         @Override
-        public StreamCodec<RegistryFriendlyByteBuf, WoodCraftingShapedRecipe> streamCodec() {
+        public StreamCodec<RegistryFriendlyByteBuf, WoodShapedCraftingRecipe> streamCodec() {
             return STREAM_CODEC;
         };
 
-        protected static final WoodCraftingShapedRecipe fromNetwork(RegistryFriendlyByteBuf buffer) {
+        protected static final WoodShapedCraftingRecipe fromNetwork(RegistryFriendlyByteBuf buffer) {
             final String group = buffer.readUtf();
             final CraftingBookCategory category = buffer.readEnum(CraftingBookCategory.class);
             final ShapedRecipePattern pattern = ShapedRecipePattern.STREAM_CODEC.decode(buffer);
             final ItemStack itemstack = ItemStack.STREAM_CODEC.decode(buffer);
             final boolean showNotification = buffer.readBoolean();
-            return new WoodCraftingShapedRecipe(group, category, pattern, itemstack, showNotification);
+            return new WoodShapedCraftingRecipe(group, category, pattern, itemstack, showNotification);
         };
 
-        protected static final void toNetwork(RegistryFriendlyByteBuf buffer, WoodCraftingShapedRecipe recipe) {
+        protected static final void toNetwork(RegistryFriendlyByteBuf buffer, WoodShapedCraftingRecipe recipe) {
             buffer.writeUtf(recipe.getGroup());
             buffer.writeEnum(recipe.category());
             ShapedRecipePattern.STREAM_CODEC.encode(buffer, recipe.pattern);
@@ -318,7 +318,7 @@ public class WoodCraftingShapedRecipe extends ShapedRecipe implements IRecyclabl
             criteria.forEach(advancementBuilder::addCriterion);
             recipeOutput.accept(
                 id,
-                new WoodCraftingShapedRecipe(
+                new WoodShapedCraftingRecipe(
                     Objects.requireNonNullElse(group, ""),
                     RecipeBuilder.determineBookCategory(category),
                     unpackPatternData(new ShapedRecipePattern.Data(key, rows)).getOrThrow(),
