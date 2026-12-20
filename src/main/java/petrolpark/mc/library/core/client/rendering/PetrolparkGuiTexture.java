@@ -17,6 +17,7 @@ public enum PetrolparkGuiTexture implements IGuiTexture {
     // JEI
 	JEI_POINTING_HAND("jei/widgets", 40, 40, 18, 14),
     JEI_SHORT_DOWN_ARROW("jei/widgets", 0, 64, 18, 18),
+	JEI_QUESTION_MARK("jei/widgets", 16, 64, 16, 16),
     JEI_SHORT_RIGHT_ARROW("jei/widgets", 0, 82, 18, 16),
 	JEI_EQUILIBRIUM_ARROW("jei/widgets", 0, 96, 42, 11),
 	JEI_LINE("jei/widgets", 40, 38, 177, 2),

@@ -95,7 +95,7 @@ public class ChainConveyorScenes {
 		scene.idle(40);
 		scene.world().showSection(arm1S, Direction.DOWN);
         scene.idle(40);
-		final ItemStack packageItem = new ItemStack(BuiltInRegistries.ITEM.get(Create.asResource("cardboard_package_10x8")));
+		final ItemStack packageItem = BuiltInRegistries.ITEM.get(Create.asResource("cardboard_package_10x8")).getDefaultInstance();
         scene.world().showSection(util.select().position(depot), Direction.DOWN);
         scene.idle(10);
 		scene.world().createItemOnBeltLike(depot, Direction.UP, packageItem);
@@ -195,8 +195,8 @@ public class ChainConveyorScenes {
 		final Vec3 selectedPoint = util.vector().of(5.579621d, 4.375000d, 2.406506d);
 		final BlockPos arm = util.grid().at(3, 1, 3);
 
-		final ItemStack wetSponge = new ItemStack(Items.WET_SPONGE);
-		final ItemStack drySponge = new ItemStack(Items.SPONGE);
+		final ItemStack wetSponge = Items.WET_SPONGE.getDefaultInstance();
+		final ItemStack drySponge = Items.SPONGE.getDefaultInstance();
 
         scene.showBasePlate();
 		scene.idle(2);
@@ -230,7 +230,7 @@ public class ChainConveyorScenes {
 		scene.idle(50);
 		scene.world().modifyBlockEntity(conv1, ChainConveyorBlockEntity.class, be -> {
 			be.getLoopingPackages().remove(0);
-			be.addTravellingPackage(new ChainConveyorPackage(0f, new ItemStack(Items.SPONGE)), conv2.subtract(conv1));
+			be.addTravellingPackage(new ChainConveyorPackage(0f, Items.SPONGE.getDefaultInstance()), conv2.subtract(conv1));
 		});
 		scene.idle(10);
 		scene.overlay().showControls(util.vector().of(5d, 4.25d, 5d), Pointing.DOWN, 30)

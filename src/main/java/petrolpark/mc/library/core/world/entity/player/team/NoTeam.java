@@ -14,7 +14,6 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import petrolpark.mc.library.Petrolpark;
@@ -77,7 +76,7 @@ public final class NoTeam implements ITeam, ITeam.Provider {
 
     @Override
     public void renderIcon(GuiGraphics graphics) {
-        graphics.renderFakeItem(new ItemStack(Items.BARRIER), 0, 0);
+        graphics.renderFakeItem(Items.BARRIER.getDefaultInstance(), 0, 0);
     };
 
     @Override

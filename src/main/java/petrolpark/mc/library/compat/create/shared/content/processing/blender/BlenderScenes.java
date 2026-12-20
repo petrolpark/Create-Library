@@ -1,8 +1,6 @@
 package petrolpark.mc.library.compat.create.shared.content.processing.blender;
 
 import com.google.common.collect.ImmutableList;
-import petrolpark.mc.library.compat.create.shared.registry.SharedCreateFluids;
-import petrolpark.mc.library.core.client.ponder.instruction.KillEntityInstruction;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
@@ -27,6 +25,8 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.items.IItemHandler;
+import petrolpark.mc.library.compat.create.shared.registry.SharedCreateFluids;
+import petrolpark.mc.library.core.client.ponder.instruction.KillEntityInstruction;
 
 public class BlenderScenes {
 
@@ -43,8 +43,8 @@ public class BlenderScenes {
 
         final BlockPos blender = util.grid().at(1, 1, 2);
         final BlockPos basin = blender.above();
-        final ItemStack toBlendStack = new ItemStack(toBlend);
-        final ItemStack blendedStack = new ItemStack(blended);
+        final ItemStack toBlendStack = toBlend.asItem().getDefaultInstance();
+        final ItemStack blendedStack = blended.asItem().getDefaultInstance();
 
         setBasinStack(scene, util, basin, toBlendStack);
 

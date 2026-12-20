@@ -1,4 +1,4 @@
-package petrolpark.mc.library.compat.jei.category.shared;
+package petrolpark.mc.library.compat.jei.category;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,8 +39,11 @@ public class ConversionCategory extends AbstractRecipeCategory<ExampleRecipe> {
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, ExampleRecipe recipe, IFocusGroup focuses) {
         builder.addInputSlot(1, 1)
+            .setStandardSlotBackground()
             .addTypedIngredient(recipe.input());
-        builder.addOutputSlot(47, 1);
+        builder.addOutputSlot(47, 1)
+            .setOutputSlotBackground()
+            .addTypedIngredient(recipe.output());
     };
 
     @Override

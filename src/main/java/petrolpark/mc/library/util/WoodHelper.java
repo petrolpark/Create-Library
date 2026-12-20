@@ -564,17 +564,17 @@ public class WoodHelper {
 
         @Override
         public void addItems(List<ItemStack> stacks, ItemDisplayParameters parameters, IntConsumer specialRenderLocation) {
-            getAll().forEach(stacks::add);
+            streamAll().forEach(stacks::add);
         };
 
         @Override
         public Collection<ItemStack> getItemsToAddToSearch(ItemDisplayParameters parameters) {
-            return getAll().toList();
+            return streamAll().toList();
         };
 
-        public Stream<ItemStack> getAll() {
+        public Stream<ItemStack> streamAll() {
             return streamAllWoods().map(wood -> {
-                final ItemStack stack = new ItemStack(item);
+                final ItemStack stack = item.asItem().getDefaultInstance();
                 stack.set(PetrolparkDataComponentTypes.WOOD, wood);
                 return stack;
             });

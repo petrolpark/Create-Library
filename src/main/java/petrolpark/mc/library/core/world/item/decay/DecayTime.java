@@ -2,12 +2,14 @@ package petrolpark.mc.library.core.world.item.decay;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import petrolpark.mc.library.Petrolpark;
 
 import io.netty.buffer.ByteBuf;
+import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import petrolpark.mc.library.Petrolpark;
 
 public record DecayTime(String translationKey, long lifetime) {
 
@@ -30,6 +32,13 @@ public record DecayTime(String translationKey, long lifetime) {
 
     public DecayTime(long decayTime) {
         this(DEFAULT_TRANSLATION_KEY, decayTime);
+    };
+
+    public Component getFormatted() {
+        final long displayedSecondsRemaining = lifetime() / 20;
+        return Component.translatable(translationKey(), String.format("%02d:%02d", displayedSecondsRemaining / 60, displayedSecondsRemaining % 60))
+            .copy()
+            .withStyle(ChatFormatting.GRAY);
     };
     
 };

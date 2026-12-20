@@ -3,12 +3,6 @@ package petrolpark.mc.library.core.world.item.decay;
 import java.util.Optional;
 import java.util.function.UnaryOperator;
 
-import petrolpark.mc.library.Petrolpark;
-import petrolpark.mc.library.core.world.item.decay.product.IDecayProduct;
-import petrolpark.mc.library.core.world.item.decay.product.NoDecayProduct;
-import petrolpark.mc.library.registry.PetrolparkDataComponentTypes;
-import petrolpark.mc.library.util.DataComponentHelper;
-
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -17,6 +11,11 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import petrolpark.mc.library.Petrolpark;
+import petrolpark.mc.library.core.world.item.decay.product.IDecayProduct;
+import petrolpark.mc.library.core.world.item.decay.product.NoDecayProduct;
+import petrolpark.mc.library.registry.PetrolparkDataComponentTypes;
+import petrolpark.mc.library.util.DataComponentHelper;
 
 public interface ItemDecay {
 

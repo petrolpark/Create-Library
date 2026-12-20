@@ -27,14 +27,14 @@ public class StackCompressibleItem extends Item {
         if (other.getItem() == this && slot.allowModification(player) && (action == ClickAction.PRIMARY || stack.getCount() >= maxStackSize)) {
             final int total = stack.getCount() + other.getCount();
             if (total > maxStackSize) {
-                slot.set(new ItemStack(compressedItem));
+                slot.set(compressedItem.asItem().getDefaultInstance());
                 other.setCount(total - maxStackSize - 1);
                 return true;
             };
         } else if (other.getItem() == compressedItem.asItem() && other.getCount() == 1 && stack.getCount() < maxStackSize) {
             final int oldCount = stack.getCount();
             stack.setCount(maxStackSize);
-            otherSlotAccess.set(new ItemStack(this, oldCount + 1));
+            otherSlotAccess.set(getDefaultInstance().copyWithCount(oldCount + 1));
             return true;
         };
         return false;

@@ -27,7 +27,7 @@ public class BigItemStack {
     };
 
     public BigItemStack(ItemLike item, long count) {
-        this.stack = new ItemStack(item);
+        this.stack = item.asItem().getDefaultInstance();
         this.count = count;
     };
 

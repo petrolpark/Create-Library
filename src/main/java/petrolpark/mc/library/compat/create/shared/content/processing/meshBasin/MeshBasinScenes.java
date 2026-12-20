@@ -68,8 +68,8 @@ public class MeshBasinScenes {
 
         final BlockPos basin = util.grid().at(1, 2, 1);
         final BlockPos press = util.grid().at(1, 4, 1);
-        final ItemStack toFryStack = new ItemStack(toFry);
-        final ItemStack friedStack = new ItemStack(fried);
+        final ItemStack toFryStack = toFry.asItem().getDefaultInstance();
+        final ItemStack friedStack = fried.asItem().getDefaultInstance();
 
         scene.world().modifyBlockEntity(basin, MeshBasinBlockEntity.class, be -> {
             be.getItemHandler(null).insertItem(0, toFryStack, false);
@@ -122,7 +122,7 @@ public class MeshBasinScenes {
         final BlockPos basin = util.grid().at(1, 2, 3);
         final BlockPos press = util.grid().at(1, 4, 3);
         final Vec3 basinSide = util.vector().blockSurface(basin, Direction.WEST);
-        final ItemStack toJuiceStack = new ItemStack(toJuice);
+        final ItemStack toJuiceStack = toJuice.asItem().getDefaultInstance();
 
         scene.world().modifyBlockEntity(basin, MeshBasinBlockEntity.class, be -> {
             be.getItemHandler(null).insertItem(0, toJuiceStack, false);
@@ -203,7 +203,7 @@ public class MeshBasinScenes {
 		scene.title("filtering", "This text is defined in a language file");
 		scene.configureBasePlate(0, 0, 5);
 
-        final ItemStack residueStack = new ItemStack(residue);
+        final ItemStack residueStack = residue.asItem().getDefaultInstance();
         final BlockPos spout = util.grid().at(2, 4, 2);
         final BlockPos basin = util.grid().at(2, 2, 2);
 

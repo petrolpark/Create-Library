@@ -4,7 +4,6 @@ import java.util.List;
 
 import net.createmod.catnip.data.Pair;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import petrolpark.mc.library.mixin.compat.create.accessor.client.BlueprintOverlayRendererAccessor;
 import petrolpark.mc.library.util.BigItemStack;
 
@@ -15,7 +14,7 @@ public class BlueprintOverlayHelper {
         BlueprintOverlayRendererAccessor.invokePrepareCustomOverlay();
 
         while (count > 0) {
-            BlueprintOverlayRendererAccessor.getIngredients().add(Pair.of(new ItemStack(required, Math.min(64, count)), fulfilled));
+            BlueprintOverlayRendererAccessor.getIngredients().add(Pair.of(required.getDefaultInstance().copyWithCount(Math.max(64, count)), fulfilled));
             count -= 64;
         };
     };

@@ -45,7 +45,7 @@ public class FluidContainerItem extends Item {
 
     @Override
     public ItemStack getCraftingRemainingItem(@Nonnull ItemStack itemStack) {
-        return new ItemStack(emptyContainer);
+        return emptyContainer.asItem().getDefaultInstance();
     };
 
     public class Handler implements IFluidHandlerItem {
@@ -90,14 +90,14 @@ public class FluidContainerItem extends Item {
             if (container.getCount() != 1 || resource.getAmount() < containerVolume) return FluidStack.EMPTY;
             final FluidStack stack = getFluid();
             if (!FluidStack.isSameFluidSameComponents(resource, stack)) return FluidStack.EMPTY;
-            if (action.execute()) container = new ItemStack(emptyContainer);
+            if (action.execute()) container = emptyContainer.asItem().getDefaultInstance();
             return stack;
         };
 
         @Override
         public FluidStack drain(int maxDrain, @Nonnull FluidAction action) {
             if (container.getCount() != 1 || maxDrain < containerVolume) return FluidStack.EMPTY;
-            if (action.execute()) container = new ItemStack(emptyContainer);
+            if (action.execute()) container = emptyContainer.asItem().getDefaultInstance();
             return getFluid();
         };
 
@@ -143,7 +143,7 @@ public class FluidContainerItem extends Item {
         @Override
         public int fill(@Nonnull FluidStack resource, @Nonnull FluidAction action) {
             if (container.getCount() != 1 || !(resource.getFluid() instanceof VirtualFluidWithContainer containerFluid && containerFluid.containerItem.asItem() instanceof FluidContainerItem filledItem) || resource.getAmount() < filledItem.containerVolume) return 0;
-            if (action.execute()) container = new ItemStack(containerFluid.containerItem);
+            if (action.execute()) container = containerFluid.containerItem.asItem().getDefaultInstance();
             return filledItem.containerVolume;
         };
 

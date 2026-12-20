@@ -20,8 +20,6 @@ import org.jetbrains.annotations.Nullable;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
-import petrolpark.mc.library.core.world.block.entity.BlockEntityTypeTagProvider;
-import petrolpark.mc.library.registry.PetrolparkDataMapTypes;
 
 import net.minecraft.Util;
 import net.minecraft.advancements.Advancement;
@@ -51,6 +49,8 @@ import net.neoforged.neoforge.common.data.DataMapProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import petrolpark.mc.library.core.world.block.entity.BlockEntityTypeTagProvider;
+import petrolpark.mc.library.registry.PetrolparkDataMapTypes;
 
 public abstract class AdvancedAdvancementGen implements AdvancementProvider.AdvancementGenerator {
 
@@ -192,7 +192,7 @@ public abstract class AdvancedAdvancementGen implements AdvancementProvider.Adva
         };
 
         public AdvancedAdvancementGen.Builder icon(ItemLike icon) {
-            return icon(new ItemStack(icon));
+            return icon(icon.asItem().getDefaultInstance());
         };
 
         public AdvancedAdvancementGen.Builder icon(ItemStack icon) {

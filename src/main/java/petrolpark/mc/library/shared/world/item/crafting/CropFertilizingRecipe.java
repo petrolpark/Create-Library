@@ -8,11 +8,6 @@ import javax.annotation.Nullable;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import petrolpark.mc.library.PetrolparkTags;
-import petrolpark.mc.library.core.data.recipe.IBiomeSpecificRecipe;
-import petrolpark.mc.library.shared.registry.SharedRecipeSerializers;
-import petrolpark.mc.library.shared.registry.SharedRecipeTypes;
-import petrolpark.mc.library.util.codec.CodecHelper;
 
 import net.createmod.catnip.codecs.stream.CatnipStreamCodecs;
 import net.minecraft.advancements.CriteriaTriggers;
@@ -47,6 +42,11 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
+import petrolpark.mc.library.PetrolparkTags;
+import petrolpark.mc.library.core.data.recipe.IBiomeSpecificRecipe;
+import petrolpark.mc.library.shared.registry.SharedRecipeSerializers;
+import petrolpark.mc.library.shared.registry.SharedRecipeTypes;
+import petrolpark.mc.library.util.codec.CodecHelper;
 
 @EventBusSubscriber
 public record CropFertilizingRecipe(BlockPredicate crop, Optional<BlockPredicate> soil, Optional<BlockPredicate> subsoil, Ingredient fertilizer, Optional<HolderSet<Biome>> biomes, BlockState result, Optional<BlockState> soilResult, Optional<BlockState> subsoilResult) implements Recipe<CropFertilizingRecipe.Input>, IBiomeSpecificRecipe {
@@ -101,7 +101,7 @@ public record CropFertilizingRecipe(BlockPredicate crop, Optional<BlockPredicate
     };
 
     public ItemStack getResultStack() {
-        return new ItemStack(result().getBlock());
+        return result().getBlock().asItem().getDefaultInstance();
     };
 
     public boolean shouldSetSoil() {

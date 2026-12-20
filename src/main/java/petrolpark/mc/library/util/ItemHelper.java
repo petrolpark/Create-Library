@@ -154,7 +154,7 @@ public class ItemHelper {
      */
     public static final Stream<ItemStack> streamPossibleItems(LootTable lootTable) {
         return lootTable.pools.stream().flatMap(pool -> pool.entries.stream()).flatMap(entry -> {
-            if (entry instanceof LootItem lootItem) return Stream.of(new ItemStack(lootItem.item));
+            if (entry instanceof LootItem lootItem) return Stream.of(lootItem.item.value().getDefaultInstance());
             if (entry instanceof NestedLootTable nestedTable) return nestedTable.contents.right().stream().flatMap(ItemHelper::streamPossibleItems);
             return Stream.empty();
         });

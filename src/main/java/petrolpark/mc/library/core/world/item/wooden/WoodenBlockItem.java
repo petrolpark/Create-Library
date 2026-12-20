@@ -5,7 +5,6 @@ import javax.annotation.ParametersAreNonnullByDefault;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -15,7 +14,7 @@ import petrolpark.mc.library.registry.PetrolparkDataComponentTypes;
 import petrolpark.mc.library.util.WoodHelper;
 
 @ParametersAreNonnullByDefault
-public class WoodenBlockItem extends BlockItem {
+public class WoodenBlockItem extends BlockItem implements IWoodenItem {
 
     protected String itemTranslationKey = null;
 
@@ -29,19 +28,15 @@ public class WoodenBlockItem extends BlockItem {
     };
 
     @Override
-    public Component getName(ItemStack stack) {
-        return Component.translatable(getDescriptionId(), WoodHelper.getName(stack.get(PetrolparkDataComponentTypes.WOOD)));
+    public Component getWoodenName(ItemStack stack) {
+        return IWoodenItem.super.getWoodenName(stack);
     };
 
     @Override
-    @SuppressWarnings("deprecation")
     public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType) {
-        return WoodHelper.getLogBlockOptional(itemStack.get(PetrolparkDataComponentTypes.WOOD))
-            .map(Block::asItem)
-            .filter(item -> item.builtInRegistryHolder().is(ItemTags.LOGS_THAT_BURN))
-            .isPresent()
-                ? super.getBurnTime(itemStack, recipeType)
-                : 0;
+        return isBurnable(itemStack) ? super.getBurnTime(itemStack, recipeType) : 0;
     };
+
+    
     
 };

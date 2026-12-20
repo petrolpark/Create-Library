@@ -39,10 +39,10 @@ public class DrinkableFluidContainerItem extends FluidContainerItem {
         };
 
         if (stack.isEmpty()) {
-            return new ItemStack(emptyContainer);
+            return emptyContainer.asItem().getDefaultInstance();
         } else {
             if (entityLiving instanceof Player player && !player.hasInfiniteMaterials()) {
-                ItemStack itemstack = new ItemStack(emptyContainer);
+                ItemStack itemstack = emptyContainer.asItem().getDefaultInstance();
                 if (!player.getInventory().add(itemstack)) {
                     player.drop(itemstack, false);
                 };

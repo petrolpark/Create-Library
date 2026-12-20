@@ -1,4 +1,4 @@
-package petrolpark.mc.library.compat.jei.ingredient;
+package petrolpark.mc.library.compat.jei.ingredient.biome;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -16,7 +16,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.biome.Biome;
-import petrolpark.mc.library.compat.jei.ingredient.BiomeIngredientType.BiomeHolderHolder;
+import petrolpark.mc.library.compat.jei.ingredient.HolderIngredientHelper;
+import petrolpark.mc.library.compat.jei.ingredient.biome.BiomeIngredientType.BiomeHolderHolder;
 
 /**
  * {@link Biome} {@link IIngredientType}

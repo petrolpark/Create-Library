@@ -468,7 +468,7 @@ public interface Conversion<T> {
 
         public default ConversionResult<ItemStack> swap(ItemStack stack, Item item, boolean classesMustMatch) {
             if (classesMustMatch && !isInstance(stack.getItem(), item.getClass())) return pass(stack);
-            final ItemStack result = new ItemStack(item, stack.getCount());
+            final ItemStack result = item.getDefaultInstance().copyWithCount(stack.getCount());
             result.applyComponents(stack.getComponentsPatch());
             return finish(result);
         };

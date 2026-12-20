@@ -12,6 +12,7 @@ import mezz.jei.api.gui.drawable.IDrawable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 
 /**
  * Copied from {@link ItemIcon Create source code}
@@ -20,6 +21,10 @@ public class ItemStackDrawable implements IDrawable {
 
 	private Supplier<ItemStack> supplier;
 	private ItemStack stack;
+
+	public ItemStackDrawable(ItemLike itemLike) {
+		this(() -> itemLike.asItem().getDefaultInstance());
+	};
 
 	public ItemStackDrawable(Supplier<ItemStack> stack) {
 		this.supplier = stack;

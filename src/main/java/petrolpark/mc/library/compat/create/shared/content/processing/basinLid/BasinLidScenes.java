@@ -46,10 +46,10 @@ public class BasinLidScenes {
 			.text("This text is defined in a language file.");
 		scene.idle(40);
 
-        final ItemStack eye = new ItemStack(Items.SPIDER_EYE);
-		final ItemStack sugar = new ItemStack(Items.SUGAR);
-		final ItemStack mushrooom = new ItemStack(Items.BROWN_MUSHROOM);
-        final ItemStack fermemtedEye = new ItemStack(Items.FERMENTED_SPIDER_EYE);
+        final ItemStack eye = Items.SPIDER_EYE.getDefaultInstance();
+		final ItemStack sugar = Items.SUGAR.getDefaultInstance();
+		final ItemStack mushrooom = Items.BROWN_MUSHROOM.getDefaultInstance();
+        final ItemStack fermemtedEye = Items.FERMENTED_SPIDER_EYE.getDefaultInstance();
         
         scene.overlay().showControls(util.vector().topOf(basin), Pointing.LEFT, 15).withItem(eye);
         scene.idle(25);

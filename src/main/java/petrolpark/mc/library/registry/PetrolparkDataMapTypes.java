@@ -27,7 +27,7 @@ import net.neoforged.neoforge.registries.datamaps.DataMapValueMerger;
 import net.neoforged.neoforge.registries.datamaps.DataMapValueRemover;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 import petrolpark.mc.library.Petrolpark;
-import petrolpark.mc.library.compat.jei.ingredient.BiomeIconLayer;
+import petrolpark.mc.library.compat.jei.ingredient.biome.BiomeIconLayer;
 import petrolpark.mc.library.core.data.map.HolderSetDataMapValueMerger;
 import petrolpark.mc.library.core.flags.Flag;
 import petrolpark.mc.library.core.world.entity.animal.mood.AnimalMoodModifier;

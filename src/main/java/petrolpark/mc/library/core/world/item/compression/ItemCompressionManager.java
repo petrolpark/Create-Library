@@ -82,7 +82,7 @@ public class ItemCompressionManager {
         BuiltInRegistries.ITEM.stream()
             .filter(item -> item instanceof StackCompressibleItem)
             .map(item -> (StackCompressibleItem)item)
-            .forEach(item -> COMPRESSIONS.put(new ItemStack(item), new CompressionRecipe(Ingredient.of(item), item.getMaxStackSize(new ItemStack(item)), new ItemStack(item.compressedItem))));
+            .forEach(item -> COMPRESSIONS.put(item.getDefaultInstance(), new CompressionRecipe(Ingredient.of(item), item.getMaxStackSize(item.getDefaultInstance()), item.compressedItem.asItem().getDefaultInstance())));
 
         COMPRESSIONS.replaceAll((stack, compression) -> compression == IItemCompression.NONE ? null : compression);
         rebuildCompressionSequences();

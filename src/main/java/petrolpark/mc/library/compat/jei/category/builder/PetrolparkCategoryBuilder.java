@@ -142,7 +142,7 @@ public class PetrolparkCategoryBuilder<R extends Recipe<?>, C extends Petrolpark
      * @return This Category Builder
      */
     public C catalyst(Supplier<ItemLike> itemSupplier) {
-        catalysts.add(() -> new ItemStack(itemSupplier.get().asItem()));
+        catalysts.add(() -> itemSupplier.get().asItem().getDefaultInstance());
         return self();
     };
 
@@ -161,7 +161,7 @@ public class PetrolparkCategoryBuilder<R extends Recipe<?>, C extends Petrolpark
      * @return This Category Builder
      */
     public C itemIcon(ItemLike item) {
-        return itemIcon(() -> new ItemStack(item));
+        return itemIcon(() -> item.asItem().getDefaultInstance());
     };
 
     /**
@@ -181,7 +181,7 @@ public class PetrolparkCategoryBuilder<R extends Recipe<?>, C extends Petrolpark
      * @return This Category Builder
      */
     public C doubleItemIcon(ItemLike bigItem, ItemLike smallItem) {
-        return doubleItemIcon(() -> new ItemStack(bigItem), () -> new ItemStack(smallItem));
+        return doubleItemIcon(() -> bigItem.asItem().getDefaultInstance(), () -> smallItem.asItem().getDefaultInstance());
     };
 
     /**

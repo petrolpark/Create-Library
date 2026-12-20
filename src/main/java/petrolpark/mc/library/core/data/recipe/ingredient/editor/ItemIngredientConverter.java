@@ -107,7 +107,7 @@
 //     };
 
 //     protected Optional<Ingredient.Value> getVanillaIngredientValue(IAdvancedIngredient<ItemStack> advancedIngredient) {
-//         if (advancedIngredient instanceof ItemItemAdvancedIngredient itemIIM) return Optional.of(new Ingredient.ItemValue(new ItemStack(itemIIM.item())));
+//         if (advancedIngredient instanceof ItemItemAdvancedIngredient itemIIM) return Optional.of(new Ingredient.ItemValue(itemIIM.item().getDefaultInstance()));
 //         if (advancedIngredient instanceof TagItemAdvancedIngredient tagIIM) return Optional.of(new Ingredient.TagValue(tagIIM.tag()));
 //         return Optional.empty();
 //     };

@@ -38,7 +38,7 @@ public class DrinkableBucketItem extends BucketItem {
         };
 
         if (entityLiving instanceof Player player) {
-            return ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET), false);
+            return ItemUtils.createFilledResult(stack, player, Items.BUCKET.getDefaultInstance(), false);
         } else {
             stack.consume(1, entityLiving);
             return stack;

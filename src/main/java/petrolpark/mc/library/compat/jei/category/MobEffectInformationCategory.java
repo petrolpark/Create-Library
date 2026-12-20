@@ -41,7 +41,7 @@ public class MobEffectInformationCategory extends AbstractRecipeCategory<Holder<
     @SuppressWarnings("unchecked")
     public static final RecipeType<Holder<MobEffect>> RECIPE_TYPE = RecipeType.create(Petrolpark.MOD_ID, "mob_effect", (Class<Holder<MobEffect>>)(Class<?>)Holder.class);
     public static final Supplier<ItemStack> ICON_STACK = Suppliers.memoize(() -> {
-        final ItemStack stack = new ItemStack(Items.POTION);
+        final ItemStack stack = Items.POTION.getDefaultInstance();
         stack.set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.REGENERATION));
         return stack;
     });
@@ -49,7 +49,7 @@ public class MobEffectInformationCategory extends AbstractRecipeCategory<Holder<
     public MobEffectInformationCategory(IJeiHelpers helpers) {
         super(
             RECIPE_TYPE,
-            Lang.translate("gui.jei.category.mob_effect_information"),
+            Lang.translate("gui.jei.category.mobEffectInformation"),
             helpers.getGuiHelper().createDrawableItemStack(ICON_STACK.get()),
             170,
             80

@@ -28,6 +28,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import petrolpark.mc.library.compat.jei.ingredient.HolderIngredientHelper.HolderHolder;
+import petrolpark.mc.library.compat.jei.ingredient.biome.BiomeIngredientType;
 
 /**
  * <p>

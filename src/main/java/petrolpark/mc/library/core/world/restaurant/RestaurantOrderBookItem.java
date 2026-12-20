@@ -5,6 +5,9 @@ import java.util.Optional;
 import java.util.function.Predicate;
 
 import javax.annotation.Nonnull;
+import javax.annotation.ParametersAreNonnullByDefault;
+
+import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -36,6 +39,7 @@ import petrolpark.mc.library.registry.PetrolparkDataComponentTypes;
 import petrolpark.mc.library.registry.PetrolparkItems;
 
 @EventBusSubscriber
+@ParametersAreNonnullByDefault
 public class RestaurantOrderBookItem extends Item implements ITeamBoundItem {
 
     public RestaurantOrderBookItem(Properties properties) {
@@ -43,7 +47,7 @@ public class RestaurantOrderBookItem extends Item implements ITeamBoundItem {
     };
 
     @Override
-    public InteractionResultHolder<ItemStack> use(@Nonnull Level level, @Nonnull Player player, @Nonnull InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (stack.get(PetrolparkDataComponentTypes.RESTAURANT) != null) {
             InteractionResult result = trySelectTeam(stack, player, level);
@@ -64,7 +68,7 @@ public class RestaurantOrderBookItem extends Item implements ITeamBoundItem {
         };
     };
 
-    public static InteractionResult getInteractionResult(@Nonnull ItemStack stack, @Nonnull Player player, @Nonnull LivingEntity entity) {
+    public static InteractionResult getInteractionResult(ItemStack stack, Player player, LivingEntity entity) {
         final Holder<Restaurant> restaurant = stack.get(PetrolparkDataComponentTypes.RESTAURANT);
         if (restaurant == null) return InteractionResult.FAIL;
 
@@ -104,8 +108,10 @@ public class RestaurantOrderBookItem extends Item implements ITeamBoundItem {
     @OnlyIn(Dist.CLIENT)
     @Override
     public void appendHoverText(@Nonnull ItemStack stack, @Nonnull TooltipContext context, @Nonnull List<Component> tooltipComponents, @Nonnull TooltipFlag isAdvanced) {
+        final Level level = context.level();
+        if (level == null) return;
         Optional.ofNullable(stack.get(PetrolparkDataComponentTypes.RESTAURANT)).ifPresent(restaurant -> {
-            Optional.of(ITeamBoundItem.getTeam(stack, context.level()))
+            Optional.of(ITeamBoundItem.getTeam(stack, level))
                 .filter(Predicate.not(ITeam::isNone))
                 .map(team -> team.get(PetrolparkDataComponentTypes.TEAM_RESTAURANTS))
                 .map(restaurants -> restaurants.getName(restaurant))
@@ -118,6 +124,12 @@ public class RestaurantOrderBookItem extends Item implements ITeamBoundItem {
     @Override
     public Component getTeamSelectionScreenTitle(Level level, Player player, ItemStack stack) {
         return Component.translatable(getDescriptionId() + ".team_selection", Optional.ofNullable(stack.get(PetrolparkDataComponentTypes.RESTAURANT)).map(Holder::value).map(Restaurant::getName).orElse(Component.translatable("restaurant.petrolpark.unknown")));
+    };
+
+    @Override
+    public @Nullable String getCreatorModId(ItemStack itemStack) {
+        final Holder<Restaurant> restaurant = itemStack.get(PetrolparkDataComponentTypes.RESTAURANT);
+        return restaurant == null ? null : restaurant.getKey().location().getNamespace();
     };
     
 };

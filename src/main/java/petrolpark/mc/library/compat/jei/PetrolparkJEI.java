@@ -3,6 +3,7 @@ package petrolpark.mc.library.compat.jei;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -30,6 +31,7 @@ import mezz.jei.common.transfer.RecipeTransferService;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -38,10 +40,13 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
 import petrolpark.mc.library.Petrolpark;
 import petrolpark.mc.library.compat.Mods;
+import petrolpark.mc.library.compat.jei.category.ConversionCategory;
+import petrolpark.mc.library.compat.jei.category.DecayCategory;
 import petrolpark.mc.library.compat.jei.category.FlagInfoCategory;
 import petrolpark.mc.library.compat.jei.category.IntrinsicFlagsCategory;
 import petrolpark.mc.library.compat.jei.category.MobEffectConferenceCategory;
@@ -52,17 +57,21 @@ import petrolpark.mc.library.compat.jei.category.extension.WoodShapedCraftingCat
 import petrolpark.mc.library.compat.jei.category.recipeManagerPlugin.FlagInfoRecipeManagerPlugin;
 import petrolpark.mc.library.compat.jei.category.recipeManagerPlugin.MobEffectConferenceRecipeManagerPlugin;
 import petrolpark.mc.library.compat.jei.category.recipeManagerPlugin.MobEffectDescriptionRecipeManagerPlugin;
-import petrolpark.mc.library.compat.jei.category.shared.ConversionCategory;
+import petrolpark.mc.library.compat.jei.drawable.ItemStackDrawable;
+import petrolpark.mc.library.compat.jei.drawable.JEITextureDrawable;
 import petrolpark.mc.library.compat.jei.drawable.MobEffectIconDrawable;
-import petrolpark.mc.library.compat.jei.ingredient.BiomeIngredientType;
-import petrolpark.mc.library.compat.jei.ingredient.BiomeIngredientType.BiomeHolderHolder;
 import petrolpark.mc.library.compat.jei.ingredient.BlockStateIngredientType;
 import petrolpark.mc.library.compat.jei.ingredient.FlagIngredientType;
 import petrolpark.mc.library.compat.jei.ingredient.MobEffectIngredientType;
+import petrolpark.mc.library.compat.jei.ingredient.biome.BiomeIngredientType;
+import petrolpark.mc.library.compat.jei.ingredient.biome.BiomeIngredientType.BiomeHolderHolder;
+import petrolpark.mc.library.compat.jei.ingredient.biome.BiomeSpecificTooltipHelper;
 import petrolpark.mc.library.compat.jei.recipe.ExampleRecipe;
 import petrolpark.mc.library.compat.jei.subtypeInterpreter.RecipeBookItemSubtypeInterpreter;
 import petrolpark.mc.library.compat.jei.subtypeInterpreter.RestaurantItemSubtypeInterpreter;
 import petrolpark.mc.library.compat.jei.subtypeInterpreter.WoodenItemSubtypeInterpreter;
+import petrolpark.mc.library.config.PetrolparkConfigs;
+import petrolpark.mc.library.core.client.rendering.PetrolparkGuiTexture;
 import petrolpark.mc.library.core.data.recipe.IBiomeSpecificRecipe;
 import petrolpark.mc.library.core.flags.Flaggables;
 import petrolpark.mc.library.core.world.entity.player.extendedInventory.ExtendedInventoryJeiGuiHandler;
@@ -70,6 +79,7 @@ import petrolpark.mc.library.core.world.item.crafting.BookRequiredCraftingRecipe
 import petrolpark.mc.library.core.world.item.crafting.recipeBook.IBookRequiredRecipe;
 import petrolpark.mc.library.core.world.item.crafting.recipeBook.RecipeBookItem;
 import petrolpark.mc.library.core.world.item.crafting.recipeBook.RecipeBookItemJEICategoryCache;
+import petrolpark.mc.library.core.world.item.wooden.IWoodenItem;
 import petrolpark.mc.library.core.world.item.wooden.WoodShapedCraftingRecipe;
 import petrolpark.mc.library.core.world.restaurant.gui.RestaurantOrderScreen;
 import petrolpark.mc.library.core.world.restaurant.gui.RestaurantScreenJEIHandler;
@@ -77,6 +87,7 @@ import petrolpark.mc.library.registry.PetrolparkItems;
 import petrolpark.mc.library.shared.SharedFeatureFlag;
 import petrolpark.mc.library.shared.registry.SharedBlocks;
 import petrolpark.mc.library.shared.registry.SharedMobEffects;
+import petrolpark.mc.library.shared.registry.SharedRecipeTypes;
 import petrolpark.mc.library.util.Lang;
 
 @JeiPlugin
@@ -148,22 +159,31 @@ public class PetrolparkJEI implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         final IGuiHelper guiHelper = registration.getJeiHelpers().getGuiHelper();
 
-        registration.addRecipeCategories(new FlagInfoCategory(guiHelper));
-        registration.addRecipeCategories(new IntrinsicFlagsCategory<>(guiHelper, Registries.ITEM.location(), VanillaTypes.ITEM_STACK, IntrinsicFlagsCategory.ITEM_RECIPE_TYPE));
-        registration.addRecipeCategories(new IntrinsicFlagsCategory<>(guiHelper, Registries.FLUID.location(), NeoForgeTypes.FLUID_STACK, IntrinsicFlagsCategory.FLUID_RECIPE_TYPE));
-
-        registration.addRecipeCategories(new MobEffectInformationCategory(registration.getJeiHelpers()), new MobEffectConferenceCategory(registration.getJeiHelpers()));
-
         BiomeIngredientType.HELPER.registerTagInfoCategory(registration);
         FlagIngredientType.HELPER.registerTagInfoCategory(registration);
+
+        registration.addRecipeCategories(
+            new FlagInfoCategory(guiHelper),
+            new IntrinsicFlagsCategory<>(guiHelper, Registries.ITEM.location(), VanillaTypes.ITEM_STACK, IntrinsicFlagsCategory.ITEM_RECIPE_TYPE),
+            new IntrinsicFlagsCategory<>(guiHelper, Registries.FLUID.location(), NeoForgeTypes.FLUID_STACK, IntrinsicFlagsCategory.FLUID_RECIPE_TYPE),
+        
+            new MobEffectInformationCategory(registration.getJeiHelpers()),
+            new MobEffectConferenceCategory(registration.getJeiHelpers()),
+
+            new DecayCategory<>(DecayCategory.AGEING_RECIPE_TYPE, Lang.translate("gui.jei.category.ageing"), new ItemStackDrawable(Items.BARREL)),
+            new DecayCategory<>(DecayCategory.DECAY_RECIPE_TYPE, Lang.translate("gui.jei.category.decay"), new ItemStackDrawable(Items.ROTTEN_FLESH))
+        );
+
+        if (SharedFeatureFlag.DRYING_RACK.enabled())
+            registration.addRecipeCategories(new DecayCategory<>(DecayCategory.DRYING_RECIPE_TYPE, Lang.translate("gui.jei.category.drying"), new ItemStackDrawable(SharedBlocks.DRYING_RACK)));
 
         if (SharedFeatureFlag.GOLD_CONVERSION.enabled())
             //TODO recipes
             registration.addRecipeCategories(new ConversionCategory(ConversionCategory.GOLD_CONVERSION_RECIPE_TYPE, Lang.translate("gui.jei.category.goldConversion"), new MobEffectIconDrawable(SharedMobEffects.MIDAS_TOUCH), registration.getJeiHelpers()));
         
         if (!Mods.CREATE.isLoaded())
-            //TODO icon
-            registration.addRecipeCategories(new ConversionCategory(ConversionCategory.MYSTERIOUS_CONVERSION_RECIPE_TYPE, Lang.translate("gui.jei.category.mysteriousConversion"), null, registration.getJeiHelpers()));
+            registration.addRecipeCategories(new ConversionCategory(ConversionCategory.MYSTERIOUS_CONVERSION_RECIPE_TYPE, Lang.translate("gui.jei.category.mysteriousConversion"), JEITextureDrawable.of(PetrolparkGuiTexture.JEI_QUESTION_MARK), registration.getJeiHelpers()));
+
         Mods.CREATE.executeIfInstalled(() -> () -> PetrolparkCreateJEI.registerCategories(registration));
     };
 
@@ -173,20 +193,32 @@ public class PetrolparkJEI implements IModPlugin {
         registration.getCraftingCategory().addExtension(WoodShapedCraftingRecipe.class, new WoodShapedCraftingCategoryExtension());
     };
 
-
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         final IIngredientManager ingredients = registration.getIngredientManager();
+        final ClientPacketListener connection = Minecraft.getInstance().getConnection();
+        if (connection == null) return;
+        final RecipeManager recipes = connection.getRecipeManager();
+
+        BiomeIngredientType.HELPER.addTagRecipes(registration);
+        FlagIngredientType.HELPER.addTagRecipes(registration);
 
         FlagInfoCategory.addRecipes(registration);
         registration.addRecipes(IntrinsicFlagsCategory.ITEM_RECIPE_TYPE, IntrinsicFlagsCategory.getAllRecipes(BuiltInRegistries.ITEM, Flaggables.ITEM));
         registration.addRecipes(IntrinsicFlagsCategory.FLUID_RECIPE_TYPE, IntrinsicFlagsCategory.getAllRecipes(BuiltInRegistries.FLUID, Flaggables.FLUID));
 
-        BiomeIngredientType.HELPER.addTagRecipes(registration);
-        FlagIngredientType.HELPER.addTagRecipes(registration);
-
         registration.addRecipes(MobEffectInformationCategory.RECIPE_TYPE, mobEffectDescriptionPlugin.getAllRecipes());
         registration.addRecipes(MobEffectConferenceCategory.RECIPE_TYPE, mobEffectConferencePlugin.getAllRecipes());
+
+        registration.addRecipes(DecayCategory.AGEING_RECIPE_TYPE, recipes.getAllRecipesFor(SharedRecipeTypes.AGEING.get()));
+        registration.addRecipes(DecayCategory.DECAY_RECIPE_TYPE, ingredients.getAllItemStacks().stream().map(DecayCategory::createRecipe)
+            .filter(Optional::isPresent)
+            .map(Optional::get)
+            .toList()
+        );
+
+        if (SharedFeatureFlag.DRYING_RACK.enabled())
+            registration.addRecipes(DecayCategory.DRYING_RECIPE_TYPE, recipes.getAllRecipesFor(SharedRecipeTypes.DRYING.get()));
 
         registration.addRecipes(RecipeTypes.CRAFTING, BookRequiredCraftingCategoryExtension.getAllRecipes());
 
@@ -202,6 +234,12 @@ public class PetrolparkJEI implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        if (PetrolparkConfigs.server().ageingInVanillaBarrels.get())
+            registration.addRecipeCatalyst(Items.BARREL, DecayCategory.AGEING_RECIPE_TYPE);
+
+        if (SharedFeatureFlag.DRYING_RACK.enabled())
+            registration.addRecipeCatalysts(DecayCategory.DRYING_RECIPE_TYPE, VanillaTypes.ITEM_STACK, ((IWoodenItem)SharedBlocks.DRYING_RACK.asItem()).streamAll().toList());
+
         Mods.CREATE.executeIfInstalled(() -> () -> PetrolparkCreateJEI.registerRecipeCatalysts(registration));
     };
 

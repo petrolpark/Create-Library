@@ -80,7 +80,7 @@ public class ExtrusionRecipe implements Recipe<ExtrusionRecipe.Input> {
 
     @Override
     public ItemStack assemble(@Nonnull ExtrusionRecipe.Input input, @Nonnull HolderLookup.Provider registries) {
-        return new ItemStack(extrude(input.state(), input.extrusionDirection()).getBlock());
+        return extrude(input.state(), input.extrusionDirection()).getBlock().asItem().getDefaultInstance();
     };
 
     public BlockState extrude(@Nonnull BlockState input, @Nullable Direction extrusionDirection) {
@@ -107,7 +107,7 @@ public class ExtrusionRecipe implements Recipe<ExtrusionRecipe.Input> {
     };
 
     public ItemStack getResultItem() {
-        return new ItemStack(output().getBlock());
+        return output().getBlock().asItem().getDefaultInstance();
     };
 
     @Override
@@ -129,7 +129,7 @@ public class ExtrusionRecipe implements Recipe<ExtrusionRecipe.Input> {
 
         @Override
         public ItemStack getItem(int index) {
-            return new ItemStack(state.getBlock());
+            return state.getBlock().asItem().getDefaultInstance();
         };
 
         @Override

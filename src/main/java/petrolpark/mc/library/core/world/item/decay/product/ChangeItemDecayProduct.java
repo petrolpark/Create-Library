@@ -3,14 +3,14 @@ package petrolpark.mc.library.core.world.item.decay.product;
 import java.util.stream.Stream;
 
 import com.mojang.serialization.MapCodec;
-import petrolpark.mc.library.core.flags.ItemFlagPole;
-import petrolpark.mc.library.registry.PetrolparkDecayProductTypes;
-import petrolpark.mc.library.util.codec.CodecHelper;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
+import petrolpark.mc.library.core.flags.ItemFlagPole;
+import petrolpark.mc.library.registry.PetrolparkDecayProductTypes;
+import petrolpark.mc.library.util.codec.CodecHelper;
 
 public record ChangeItemDecayProduct(ItemStack stack) implements IDecayProduct {
 
@@ -21,7 +21,7 @@ public record ChangeItemDecayProduct(ItemStack stack) implements IDecayProduct {
     );
 
     public static final ChangeItemDecayProduct of(ItemLike item) {
-        return new ChangeItemDecayProduct(new ItemStack(item));
+        return new ChangeItemDecayProduct(item.asItem().getDefaultInstance());
     };
 
     @Override

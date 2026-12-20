@@ -1,4 +1,4 @@
-package petrolpark.mc.library.compat.jei;
+package petrolpark.mc.library.compat.jei.ingredient.biome;
 
 import java.util.List;
 import java.util.stream.Stream;

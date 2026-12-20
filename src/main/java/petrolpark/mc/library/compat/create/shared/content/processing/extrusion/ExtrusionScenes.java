@@ -16,7 +16,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
@@ -46,7 +45,7 @@ public class ExtrusionScenes {
         scene.world().showSectionAndMerge(util.select().position(quartz), Direction.SOUTH, contraption);
         scene.idle(10);
         scene.overlay().showControls(util.vector().blockSurface(quartz, Direction.SOUTH), Pointing.UP, 60)
-            .withItem(new ItemStack(Blocks.QUARTZ_BLOCK));
+            .withItem(Blocks.QUARTZ_BLOCK.asItem().getDefaultInstance());
         scene.idle(80);
 
         scene.overlay().showText(200)
@@ -75,7 +74,7 @@ public class ExtrusionScenes {
         scene.effects().emitParticles(util.vector().centerOf(0, 1, 2), scene.effects().particleEmitterWithinBlockSpace(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.QUARTZ_BLOCK.defaultBlockState()), Vec3.ZERO), 10f, 3);
         scene.idle(35);
         scene.overlay().showControls(util.vector().blockSurface(util.grid().at(0, 1, 2), Direction.NORTH), Pointing.UP, 60)
-            .withItem(new ItemStack(Blocks.QUARTZ_PILLAR));
+            .withItem(Blocks.QUARTZ_PILLAR.asItem().getDefaultInstance());
         scene.idle(80);
 
         scene.overlay().showText(60)

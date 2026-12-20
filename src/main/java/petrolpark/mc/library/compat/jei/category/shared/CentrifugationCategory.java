@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.annotation.Nonnull;
+import javax.annotation.ParametersAreNonnullByDefault;
 
 import org.apache.commons.lang3.mutable.MutableInt;
 
@@ -35,6 +36,7 @@ import petrolpark.mc.library.core.client.rendering.PetrolparkGuiTexture;
 import petrolpark.mc.library.shared.ISharedFeature;
 import petrolpark.mc.library.shared.SharedFeatureFlag;
 
+@ParametersAreNonnullByDefault
 public class CentrifugationCategory<R extends Recipe<?> & ICentrifugationRecipe> extends PetrolparkCreateRecipeCategory<R> implements ISharedFeature {
 
     private static final AnimatedCentrifuge centrifuge = new AnimatedCentrifuge();
@@ -44,7 +46,7 @@ public class CentrifugationCategory<R extends Recipe<?> & ICentrifugationRecipe>
     };
 
     @Override
-    public void setRecipe(@Nonnull IRecipeLayoutBuilder builder, @Nonnull RecipeHolder<R> recipeHolder, @Nonnull IFocusGroup focuses) {
+    public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<R> recipeHolder, IFocusGroup focuses) {
         addOptionalBiomeAndRecipeBookSlots(builder, recipeHolder, 80, 3);
         final R recipe = recipeHolder.value();
 
@@ -92,12 +94,12 @@ public class CentrifugationCategory<R extends Recipe<?> & ICentrifugationRecipe>
     };
 
     @Override
-    protected void setRecipe(@Nonnull IRecipeLayoutBuilder builder, @Nonnull R recipe, @Nonnull IFocusGroup focuses) {
+    protected void setRecipe(IRecipeLayoutBuilder builder, @Nonnull R recipe, @Nonnull IFocusGroup focuses) {
         //NOOP
     };
 
     @Override
-    public void draw(@Nonnull R recipe, @Nonnull IRecipeSlotsView recipeSlotsView, @Nonnull GuiGraphics graphics, double mouseX, double mouseY) {
+    public void draw(R recipe, IRecipeSlotsView recipeSlotsView, @Nonnull GuiGraphics graphics, double mouseX, double mouseY) {
 
         AllGuiTextures.JEI_SHADOW.render(graphics, 20, 55);
         centrifuge.draw(graphics, 40, 60);
@@ -136,5 +138,5 @@ public class CentrifugationCategory<R extends Recipe<?> & ICentrifugationRecipe>
     @Override
     public SharedFeatureFlag getSharedFeatureFlag() {
         return SharedFeatureFlag.CENTRIFUGE;
-    }
+    };
 };

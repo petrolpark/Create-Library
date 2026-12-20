@@ -92,11 +92,11 @@ public class PotionCentrifugation {
     };
 
     protected static final PotionCentrifugationRecipe create(NonNullList<Ingredient> ingredients, FluidStack from, FluidStack to, Item item) {
-        return new PotionCentrifugationRecipe(ingredients, new SizedFluidIngredient(DataComponentFluidIngredient.of(false, from), 1000), Either.left(new ItemStack(item)), to);
+        return new PotionCentrifugationRecipe(ingredients, new SizedFluidIngredient(DataComponentFluidIngredient.of(false, from), 1000), Either.left(item.getDefaultInstance()), to);
     };
 
     protected static final PotionCentrifugationRecipe create(FluidStack from, FluidStack to, Item item) {
-        return new PotionCentrifugationRecipe(NonNullList.create(), new SizedFluidIngredient(DataComponentFluidIngredient.of(false, from), 1000), Either.left(new ItemStack(item)), to);
+        return new PotionCentrifugationRecipe(NonNullList.create(), new SizedFluidIngredient(DataComponentFluidIngredient.of(false, from), 1000), Either.left(item.getDefaultInstance()), to);
     };
 
     protected static final PotionCentrifugationRecipe create(FluidStack from, FluidStack to, RecyclingOutputs outputs) {

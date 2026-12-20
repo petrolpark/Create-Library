@@ -2,7 +2,6 @@ package petrolpark.mc.library.compat.jei;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -38,15 +37,12 @@ import petrolpark.mc.library.compat.create.shared.content.redstone.programmer.Re
 import petrolpark.mc.library.compat.create.shared.registry.SharedCreateBlocks;
 import petrolpark.mc.library.compat.create.shared.registry.SharedCreateFluids;
 import petrolpark.mc.library.compat.create.shared.registry.SharedCreateRecipeTypes;
-import petrolpark.mc.library.compat.jei.category.DecayingItemCategory;
-import petrolpark.mc.library.compat.jei.category.DecayingItemCategory.DecayingItemRecipe;
+import petrolpark.mc.library.compat.jei.category.DecayCategory;
 import petrolpark.mc.library.compat.jei.category.builder.PetrolparkCategoryBuilder;
-import petrolpark.mc.library.compat.jei.category.shared.AgeingCategory;
 import petrolpark.mc.library.compat.jei.category.shared.BlendingCategory;
 import petrolpark.mc.library.compat.jei.category.shared.BoilingCategory;
 import petrolpark.mc.library.compat.jei.category.shared.CentrifugationCategory;
 import petrolpark.mc.library.compat.jei.category.shared.CropFertilizingCategory;
-import petrolpark.mc.library.compat.jei.category.shared.DryingCategory;
 import petrolpark.mc.library.compat.jei.category.shared.ExtrusionCategory;
 import petrolpark.mc.library.compat.jei.category.shared.FilteringCategory;
 import petrolpark.mc.library.compat.jei.category.shared.JuicingCategory;
@@ -56,11 +52,8 @@ import petrolpark.mc.library.compat.jei.recipe.ExampleRecipe;
 import petrolpark.mc.library.compat.jei.recipe.GenericConversionRecipe;
 import petrolpark.mc.library.config.PetrolparkConfigs;
 import petrolpark.mc.library.shared.SharedFeatureFlag;
-import petrolpark.mc.library.shared.registry.SharedBlocks;
 import petrolpark.mc.library.shared.registry.SharedRecipeTypes;
 import petrolpark.mc.library.shared.world.item.crafting.CropFertilizingRecipe;
-import petrolpark.mc.library.shared.world.item.crafting.ageing.AgeingRecipe;
-import petrolpark.mc.library.shared.world.item.crafting.drying.DryingRecipe;
 
 @ParametersAreNonnullByDefault
 public class PetrolparkCreateJEI {
@@ -74,13 +67,6 @@ public class PetrolparkCreateJEI {
         ALL_CATEGORIES.clear();
 
         CreateRecipeCategory<?>
-
-        ageing = builder(AgeingRecipe.class)
-            .addTypedRecipes(SharedRecipeTypes.AGEING::get)
-            .catalyst(() -> Items.BARREL)
-            .itemIcon(Items.BARREL)
-            .emptyBackground(125, 20)
-            .build("ageing", AgeingCategory::new),
 
         // manualCrafting = builder(CraftingRecipe.class)
         //     .addTypedRecipesIf(() -> RecipeType.CRAFTING, rh -> rh.value() instanceof ManualOnlyCraftingRecipe)
@@ -97,28 +83,11 @@ public class PetrolparkCreateJEI {
         //     .emptyBackground(116, 56)
         //     .build("manual_crafting", ManualOnlyCategory::new),
 
-        itemDecay = builder(DecayingItemRecipe.class)
-            .addRecipes(helpers.getIngredientManager().getAllItemStacks().stream()
-                .map(DecayingItemCategory::createRecipe)
-                .filter(Optional::isPresent)
-                .map(Optional::get)
-                .map(r -> new RecipeHolder<DecayingItemRecipe>(Petrolpark.asResource("decay_"+itemDecayRecipeCount++), r))
-                ::toList
-            ).itemIcon(Items.ROTTEN_FLESH)
-            .emptyBackground(125, 20)
-            .build("item_decay", DecayingItemCategory::new),
-
         cropFertilizing = builder(CropFertilizingRecipe.class)
             .addTypedRecipes(SharedRecipeTypes.CROP_FERTILIZING::get)
             .itemIcon(Items.BONE_MEAL)
             .emptyBackground(120, 125)
             .build("crop_fertilizing", CropFertilizingCategory::new);
-
-        //TEMP
-        // goldConversion = builder(ExampleRecipe.class)
-        //     .addRecipes(() -> GoldHelper.streamAllConversions(helpers.getIngredientManager().getAllIngredients(VanillaTypes.ITEM_STACK), Minecraft.getInstance().level).toList())
-        //     .emptyBackground(122, 20)
-        //     .build("gold_conversion", ItemsExampleCategory::new);
 
         CreateRecipeCategory<?> blending, centrifugation, potionCentrifugation, boiling, juicing, filtering, drying, extrusion, lidded_basin;
 
@@ -176,13 +145,6 @@ public class PetrolparkCreateJEI {
 				.build("filtering", FilteringCategory::new);
         };
 
-        if (SharedFeatureFlag.DRYING_RACK.enabled()) drying = builder(DryingRecipe.class)
-            .addTypedRecipes(SharedRecipeTypes.DRYING::get)
-            .catalyst(SharedBlocks.DRYING_RACK::get)
-            .itemIcon(SharedBlocks.DRYING_RACK.get())
-            .emptyBackground(125, 20)
-            .build("drying", DryingCategory::new);
-
         if (SharedFeatureFlag.EXTRUSION.enabled()) extrusion = builder(ExtrusionRecipe.class)
             .addTypedRecipes(SharedCreateRecipeTypes.EXTRUSION)
             .catalyst(SharedCreateBlocks.EXTRUSION_DIE::get)
@@ -222,6 +184,9 @@ public class PetrolparkCreateJEI {
 
 	public static final void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
 		ALL_CATEGORIES.forEach(c -> c.registerCatalysts(registration));
+
+        if (PetrolparkConfigs.server().createChainConveyorDrying.get())
+            registration.addRecipeCatalysts(DecayCategory.DRYING_RECIPE_TYPE, AllBlocks.CHAIN_CONVEYOR, Items.CHAIN);
 	};
 
     public static final void registerGuiHandlers(IGuiHandlerRegistration registration) {

@@ -2,11 +2,7 @@ package petrolpark.mc.library.core.world.entity.player.team;
 
 import java.util.List;
 
-import petrolpark.mc.library.Petrolpark;
-import petrolpark.mc.library.core.world.entity.player.team.packet.BindTeamItemPacket;
-import petrolpark.mc.library.core.world.entity.player.team.singleplayer.SinglePlayerTeam;
-import petrolpark.mc.library.registry.PetrolparkDataComponentTypes;
-import petrolpark.mc.library.util.ScreenHelper;
+import javax.annotation.ParametersAreNonnullByDefault;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -16,11 +12,17 @@ import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.common.NeoForge;
+import petrolpark.mc.library.Petrolpark;
+import petrolpark.mc.library.core.world.entity.player.team.packet.BindTeamItemPacket;
+import petrolpark.mc.library.core.world.entity.player.team.singleplayer.SinglePlayerTeam;
+import petrolpark.mc.library.registry.PetrolparkDataComponentTypes;
+import petrolpark.mc.library.util.ScreenHelper;
 
 /**
  * An Item which can be linked to a {@link ITeam}.
  * @see <a href="https://github.com/petrolpark/Create-Library/wiki/Teams#accessing-teams">Usage</a>
  */
+@ParametersAreNonnullByDefault
 public interface ITeamBoundItem {
 
     /**

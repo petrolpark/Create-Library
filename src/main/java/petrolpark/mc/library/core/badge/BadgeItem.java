@@ -12,8 +12,6 @@ import javax.annotation.Nonnull;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import petrolpark.mc.library.registry.PetrolparkDataComponentTypes;
-import petrolpark.mc.library.util.ItemHelper;
 
 import io.netty.buffer.ByteBuf;
 import net.minecraft.ChatFormatting;
@@ -27,6 +25,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import petrolpark.mc.library.registry.PetrolparkDataComponentTypes;
+import petrolpark.mc.library.util.ItemHelper;
 
 public class BadgeItem extends Item {
 
@@ -42,7 +42,7 @@ public class BadgeItem extends Item {
     };
 
     public static ItemStack of(Player player, Badge badge, Date date) {
-        ItemStack stack = new ItemStack(badge.asItem());
+        ItemStack stack = badge.asItem().getDefaultInstance();
         stack.set(PetrolparkDataComponentTypes.BADGE_AWARD, new BadgeAward(player.getUUID(), date.getTime()));
         return stack;
     };

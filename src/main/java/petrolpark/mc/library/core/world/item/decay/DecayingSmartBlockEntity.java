@@ -39,7 +39,7 @@
 //     };
 
 //     public ItemStack asDecayingItemStack() {
-//         final ItemStack stack = new ItemStack(getBlockState().getBlock().asItem());
+//         final ItemStack stack = getBlockState().getBlock().asItem().getDefaultInstance();
 //         stack.applyComponents(collectComponents());
 //         return stack;
 //     };

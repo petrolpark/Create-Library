@@ -13,7 +13,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -63,7 +62,7 @@ public class CryingMobEffect extends SyncedMobEffect implements ISharedFeature {
         );
 
         if (ghastTear) {
-            final ItemEntity itemEntity = new ItemEntity(livingEntity.level(), eyePos.x(), eyePos.y(), eyePos.z(), new ItemStack(Items.GHAST_TEAR), motion.x() * 2, motion.y() * 2, motion.z() * 2);
+            final ItemEntity itemEntity = new ItemEntity(livingEntity.level(), eyePos.x(), eyePos.y(), eyePos.z(), Items.GHAST_TEAR.getDefaultInstance(), motion.x() * 2, motion.y() * 2, motion.z() * 2);
             livingEntity.level().addFreshEntity(itemEntity);
         };
 

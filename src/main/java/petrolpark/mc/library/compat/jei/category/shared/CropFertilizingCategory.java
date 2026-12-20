@@ -65,7 +65,7 @@ public class CropFertilizingCategory extends PetrolparkCreateRecipeCategory<Crop
 
         builder.addOutputSlot(RIGHT_BLOCK_X + 7, 3)
             .setBackground(getRenderedSlot(), -1, -1)
-            .addItemStack(new ItemStack(recipe.result().getBlock()));
+            .addItemStack(recipe.result().getBlock().asItem().getDefaultInstance());
 
         final List<BlockState> soilStates;
         if (recipe.soil().isPresent()) {

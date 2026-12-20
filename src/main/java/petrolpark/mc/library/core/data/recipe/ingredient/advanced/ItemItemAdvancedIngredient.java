@@ -3,9 +3,6 @@ package petrolpark.mc.library.core.data.recipe.ingredient.advanced;
 import java.util.stream.Stream;
 
 import com.mojang.serialization.MapCodec;
-import petrolpark.mc.library.registry.PetrolparkAdvancedIngredientTypes;
-import petrolpark.mc.library.util.Lang.IndentedTooltipBuilder;
-import petrolpark.mc.library.util.codec.CodecHelper;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -15,6 +12,9 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import petrolpark.mc.library.registry.PetrolparkAdvancedIngredientTypes;
+import petrolpark.mc.library.util.Lang.IndentedTooltipBuilder;
+import petrolpark.mc.library.util.codec.CodecHelper;
 
 public record ItemItemAdvancedIngredient(Item item) implements ItemAdvancedIngredient {
 
@@ -28,7 +28,7 @@ public record ItemItemAdvancedIngredient(Item item) implements ItemAdvancedIngre
 
     @Override
     public Stream<ItemStack> streamExamples() {
-        return Stream.of(new ItemStack(item()));
+        return Stream.of(item().getDefaultInstance());
     };
 
     @Override

@@ -1,6 +1,5 @@
 package petrolpark.mc.library.compat.create.shared.content.kinetics.horseMill.ponder;
 
-import petrolpark.mc.library.core.client.ponder.instruction.OutlineAABBInstruction;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
@@ -22,6 +21,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import petrolpark.mc.library.core.client.ponder.instruction.OutlineAABBInstruction;
 
 public class HorseMillScenes {
     
@@ -60,7 +60,7 @@ public class HorseMillScenes {
             Direction.DOWN
         );
 
-        final ItemStack lead = new ItemStack(Items.LEAD);
+        final ItemStack lead = Items.LEAD.getDefaultInstance();
 
         scene.idle(10);
         scene.overlay().showText(70)

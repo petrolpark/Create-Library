@@ -21,8 +21,8 @@ public class DryingRackScenes {
         final BlockPos rack = util.grid().at(1, 1, 1);
         final Vec3 rackTop  = util.vector().topOf(rack);
         final Vec3 rackSide = util.vector().blockSurface(rack, Direction.WEST);
-        final ItemStack wetSponge = new ItemStack(Items.WET_SPONGE);
-        final ItemStack sponge = new ItemStack(Items.SPONGE);
+        final ItemStack wetSponge = Items.WET_SPONGE.getDefaultInstance();
+        final ItemStack sponge = Items.SPONGE.getDefaultInstance();
         final BlockPos hopper = util.grid().at(1, 2, 1);
 
         scene.showBasePlate();

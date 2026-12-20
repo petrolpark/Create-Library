@@ -34,7 +34,7 @@ public class MobEffectConferenceCategory extends AbstractRecipeCategory<MobEffec
 
     public static final RecipeType<MobEffectConferenceRecipe> RECIPE_TYPE = RecipeType.create(Petrolpark.MOD_ID, "mob_effect_conference", MobEffectConferenceRecipe.class);
     public static final Supplier<ItemStack> ICON_STACK = Suppliers.memoize(() -> {
-        final ItemStack stack = new ItemStack(Items.POTION);
+        final ItemStack stack = Items.POTION.getDefaultInstance();
         stack.set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.LUCK));
         return stack;
     });
@@ -42,7 +42,7 @@ public class MobEffectConferenceCategory extends AbstractRecipeCategory<MobEffec
     public MobEffectConferenceCategory(IJeiHelpers helpers) {
         super(
             RECIPE_TYPE,
-            Lang.translate("gui.jei.category.mob_effect_conference"),
+            Lang.translate("gui.jei.category.mobEffectConference"),
             helpers.getGuiHelper().createDrawableItemStack(ICON_STACK.get()),
             68,
             18

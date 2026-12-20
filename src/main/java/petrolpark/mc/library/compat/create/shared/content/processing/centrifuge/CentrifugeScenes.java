@@ -72,7 +72,7 @@ public class CentrifugeScenes {
         scene.overlay().showControls(bottomSide, Pointing.RIGHT, 30)
             .withItem(poisonBottle);
         scene.overlay().showControls(util.vector().blockSurface(bottom, Direction.WEST), Pointing.LEFT, 30)
-            .withItem(new ItemStack(Items.FERMENTED_SPIDER_EYE));
+            .withItem(Items.FERMENTED_SPIDER_EYE.getDefaultInstance());
         scene.idle(40);
         scene.world().hideIndependentSection(topPump, Direction.UP);
         scene.idle(5);
@@ -112,6 +112,6 @@ public class CentrifugeScenes {
             .text("This text is defined in a language file");
         scene.idle(20);
         scene.world().flapFunnel(funnel, true);
-        scene.world().createItemEntity(util.vector().centerOf(funnel), Vec3.ZERO, new ItemStack(Items.FERMENTED_SPIDER_EYE));
+        scene.world().createItemEntity(util.vector().centerOf(funnel), Vec3.ZERO, Items.FERMENTED_SPIDER_EYE.getDefaultInstance());
     };
 };
